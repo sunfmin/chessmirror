@@ -52,10 +52,6 @@
       "ADR-0005"
     ]
   },
-  "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md": {
-    "bytes": 5486,
-    "paragraph": 774
-  },
   "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md": {
     "bytes": 5295,
     "paragraph": 1075
