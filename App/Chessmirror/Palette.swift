@@ -401,7 +401,7 @@ extension View {
 ///
 /// Never the two squeezed into one line: at an accessibility text size the mark grows and the
 /// name does not, and an `HStack` answered that by breaking CHESSMIRROR inside itself, 「CHESSMIR- /
-/// ROR」 (chessmirror#32). Stacked, a mark still too wide for the screen shrinks rather than breaks.
+/// ROR」. Stacked, a mark still too wide for the screen shrinks rather than breaks.
 struct NameAndMark<Name: View, Mark: View>: View {
     var spacing: CGFloat = 10
     @ViewBuilder let name: Name
