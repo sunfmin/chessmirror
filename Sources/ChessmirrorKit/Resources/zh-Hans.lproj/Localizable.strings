@@ -28,11 +28,6 @@
 "origin.imported" = "导入";
 "origin.practised" = "练习";
 
-"quality.blunder" = "漏着";
-"quality.mistake" = "失误";
-"quality.inaccuracy" = "不精确";
-"quality.fine" = "正常";
-
 "verb.take" = "吃";
 "verb.trade" = "换";
 "verb.attack" = "攻";

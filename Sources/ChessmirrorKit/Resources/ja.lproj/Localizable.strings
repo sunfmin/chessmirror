@@ -26,11 +26,6 @@
 "origin.imported" = "取り込み";
 "origin.practised" = "練習";
 
-"quality.blunder" = "大悪手";
-"quality.mistake" = "悪手";
-"quality.inaccuracy" = "不正確";
-"quality.fine" = "問題なし";
-
 "verb.take" = "取る";
 "verb.trade" = "交換";
 "verb.attack" = "攻め";

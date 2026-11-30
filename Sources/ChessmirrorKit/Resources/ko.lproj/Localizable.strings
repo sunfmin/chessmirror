@@ -26,11 +26,6 @@
 "origin.imported" = "가져옴";
 "origin.practised" = "연습";
 
-"quality.blunder" = "대실수";
-"quality.mistake" = "실수";
-"quality.inaccuracy" = "부정확";
-"quality.fine" = "무난함";
-
 "verb.take" = "잡기";
 "verb.trade" = "교환";
 "verb.attack" = "공격";
