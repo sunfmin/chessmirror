@@ -49,10 +49,6 @@
       "ADR-0005"
     ]
   },
-  "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md": {
-    "bytes": 5295,
-    "paragraph": 1075
-  },
   "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md": {
     "paragraph": 746
   },
