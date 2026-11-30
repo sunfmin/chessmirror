@@ -36,13 +36,13 @@ enum ScreenImage {
         /// The class that said it, so the system's own chrome can be told from the app's.
         var kind: String = ""
         /// Where a finger lands on it, when that is not its frame: a navigation bar's item, whose
-        /// hit region UIKit widens past the frame it reports (chessmirror#29: Cancel reports 78×36
-        /// and hit-tests over its 86×44 glass platter). Nil for everything else.
+        /// hit region UIKit widens past the frame it reports (Cancel reports 78×36 and hit-tests over
+        /// its 86×44 glass platter). Nil for everything else.
         var reach: CGRect? = nil
         /// The list row it is the whole content of, when it is: a row whose content is one control
         /// is that control, and a finger pressing anywhere on the row presses it. Its frame is
         /// only the content inside the row's margins — an About picker reports 34 pt in a 52 pt
-        /// row, and real taps open its menu over 49 pt of that row (chessmirror#31).
+        /// row, and real taps open its menu over 49 pt of that row.
         var row: CGRect? = nil
 
         /// Where a finger presses it: its reach in a bar, its row in a list, else its own frame.
