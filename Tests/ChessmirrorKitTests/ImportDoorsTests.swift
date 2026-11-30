@@ -8,6 +8,12 @@ import Testing
 /// (GLOSSARY.md, docs/adr/0045). Every answer here was a screenshot away while it was the sheet's.
 @MainActor
 @Suite(.speaking(.chinese)) struct ImportDoorsTests {
+    @Test func everySiteHasTheDoorThatNamesIt() {
+        for site in PGNImport.Site.allCases {
+            #expect(ImportDoors.Door(site: site).site == site)
+        }
+    }
+
     /// Two of somebody's own games, in the shape the user endpoint hands them over.
     private static let myGames = """
     [Event "Rated Blitz game"]

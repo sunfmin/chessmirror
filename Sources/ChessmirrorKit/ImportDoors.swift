@@ -32,6 +32,11 @@ import Foundation
             }
         }
 
+        /// The door that belongs to a site — the inverse of `site`, so the pairing is written once.
+        public init(site: PGNImport.Site) {
+            self = Self.allCases.first { $0.site == site }!
+        }
+
         /// A door that asks for a username rather than a link.
         public var asksForPlayer: Bool {
             site.map { PGNImport.Site.withPlayers.contains($0) } ?? false
