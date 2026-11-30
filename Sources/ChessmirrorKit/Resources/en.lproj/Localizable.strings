@@ -28,11 +28,6 @@
 "origin.imported" = "Imported";
 "origin.practised" = "Practice";
 
-"quality.blunder" = "Blunder";
-"quality.mistake" = "Mistake";
-"quality.inaccuracy" = "Inaccuracy";
-"quality.fine" = "Fine";
-
 "verb.take" = "Take";
 "verb.trade" = "Trade";
 "verb.attack" = "Attack";

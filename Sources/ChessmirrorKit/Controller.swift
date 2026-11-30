@@ -51,15 +51,6 @@ public enum MoveQuality: String, Hashable, Sendable, CaseIterable {
     case inaccuracy
     case fine
 
-    public var label: String {
-        switch self {
-        case .blunder: localized("quality.blunder")
-        case .mistake: localized("quality.mistake")
-        case .inaccuracy: localized("quality.inaccuracy")
-        case .fine: localized("quality.fine")
-        }
-    }
-
     /// The marks these get in annotated chess, which is what a move list shows.
     public var mark: String {
         switch self {

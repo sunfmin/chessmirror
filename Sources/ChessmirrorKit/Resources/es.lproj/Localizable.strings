@@ -26,11 +26,6 @@
 "origin.imported" = "Importada";
 "origin.practised" = "Práctica";
 
-"quality.blunder" = "Error grave";
-"quality.mistake" = "Error";
-"quality.inaccuracy" = "Imprecisión";
-"quality.fine" = "Correcta";
-
 "verb.take" = "Capturar";
 "verb.trade" = "Cambiar";
 "verb.attack" = "Atacar";
