@@ -832,6 +832,11 @@
     "sentence": "They are treated as unreviewed — absent a `ReviewDepth`, the numbers are read for display and never for ranking.",
     "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:58"
   },
+  "78a3a99740fd": {
+    "mark": "promise",
+    "sentence": "During a game the per-move scores are at whatever depth was reached, so they are drawn as provisional and never fed into a Review, which needs one uniform Depth (ADR 0016).",
+    "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:22"
+  },
   "79390d8c0464": {
     "mark": "not",
     "sentence": "**The switch always moves.**",
@@ -1213,6 +1218,11 @@
     "source": "GLOSSARY.md:231",
     "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
   },
+  "a368b4567ec0": {
+    "mark": "not",
+    "sentence": "The three never overlap in time anyway.",
+    "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:6"
+  },
   "a445ac4ab058": {
     "mark": "not",
     "sentence": "The clock is untouched: Mirrored Time and a named number of seconds are the courtesy they always were, not a level.",
@@ -1540,6 +1550,11 @@
     "sentence": "Spending it, rather than simply never reading it, is what keeps the common case free.",
     "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:28",
     "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+  },
+  "d4d8bcb78ff5": {
+    "mark": "promise",
+    "sentence": "The engine only plays from the **latest** position, so browsing back pauses a self-playing game and 回到最新 carries it on, with no stop button.",
+    "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:24"
   },
   "d55eadab765c": {
     "mark": "not",
