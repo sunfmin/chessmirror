@@ -325,9 +325,7 @@ public enum PGNImport {
         if let event = pgn.tag(PGN.Tags.event), !event.isEmpty, !Self.namelessEvents.contains(event) {
             return event
         }
-        let white = pgn.playerName(.white) ?? "?"
-        let black = pgn.playerName(.black) ?? "?"
-        if white != "?" || black != "?" { return localized("import.name.players", white, black) }
+        if let players = players(of: pgn) { return players }
         if let date = PGN.playedOn(pgn.tag(PGN.Tags.date)) { return date }
         return localized("import.name.chapter", ordinal)
     }
@@ -387,11 +385,17 @@ public enum PGNImport {
     /// play each other more than once an evening, and two rows a person cannot tell apart are
     /// two rows they cannot choose between.
     private static func playersAndDate(of pgn: PGN) -> String? {
+        guard let players = players(of: pgn) else { return nil }
+        return playedAt(pgn).map { "\(players) · \($0)" } ?? players
+    }
+
+    /// 「白 对 黑」 — nil when neither player is known, because a whole study of `? 对 ?` would
+    /// dedup into one game.
+    private static func players(of pgn: PGN) -> String? {
         let white = pgn.playerName(.white) ?? "?"
         let black = pgn.playerName(.black) ?? "?"
         guard white != "?" || black != "?" else { return nil }
-        let players = localized("import.name.players", white, black)
-        return playedAt(pgn).map { "\(players) · \($0)" } ?? players
+        return localized("import.name.players", white, black)
     }
 
     /// What dedup compares one game against another by.
@@ -404,7 +408,6 @@ public enum PGNImport {
     public static func identity(of pgn: PGN, named name: String) -> String {
         siteGameID(of: pgn) ?? name
     }
-
 
     // -------------------------------------------------------------- applying
 
@@ -518,13 +521,7 @@ public struct URLSessionPGNFetcher: PGNFetching, Sendable {
     public func recent(
         of user: String, count: Int = PGNImport.recentGames, on site: PGNImport.Site = .lichess
     ) async {
-        let door: ImportDoors.Door =
-            switch site {
-            case .lichess: .lichess
-            case .chessCom: .chessCom
-            case .chessease: .chessease
-            }
-        await through(door, input: user, count: count)
+        await through(ImportDoors.Door(site: site), input: user, count: count)
     }
 
     /// The one way in, whatever the door: ask it for its plan, then read the plan's text.
