@@ -206,11 +206,29 @@ says = "The engine only plays from the **latest** position, so browsing back pau
 source = "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:24"
 check = ["test"]
 
+# held by: BoardIntakeTests "a legal reading opens as a game"
+[[promise]]
+name = "a-legal-reading-opens-as-a-game"
+says = "Recognition goes straight to the Game: the recognised Position opens as a playable board"
+source = "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:3"
+check = ["test"]
+
+# held by: AskedMoveTests "a photographed game keeps offering the pieces back; an imported one never asks"
+# (unconfirmedSquares is the shaky set until the first move), GameScreenTests "a freshly
+# recognised board offers the editor and rings what it was unsure of"
+[[promise]]
+name = "shaky-squares-ringed-on-the-played-board"
+says = "The recogniser may be wrong, never *quietly* wrong: the doubt is shown where the user is looking, not on a screen held in front of them."
+source = "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:14"
+check = ["test"]
+
+# held by: GameOffersTests "a correction goes back only where nothing is played"
+# (replaceStart refuses once a move is played; the editor then opens a second game)
 [[promise]]
 name = "editing-only-before-the-first-move"
-says = "Editing is allowed only while the Game has no moves."
-source = "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:65"
-kept = "no test found holding the Piece Editor shut once a game has a move"
+says = "Editing is allowed only before the first move, since a new start would invalidate moves played"
+source = "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:34"
+check = ["test"]
 
 # held by: GameFolderTests "a coordinated write lands, reads back and is removable"
 [[promise]]
