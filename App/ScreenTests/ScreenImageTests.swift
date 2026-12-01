@@ -75,7 +75,7 @@ struct ScreenImageTests {
     }
 
     /// A list row whose content is one control is pressed anywhere on the row — real taps opened an
-    /// About picker's menu over 49 pt of its 52 pt row while it reported 34 pt (chessmirror#31) —
+    /// About picker's menu over 49 pt of its 52 pt row while it reported 34 pt —
     /// so it is held to its row. A small button beside a row's text is pressed only where it is.
     @Test("a control that is its list row's content is held to the row, and nothing else is")
     func rowContentIsHeldToItsRow() async throws {
