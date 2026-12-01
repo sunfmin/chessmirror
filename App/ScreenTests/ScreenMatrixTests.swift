@@ -158,9 +158,9 @@ struct ScreenMatrix {
 
     @Test("every screen keeps its layout in each row", arguments: cases)
     func holdsItsLayout(_ screen: Screen, _ row: Row) async throws {
-        let spoken = Speech.language
-        Speech.language = row.language
-        defer { Speech.language = spoken }
+        let spoken = Speech.chosen
+        Speech.chosen = row.language
+        defer { Speech.chosen = spoken }
         let rendered = try await draw(screen, row)
         #expect(rendered.says(screen.ownWord), "\(screen) in \(row) does not say \(screen.ownWord)")
         for name in screen.names(at: row) {

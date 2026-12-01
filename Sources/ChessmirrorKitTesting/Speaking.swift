@@ -36,9 +36,9 @@ public struct Speaking: TestTrait, SuiteTrait, TestScoping {
         guard draws else {
             return try await Speech.speaking(language) { try await function() }
         }
-        let spoken = Speech.language
-        Speech.language = language
-        defer { Speech.language = spoken }
+        let spoken = Speech.chosen
+        Speech.chosen = language
+        defer { Speech.chosen = spoken }
         try await Speech.speaking(language) { try await function() }
     }
 }
