@@ -302,6 +302,11 @@
     "sentence": "The bridge never goes through the UCI loop (0002). `Engine::set_position` and `Position::set`",
     "source": "docs/adr/0053-the-engine-is-stockfish-19.md:34"
   },
+  "29d2e078ae14": {
+    "mark": "promise",
+    "sentence": "Editing is allowed only before the first move, since a new start would invalidate moves played; a position noticed late is fixed by a fresh Recognition.",
+    "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:34"
+  },
   "2a1dacf3558d": {
     "mark": "promise",
     "sentence": "**记录线 (Record line)**: The 掉幅 at which a move is written down, and at which 把关 takes it back: 把关's only dial (docs/adr/0046).",
@@ -790,6 +795,12 @@
     "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:28",
     "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
   },
+  "6e7aa3d2daab": {
+    "mark": "not",
+    "sentence": "The editor holds only what the Game screen cannot express (pieces on Squares, castling, en passant); nothing operable on the Game screen is duplicated there.",
+    "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:27",
+    "why": "a description: c257 is the history of a decision; 6e7a is what the editor screen is built to hold, its composition, nothing a run of chessmirror could break"
+  },
   "6ed34c313be8": {
     "mark": "promise",
     "sentence": "Rules Queries never touch the searching `Engine` instance, so there is no race with the search threads — the bridge owns no shared mutable state at all.",
@@ -826,6 +837,11 @@
     "mark": "promise",
     "sentence": "The finder talks only about the **latest** position of a Game in progress.",
     "source": "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:9"
+  },
+  "76355d45ad34": {
+    "mark": "promise",
+    "sentence": "Recognition goes straight to the Game: the recognised Position opens as a playable board, and the screen ADR-0008 made mandatory is now the Piece Editor, one tap away, entered only when something came out wrong.",
+    "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:3"
   },
   "7754dc3e308d": {
     "mark": "promise",
@@ -1445,6 +1461,12 @@
     "sentence": "`PositionSearches` never commits a shallower result over a deeper one, which a re-search of a position a 复判 had answered would otherwise have done (ADR 0041).",
     "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:59"
   },
+  "c257422d0b9c": {
+    "mark": "not",
+    "sentence": "Revises ADR-0008, whose reasoning about what can go wrong stands; only where the screen sits in the flow changed.",
+    "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:5",
+    "why": "a description: c257 is the history of a decision; 6e7a is what the editor screen is built to hold, its composition, nothing a run of chessmirror could break"
+  },
   "c52fd52cb7dc": {
     "mark": "not",
     "sentence": "The opponent gets what every live position search gets, and the screen says so where the clock used to be named — 「10 秒 / 20 层」 on the engine's bar.",
@@ -1688,6 +1710,11 @@
     "sentence": "Recognition already straightens the board and knows its rect in the picture it read, so the picture cut to that rect is square and in board coordinates: laid under an eight-by-eight board, every square of the photograph lands on the square it was read from, and a piece read wrong is two different things in one square with no eye travel between two grids.",
     "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:49",
     "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+  },
+  "ed0113d49943": {
+    "mark": "promise",
+    "sentence": "The recogniser may be wrong, never *quietly* wrong: the doubt is shown where the user is looking, not on a screen held in front of them.",
+    "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:14"
   },
   "ed69fbcc96c2": {
     "mark": "not",
