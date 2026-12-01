@@ -85,15 +85,12 @@ public enum Language: String, CaseIterable, Sendable, Identifiable, Codable {
 ///
 /// Global for the same reason `Sounds` is: the language is a fact about the app rather than a
 /// value each screen should have to be handed, and threading a table through every view would
-/// grow exactly the ritual the rest of this package exists to remove. Settable, because a person
-/// can say what they want to read regardless of what the phone is set to — and because a test
-/// that renders a screen has to be able to name the language it is photographing.
+/// grow exactly the ritual the rest of this package exists to remove. Set through `chosen`, the
+/// one door: a person can say what they want to read regardless of what the phone is set to, and
+/// a test that renders a screen names the language it is photographing the same way.
 public enum Speech {
     /// The language every lookup answers in.
-    public static var language: Language {
-        get { scoped ?? box.language }
-        set { box.language = newValue }
-    }
+    public static var language: Language { scoped ?? box.language }
 
     /// Everything said inside `body` is said in `language`, whatever the app is set to.
     ///
@@ -146,19 +143,12 @@ public enum Speech {
         private var tables: [Language: Bundle] = [:]
 
         var language: Language {
-            get {
-                lock.lock()
-                defer { lock.unlock() }
-                if let stored { return stored }
-                let followed = Language.matching(Locale.preferredLanguages) ?? .english
-                stored = followed
-                return followed
-            }
-            set {
-                lock.lock()
-                stored = newValue
-                lock.unlock()
-            }
+            lock.lock()
+            defer { lock.unlock() }
+            if let stored { return stored }
+            let followed = Language.matching(Locale.preferredLanguages) ?? .english
+            stored = followed
+            return followed
         }
 
         var chosen: Language? {
