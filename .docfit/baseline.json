@@ -49,9 +49,6 @@
       "ADR-0005"
     ]
   },
-  "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md": {
-    "paragraph": 746
-  },
   "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md": {
     "bytes": 3733,
     "paragraph": 1021
