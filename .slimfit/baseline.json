@@ -36,6 +36,14 @@
       "commits_90d": 16,
       "commits_total": 16,
       "reason": "Deep enough after #68 split out SiteAddress and #72 removed the last two doubled facts: one pure enum (Status, Site, Error, plan/outcome, naming and dedup identity) behind the one stateful ImportSession and the one write, each a fact the import's callers would otherwise repeat; the size is the error and naming catalogue, not pass-through."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Game.swift",
+      "prod_lines": 477,
+      "commits_90d": 8,
+      "commits_total": 8,
+      "reason": "Deep after #77 folded Ply's nine forwarding properties into one dynamic-member subscript: a Game is two stored facts (start, plies) with every position derived, behind one value type. Each setX(atPly:) guards its index and holds an invariant callers would otherwise repeat (evaluations and Lines only through a Review with its Depth, adr 0016; refusals carried through branch, promote, undo and rewind, adr 0037/0043), and each has 7-67 callers. The size is documented rules, not pass-through; splitting scoresheet, review readings or the tree out would scatter the one value and add forwarders."
     }
   ],
   "measured": {

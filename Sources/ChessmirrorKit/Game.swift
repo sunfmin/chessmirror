@@ -6,6 +6,7 @@ public struct Game: Hashable, Sendable {
     /// One move as played, kept with the SAN it was written as. SAN is stored rather than
     /// recomputed because it depends on the position the move was made in, and that
     /// position is gone once the move is played.
+    @dynamicMemberLookup
     public struct Ply: Hashable, Sendable {
         /// Everything said *about* a move rather than the move itself.
         ///
@@ -13,8 +14,8 @@ public struct Game: Hashable, Sendable {
         /// so anything that replays puts it back through `takeAnnotations`. That used to copy
         /// nine fields one by one, with the comment already confessing the failure mode: "a
         /// field being added and only two of the three call sites remembering it." A struct
-        /// cannot be half-copied. The fields stay reachable one by one below — the interface is
-        /// unchanged — but they are windows onto this.
+        /// cannot be half-copied. The fields stay reachable one by one on the Ply, through its
+        /// dynamic-member subscript.
         public struct Annotations: Hashable, Sendable {
             /// White-relative score after this move, written by a **Review and by nothing else**
             /// (docs/adr/0016).
@@ -82,41 +83,13 @@ public struct Game: Hashable, Sendable {
         /// assignment when a line is replayed (`takeAnnotations`).
         public var annotations = Annotations()
 
-        public var evaluation: Score? {
-            get { annotations.evaluation }
-            set { annotations.evaluation = newValue }
-        }
-        public var importedEvaluation: Score? {
-            get { annotations.importedEvaluation }
-            set { annotations.importedEvaluation = newValue }
-        }
-        public var line: [String] {
-            get { annotations.line }
-            set { annotations.line = newValue }
-        }
-        public var tried: [Tried] {
-            get { annotations.tried }
-            set { annotations.tried = newValue }
-        }
-        public var variations: [[Ply]] {
-            get { annotations.variations }
-            set { annotations.variations = newValue }
-        }
-        public var isTrunk: Bool {
-            get { annotations.isTrunk }
-            set { annotations.isTrunk = newValue }
-        }
-        public var hints: Int {
-            get { annotations.hints }
-            set { annotations.hints = newValue }
-        }
-        public var judgement: Judgement? {
-            get { annotations.judgement }
-            set { annotations.judgement = newValue }
-        }
-        public var strength: Strength? {
-            get { annotations.strength }
-            set { annotations.strength = newValue }
+        /// Each field of `annotations`, reachable as if it were the Ply's own: `ply.evaluation`
+        /// reads and writes `ply.annotations.evaluation`. One subscript rather than a forwarding
+        /// property per field, so a field added to `Annotations` is reachable here with nothing
+        /// else to remember.
+        public subscript<Value>(dynamicMember field: WritableKeyPath<Annotations, Value>) -> Value {
+            get { annotations[keyPath: field] }
+            set { annotations[keyPath: field] = newValue }
         }
 
         public struct Judgement: Hashable, Sendable {
