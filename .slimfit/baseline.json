@@ -1,13 +1,13 @@
 {
   "suites": {
     "swift": {
-      "prod_lines": 12760,
-      "test_lines": 14367,
-      "tests": 816,
+      "prod_lines": 12706,
+      "test_lines": 14386,
+      "tests": 818,
       "failures": 0,
       "test_seconds": 92.959,
-      "covered_lines": 9643,
-      "uncovered_lines": 563
+      "covered_lines": 9615,
+      "uncovered_lines": 551
     }
   },
   "loosened": [],
@@ -56,8 +56,8 @@
   ],
   "measured": {
     "swift": {
-      "uncovered_lines": 563,
-      "test_seconds": 104.715
+      "uncovered_lines": 551,
+      "test_seconds": 102.541
     }
   }
 }
