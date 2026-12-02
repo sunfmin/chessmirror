@@ -46,10 +46,6 @@
       "ADR-0005"
     ]
   },
-  "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md": {
-    "bytes": 3733,
-    "paragraph": 1021
-  },
   "docs/adr/0014-the-import-sheet-has-four-doors-and-one-pipeline-behind-them.md": {
     "pointers": [
       "docs/adr/0014"
