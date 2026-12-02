@@ -68,8 +68,8 @@ struct ScreenMatrix {
             }
         }
 
-        /// The names this screen draws that a squeezed layout broke (chessmirror#32), each in the
-        /// face it is set in at the row's text size.
+        /// The names this screen draws that a squeezed layout broke at accessibility text sizes,
+        /// mid-word or truncated, each in the face it is set in at the row's text size.
         @MainActor func names(at row: Row) -> [Name] {
             let size = row.typeSize
             switch self {
