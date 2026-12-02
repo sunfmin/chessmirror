@@ -44,6 +44,14 @@
       "commits_90d": 8,
       "commits_total": 8,
       "reason": "Deep after #77 folded Ply's nine forwarding properties into one dynamic-member subscript: a Game is two stored facts (start, plies) with every position derived, behind one value type. Each setX(atPly:) guards its index and holds an invariant callers would otherwise repeat (evaluations and Lines only through a Review with its Depth, adr 0016; refusals carried through branch, promote, undo and rewind, adr 0037/0043), and each has 7-67 callers. The size is documented rules, not pass-through; splitting scoresheet, review readings or the tree out would scatter the one value and add forwarders."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameLibrary.swift",
+      "prod_lines": 262,
+      "commits_90d": 11,
+      "commits_total": 11,
+      "reason": "Deep after #82 gave the collision-naming rule one home (GameFolder.unclaimed, shared with the iCloud move): GameLibrary is the one owner of games-as-files — the listing (gather/reload off the main thread), the chained write with its unsaved set (adr 0054), tag changes in one pass, the import-review chain and the picture sidecars — over one GameFolder. Each needs the same entries and writeChain state; tests reach it only through its public calls plus written()/waitForImportReviews(). The churn is features landing at that seam (failed-save state c75a2ac, tag names a4485e1, iCloud adapter 7ea4638); splitting review or pictures out would add forwarders over that shared state, not depth."
     }
   ],
   "measured": {
