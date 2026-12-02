@@ -283,12 +283,7 @@ import Foundation
     /// played.
     public func newURL(now: Date = Date()) -> URL {
         let stamp = Self.stampFormatter.string(from: now)
-        var url = directory.appending(path: "chessmirror-\(stamp).pgn")
-        var suffix = 2
-        while FileManager.default.fileExists(atPath: url.path) {
-            url = directory.appending(path: "chessmirror-\(stamp)-\(suffix).pgn")
-            suffix += 1
-        }
+        let url = GameFolder.unclaimed("chessmirror-\(stamp)", "pgn", in: directory)
         // In the form the listing will give it back in (`gather`), so the file a session saves
         // to and the row it comes back as are one key.
         return url.resolvingSymlinksInPath()
@@ -373,12 +368,7 @@ import Foundation
     public func keepPhotograph(_ image: RGBImage) -> URL? {
         guard let data = image.pngData else { return nil }
         let stamp = Self.stampFormatter.string(from: Date())
-        var url = directory.appending(path: "chessmirror-photo-\(stamp).png")
-        var suffix = 2
-        while FileManager.default.fileExists(atPath: url.path) {
-            url = directory.appending(path: "chessmirror-photo-\(stamp)-\(suffix).png")
-            suffix += 1
-        }
+        let url = GameFolder.unclaimed("chessmirror-photo-\(stamp)", "png", in: directory)
         guard folder.write(data, to: url) else { return nil }
         return url
     }
