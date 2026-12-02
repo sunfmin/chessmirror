@@ -76,6 +76,22 @@ import Testing
                 "the file saved and the file listed are one row, not two keys for one game")
     }
 
+    @Test("two games saved in the same second get a file each")
+    func sameSecondGames() throws {
+        let directory = try directory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let library = GameLibrary(folder: GameFolder(url: directory))
+        let now = Date()
+
+        let first = library.newURL(now: now)
+        #expect(library.write(try pgn(), to: first))
+        let second = library.newURL(now: now)
+        #expect(second != first, "the second does not land on the first")
+        #expect(second.deletingPathExtension().lastPathComponent
+            == first.deletingPathExtension().lastPathComponent + "-2")
+        #expect(second.pathExtension == "pgn")
+    }
+
     @Test("a kept photograph lands on disk, never over another, and never as a game")
     func keptPhotographs() throws {
         let directory = try directory()

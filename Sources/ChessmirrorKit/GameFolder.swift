@@ -117,17 +117,28 @@ import Foundation
         )) ?? []
 
         for file in local {
-            var destination = cloud.appending(path: file.lastPathComponent)
-            var suffix = 2
-            while manager.fileExists(atPath: destination.path) {
-                let stem = file.deletingPathExtension().lastPathComponent
-                destination = cloud
-                    .appending(path: "\(stem)-\(suffix)")
-                    .appendingPathExtension(file.pathExtension)
-                suffix += 1
-            }
+            let destination = unclaimed(
+                file.deletingPathExtension().lastPathComponent, file.pathExtension,
+                in: cloud, using: manager
+            )
             try? manager.setUbiquitous(true, itemAt: file, destinationURL: destination)
         }
+    }
+
+    /// `stem.ext` in `directory`, or else `stem-2.ext`, `stem-3.ext`, … — the first name no file
+    /// holds. The one rule for a file that must never land on another: a game saved in the same
+    /// second as the last, a photograph kept a moment after another, a local game moved up into
+    /// an iCloud folder that already has one by that name.
+    nonisolated static func unclaimed(
+        _ stem: String, _ ext: String, in directory: URL, using manager: FileManager = .default
+    ) -> URL {
+        var url = directory.appending(path: "\(stem).\(ext)")
+        var suffix = 2
+        while manager.fileExists(atPath: url.path) {
+            url = directory.appending(path: "\(stem)-\(suffix).\(ext)")
+            suffix += 1
+        }
+        return url
     }
 
     // ---------------------------------------------------------------- listening
