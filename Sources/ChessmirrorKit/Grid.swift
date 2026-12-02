@@ -34,23 +34,6 @@ public struct Grid<Element>: Sendable where Element: Sendable {
     public func map<Other>(_ transform: (Element) -> Other) -> Grid<Other> {
         Grid<Other>(width: width, height: height, values: values.map(transform))
     }
-
-    /// The sub-rectangle, clamped to what exists.
-    public func cropped(x: Int, y: Int, width cropWidth: Int, height cropHeight: Int) -> Grid {
-        let left = max(0, x)
-        let top = max(0, y)
-        let right = min(width, x + cropWidth)
-        let bottom = min(height, y + cropHeight)
-        guard right > left, bottom > top else {
-            return Grid(width: 0, height: 0, values: [])
-        }
-        var out = [Element]()
-        out.reserveCapacity((right - left) * (bottom - top))
-        for row in top..<bottom {
-            out.append(contentsOf: values[(row * width + left)..<(row * width + right)])
-        }
-        return Grid(width: right - left, height: bottom - top, values: out)
-    }
 }
 
 /// Perceived brightness, 0...255 per pixel.
