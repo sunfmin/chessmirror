@@ -44,9 +44,12 @@ struct IPadLayout {
     @Test("the whole board is on screen, square, and as large as the window allows", arguments: windows)
     func theBoardFits(_ window: Window) async throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
-        let engine = ScriptedEngine([GameScreenScreenshots.opinion(.centipawns(30))], isEndless: true)
+        let opinion = [GameScreenScreenshots.opinion(.centipawns(30))]
+        let engine = ScriptedEngine(opinion, isEndless: true)
         let session = GameSession.fresh(game, engine: engine)
-        let rendered = await ScreenImage.write("ipad-game-\(window.name)", size: window.size) {
+        let rendered = await ScreenImage.write(
+            "ipad-game-\(window.name)", size: window.size, until: ScreenImage.searched(opinion)
+        ) {
             NavigationStack { GameScreen(session: session, path: .constant([])) }
                 .environment(EngineHost(engine))
                 .environment(GameLibrary()).environment(CollectionShelf(library: GameLibrary()))

@@ -150,10 +150,15 @@ enum ScreenImage {
     ///     Home button, and is how a screen gets photographed at a size this run does not have. A
     ///     subject that wants a different text size or colour scheme says so itself, on its own view:
     ///     wrapping it here would put an `AnyView` in the app's own render path.
+    ///   - condition: what the screen has to say before it is taken, for a screen that is told
+    ///     something after it appears (a scripted engine's snapshot). Quiet is not the same as
+    ///     told: under load the screen can sit still on 正在计算 for longer than two harvests
+    ///     before the snapshot reaches it (chessmirror#92).
     static func write(
         _ name: String,
         style: UIUserInterfaceStyle = .light,
         size: CGSize? = nil,
+        until condition: ([String]) -> Bool = { _ in true },
         interact: ((UIWindow) async -> Void)? = nil,
         sourceLocation: SourceLocation = #_sourceLocation,
         of subject: () -> some View
@@ -188,7 +193,7 @@ enum ScreenImage {
         window.makeKeyAndVisible()
         window.layoutIfNeeded()
         await $drawing.withValue(window) {
-            await settle(sourceLocation: sourceLocation)
+            await settle(until: condition, sourceLocation: sourceLocation)
             if let interact {
                 await interact(window)
                 await settle(sourceLocation: sourceLocation)

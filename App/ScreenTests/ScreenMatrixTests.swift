@@ -203,8 +203,10 @@ struct ScreenMatrix {
         defer { try? FileManager.default.removeItem(at: directory) }
         let name = "matrix-\(screen.rawValue)-\(row.testDescription)"
 
-        func shoot(_ view: some View) async -> ScreenImage.Rendered {
-            await ScreenImage.write(name, style: row.style, size: row.size) {
+        func shoot(
+            _ view: some View, until condition: ([String]) -> Bool = { _ in true }
+        ) async -> ScreenImage.Rendered {
+            await ScreenImage.write(name, style: row.style, size: row.size, until: condition) {
                 view.dynamicTypeSize(row.typeSize)
             }
         }
@@ -229,12 +231,14 @@ struct ScreenMatrix {
                 AboutScreen().environment(quiet).environment(library).environment(shelf))
         case .game:
             let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
-            let engine = ScriptedEngine([GameScreenScreenshots.opinion(.centipawns(30))], isEndless: true)
+            let opinion = [GameScreenScreenshots.opinion(.centipawns(30))]
+            let engine = ScriptedEngine(opinion, isEndless: true)
             let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .engine], engine: engine)
             defer { session.suspend() }
             return await shoot(
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
-                    .environment(EngineHost(engine)).environment(library).environment(shelf))
+                    .environment(EngineHost(engine)).environment(library).environment(shelf),
+                until: ScreenImage.searched(opinion))
         case .drill:
             let game = try #require(Game(startFEN: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1"))
             let position = try #require(PositionKey(fen: game.state.fen))
