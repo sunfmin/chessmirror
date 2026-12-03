@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Each door carries its own facts — URL grammar, status meaning, dedup identity, naming rules — behind one place per door (`FetchPlan`, and the members of `PGNImport.Site` / `ImportDoors.Door`). A door says what it needs; the session only fetches.",
+  "source": "docs/adr/0014-the-import-sheet-has-four-doors-and-one-pipeline-behind-them.md:29",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Everything else in it stands: one engine, unbounded advice, Mirrored Time, and full strength for every search that is not the opponent's move.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:56",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

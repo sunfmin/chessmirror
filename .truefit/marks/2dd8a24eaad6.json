@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A reply is annotation on the move that stands, like the refusals it rides with ([ADR 0028](0028-a-mistake-is-a-position-and-the-games-are-its-occurrences.md)). Nothing derives from it, and the 错题 book reads the same two fields it always did.",
+  "source": "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:61",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

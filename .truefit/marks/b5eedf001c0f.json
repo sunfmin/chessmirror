@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Owning the validator turns out to be the better design anyway: it reports a structured issue with the squares to highlight — \"black has two kings, here and here\" — where a string from the engine could only be printed.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:35",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

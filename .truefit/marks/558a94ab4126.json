@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "0 : 1)` made it invisible — no card, no names, and every action that lives on a card gone.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:8",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

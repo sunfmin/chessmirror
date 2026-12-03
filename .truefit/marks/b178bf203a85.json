@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The Xcode project holds only SwiftUI views and the NNUE resource.",
+  "source": "docs/adr/0006-the-swift-code-is-a-multiplatform-package-with-a-thin-app-shell.md:5",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

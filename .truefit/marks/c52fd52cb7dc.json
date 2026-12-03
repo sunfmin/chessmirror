@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The opponent gets what every live position search gets, and the screen says so where the clock used to be named — 「10 秒 / 20 层」 on the engine's bar.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:16",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

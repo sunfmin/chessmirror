@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`cardFloor` (120pt) is what the board's reserve is aimed at and what the tests hold every screen to; it is not a clamp in the layout.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:30",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

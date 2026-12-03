@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every game after it — this run, or any run, the file being on disk — is played *at the > speed of a disk read*, move for move identical to the first, because Stockfish at 满力 is > deterministic and each position's answer was already written down.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:16",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

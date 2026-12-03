@@ -1,0 +1,5 @@
+{
+  "mark": "not",
+  "sentence": "sf_19 ships the same design in its own Makefile (`ARCH=arm64-universal`: the tree built as armv8 and as armv8-dotprod, renamed apart, picked at start from the CPU) and it does not replace this one: it renames with an LTO-object and awk pass that SwiftPM cannot run, and its CPU query is `getauxval` or `IsProcessorFeaturePresent`, Linux and Windows only — on Darwin sf_19 builds the dotprod slice alone (`macos-lipo`). A define and a sysctl do the same here with nothing to run (ADR-0053).",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:47"
+}

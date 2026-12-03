@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**分支 (Branch)**: A line played from an earlier position over the move that stood there; a game has one 树干, and every other line is a 树枝 (docs/adr/0043). _Avoid_: 变着, 变体, alternative, fork as the name of the line",
+  "source": "GLOSSARY.md:136"
+}

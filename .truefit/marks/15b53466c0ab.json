@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "They don't, because every symbol Stockfish defines is inside `namespace Stockfish`, and the dotprod target defines `Stockfish=StockfishDotprod`: the preprocessor moves the whole second copy into a namespace of its own.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:22",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

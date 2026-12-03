@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Naming a move was always a separate job from deciding what to ask about, and it is the half 0017 got right.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:44",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "During a game the per-move scores are at whatever depth was reached, so they are drawn as provisional and never fed into a Review, which needs one uniform Depth (ADR 0016).",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:22"
+}

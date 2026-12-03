@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The strongest signal the app has, and the only one allowed to jump the queue.",
+  "source": "GLOSSARY.md:98",
+  "why": "the same promise as recurrence-alone-jumps-the-queue, registered from docs/adr/0028-a-mistake-is-a-position-and-the-games-are-its-occurrences.md:28"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "An imported game with no 错招 row read as a clean game, which is the one thing an unreviewed game must never read as — it is a game nobody has judged, not a game with nothing wrong in it.",
+  "source": "docs/adr/0044-an-imported-games-review-is-asked-for-and-says-how-far-it-has-got.md:7",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

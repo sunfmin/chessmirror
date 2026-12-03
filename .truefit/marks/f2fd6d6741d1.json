@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "马上走 plays what the toss picked, not the first line: both read `thinkingBest`, which is settled once per snapshot by `opponentMove`, so the two can never name different moves.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:64"
+}

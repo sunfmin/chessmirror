@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The Game is the only truth and it lives in Swift.",
+  "source": "docs/adr/0003-borrow-stockfish-for-rules-queries-behind-a-stateless-bridge.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

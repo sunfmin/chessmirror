@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "It waits, at most `ScreenImage.settleLimit`, until the screen's words stop changing (`ScreenImage.settle(until:)` adds a condition of the test's own), with animations off; it fails a test whose screen never settles, that it cannot hear (the accessibility switch missing or off), or that says nothing.",
+  "source": "README.md:133"
+}

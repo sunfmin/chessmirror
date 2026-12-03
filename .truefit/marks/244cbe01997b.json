@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "细判 weighs every move at full strength at every 棋力, and so do hints, cards and the 战术发现器: a 掉幅 has to mean the same thing in every game or the 错题本 cannot add games up (ADR 0016, 0027), and a gentler 正着 is already a higher 拦截线.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:28",
+  "why": "the same promise as strength-never-shapes-what-a-move-costs, registered from GLOSSARY.md:103"
+}

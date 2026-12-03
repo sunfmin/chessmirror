@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every move writes the game (0010), and nothing said when that write failed.",
+  "source": "docs/adr/0054-a-save-that-did-not-land-is-said-until-one-does.md:3",
+  "why": "the history of the bug ADR 0054 fixes: what the app did before, not what it does"
+}

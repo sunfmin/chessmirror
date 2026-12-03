@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Then every live search in the app was made one search (commit 43191ca): the position in front of the player is searched once, for ten seconds or to depth twenty, and 细判, the hint ladder, the cards, an asked move and the opponent's own move all read that one result.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:4",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

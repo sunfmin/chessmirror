@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "An entry that has had a move played out of it is **spent**, and a spent entry never stands in for a second opponent: the search runs again, at the everyday 搜索预算.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:24"
+}

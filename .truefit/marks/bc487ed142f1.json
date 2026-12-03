@@ -1,0 +1,5 @@
+{
+  "mark": "not",
+  "sentence": "On Darwin the Makefile's `macos-lipo` builds the arm64 slice as dotprod alone — right for every Apple-silicon Mac, and the A12 crash 0052 exists to avoid on an iPad.",
+  "source": "docs/adr/0053-the-engine-is-stockfish-19.md:73"
+}

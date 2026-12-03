@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**练习日志 (Practice log)**: What the player actually did, never what is due (docs/adr/0029). _Avoid_: 进度, 统计, 状态",
+  "source": "GLOSSARY.md:95"
+}

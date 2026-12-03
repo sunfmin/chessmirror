@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A 复判's depth-28 analysis replaces the depth-20 entry for that position, and every later reader — the badge, the finder, the next 细判 there — gets the deeper answer without searching.",
+  "source": "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:21",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

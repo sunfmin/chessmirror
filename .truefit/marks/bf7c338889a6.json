@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The rung *is* a fact about the game and is written into it; what is remembered is only which rung to offer next.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:59",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every tile carries a number, the last one included: the 错招 at the position a game stops on is at the Ply one past the last move (ADR 0037), which is the Ply a move played there would take, and a word in the middle of a row of figures was a tile of a different kind.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:69",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

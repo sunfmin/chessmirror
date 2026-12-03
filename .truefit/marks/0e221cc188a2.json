@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "With one engine (ADR 0009) that means the limit is set for the opponent's move searches and cleared for every other search, the way MultiPV is already varied per search on the serial actor.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:31"
+}

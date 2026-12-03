@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It stops being survivable now that **which moves come back as a Drill is decided by ranking the differences between consecutive evaluations** (docs/adr/0017). A move whose \"before\" came from a Depth-10 live search and whose \"after\" came from lichess's Depth-30 cloud eval reads as an enormous swing that never happened: mixed provenance does not merely blur the ranking, it manufactures mistakes and hides real ones.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:15",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A mandatory screen shows the recognised Position beside the source image, highlights Shaky Squares, lets any square be edited, lets the Orientation be flipped, and exposes every Unknowable Field — side to move, castling rights, en passant square, halfmove clock.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:8",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

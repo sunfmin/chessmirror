@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The first cut left that out, which was only right for a refusal at the end of the game: playing a wrong move from an earlier position and walking away wrote the refusals as if they had happened where the game stopped, and read back they were nothing at all.",
+  "source": "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md:26",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

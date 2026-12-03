@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Beside the board those figures made every tile half as wide again as the thing worth looking at; under it a tile is its board, and the row holds nearly twice as many of them before anybody has to scroll.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:73",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

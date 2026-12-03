@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Only a Position Stockfish accepts can start a Game.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:11"
+}

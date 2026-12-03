@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Everything else in the app was already a portrait screen — a board above a deck — and landscape was reachable only by accident of a plist.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:91",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

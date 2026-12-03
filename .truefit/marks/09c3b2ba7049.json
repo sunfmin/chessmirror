@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The player makes them, names them, fills them with the heart (喜爱 by default, always there, never renamed), and a position may be in several.",
+  "source": "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:23",
+  "why": "the same promise as favourites-always-there, registered from GLOSSARY.md:178"
+}

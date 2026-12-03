@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Recognition never flows straight into a Game.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:8",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "No App Store device requirement can exclude an A12, so the build stopped asking for the instruction, and every device paid the 14% so that one could run.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:8",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

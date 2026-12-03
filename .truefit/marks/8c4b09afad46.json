@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Every engine move records the Elo it was made at**, as an annotation on that move — the way a judgement is (ADR 0027) and a refusal is written where it happened (ADR 0037). A 棋力 can change mid-game the way a Controller can, so a game is a sequence of stretches, and the 正着榜 credits each stretch to the rung it was played at; a stretch against a human is credited to no rung.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:35"
+}

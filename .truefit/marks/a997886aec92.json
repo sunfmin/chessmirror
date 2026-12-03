@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The choice between the mirror and a named clock is offered whenever the engine holds either Controller, because time is the only dial this app has — somebody asking for a stronger opponent is asking for a longer clock, and there is nothing else to give them.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:54",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

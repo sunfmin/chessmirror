@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**Only a Review writes `Ply.evaluation`.** One engine, one uniform Depth, one pass over the whole Game.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:26"
+}

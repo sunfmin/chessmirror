@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**分数曲线 (Score curve)**: The record's Scores as one shape: a level per position of a game, high where White is doing well, nil where nobody has scored it, drawn under the record strip once two positions are known (`ScoreCurve`). It is read off the record — the 细判 written on each move first, then the Review — and never off the live search.",
+  "source": "GLOSSARY.md:75"
+}

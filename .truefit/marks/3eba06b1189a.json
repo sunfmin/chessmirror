@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "正着数, 连正 and the 正着榜 are readings of the games and are never stored on their own; the library derives and caches them the way it derives the 错题本.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:65"
+}

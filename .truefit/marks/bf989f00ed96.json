@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Reads and writes go through `NSFileCoordinator` when the folder is iCloud's, so that a file being written by the sync daemon is never read halfway through.",
+  "source": "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:29"
+}

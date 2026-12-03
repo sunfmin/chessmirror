@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Stroke width and line joins must be honoured, not just fills: the Python Templates are rasterised with strokes included, and a fill-only silhouette is measurably thinner.",
+  "source": "docs/adr/0004-piece-paths-are-copied-into-swift-verbatim.md:19",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

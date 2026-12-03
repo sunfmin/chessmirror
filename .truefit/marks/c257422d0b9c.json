@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Revises ADR-0008, whose reasoning about what can go wrong stands; only where the screen sits in the flow changed.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:5",
+  "why": "a description: c257 is the history of a decision; 6e7a is what the editor screen is built to hold, its composition, nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**in a 练习, for the whole game** — a drill is played under 把关 ([ADR 0047](0047-practice-is-played-under-no-slips.md)), and the session kept the drill's value for as long as it lived, so a game played on from a 错题 could never be switched off;",
+  "source": "docs/adr/0048-the-no-slips-switch-always-moves.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

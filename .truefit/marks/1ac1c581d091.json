@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The answers stay on the record from one version to the next, so it runs only when they change.",
+  "source": "docs/adr/0055-the-release-signs-in-with-the-api-key-alone.md:22",
+  "why": "a fact of App Store Connect's and advice on when to run fastlane privacy: nothing a run of chessmirror could break"
+}

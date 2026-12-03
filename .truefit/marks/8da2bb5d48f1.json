@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**牌堆 (Deck)**: The findings under the record: 杀招 and 战术, two cards in one order that never changes, each shut until it is pressed (docs/adr/0025). A card with nothing behind it takes up no room, and none of them are dealt in a 把关 game — a card is an opinion about what to play.",
+  "source": "GLOSSARY.md:45",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

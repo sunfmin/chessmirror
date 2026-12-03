@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The switch used to be pressable only some of the time.",
+  "source": "docs/adr/0048-the-no-slips-switch-always-moves.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

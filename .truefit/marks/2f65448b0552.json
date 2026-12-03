@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`PositionSearches` keeps every finished result, and on device writes them to a file that survives relaunch (ADR 0041 made it keep the deepest one it knows). A reader of a position that has already been searched is answered out of that store inside a frame — which is the whole point for 细判, the badge, a card and a hint, and which for the opponent meant this:",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

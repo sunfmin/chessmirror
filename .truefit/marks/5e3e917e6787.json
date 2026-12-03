@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Nothing forces one build on every device: the choice can be made on the device, at run time, by the one thing that knows.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

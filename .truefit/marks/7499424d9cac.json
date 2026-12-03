@@ -1,0 +1,5 @@
+{
+  "mark": "not",
+  "sentence": "Measured on the development Mac (M5 Max) on 2026-11-22 with `scripts/engine-speed.sh -r 5`: the start position to depth 25 on one thread, the four builds interleaved, at a load average of 16–23 (chessmirror#15 has every run). The script now prints each run's time to the depth, because two versions search different trees and nodes per second compare nothing between them.",
+  "source": "docs/adr/0053-the-engine-is-stockfish-19.md:79"
+}

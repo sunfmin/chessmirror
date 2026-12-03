@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "[Practice facts](docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md)",
+  "source": "README.md:151",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

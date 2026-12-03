@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The book compares a move's cost with the cost of moves in other games, so every score in it has to come from one uniform pass (ADR 0016), and a move that stood enters it only from a Review.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:43"
+}

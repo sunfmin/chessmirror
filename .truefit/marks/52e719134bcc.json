@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**while a move was being weighed or an exercise had the board** — nothing may change the game's lines under a judgement, and every move played by hand with an engine attached is weighed, 把关 on or off, for up to ten seconds;",
+  "source": "docs/adr/0048-the-no-slips-switch-always-moves.md:6",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

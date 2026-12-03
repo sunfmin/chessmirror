@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "docs/adr/0025 kept the iPad's four orientations on the grounds that \"1032pt of height is room for all of it\". That was true of the height budget it was written against, and stopped being true when the budget went: the board became full bleed at every size, and on an iPad held sideways full bleed is a board 1376pt wide in a window 1032pt tall.",
+  "source": "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The finder talks only about the **latest** position of a Game in progress.",
+  "source": "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:9"
+}

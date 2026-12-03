@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every stage built for the photograph is, on a screenshot, either wasted time or a way to be wrong.",
+  "source": "docs/adr/0033-the-pixels-decide-whether-a-picture-was-drawn-or-photographed.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

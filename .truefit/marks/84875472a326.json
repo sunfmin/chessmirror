@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "That keeps the book derivable from the games ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)) without bringing back variation trees to hold a flat list.",
+  "source": "docs/adr/0031-the-player-no-longer-declares-a-reason.md:36",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

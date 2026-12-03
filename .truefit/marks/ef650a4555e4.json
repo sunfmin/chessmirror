@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Chinese is the language the app was written in and the one every other falls back to, key by key: a sentence that has not been translated yet comes out in Chinese rather than as a key, and a screen is never half in symbols.",
+  "source": "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:3"
+}

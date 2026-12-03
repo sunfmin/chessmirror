@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It was a rounded card inset from the page, which made it a different kind of thing from every row around it; the words 「本局 N 处错题」 and 「已退回」 went with it, to VoiceOver.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:64",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

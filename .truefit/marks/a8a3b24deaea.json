@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "\"Fully local\" is about the networks never being fetched, not about them living inside the executable.",
+  "source": "docs/adr/0002-drive-stockfish-through-its-engine-class-not-uci-text.md:19"
+}

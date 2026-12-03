@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Nothing it depends on changes during a game, so the board still never moves because the engine found another line.",
+  "source": "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:13"
+}

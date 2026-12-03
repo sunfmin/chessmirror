@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "ADR 0009 said there is no difficulty setting in this app, only a clock: the engine plays at full strength, and a player asking for a weaker opponent is asking for a shorter clock.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

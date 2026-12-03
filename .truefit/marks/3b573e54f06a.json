@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The reasoning was that the only two things ever writing a branch were a Drill's answer and a 五步计划, both gone, and that taking a move back and playing another is one game, not two.",
+  "source": "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md:4",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The engine only plays from the **latest** position, so browsing back is where a self-playing game pauses and 回到最新 is where it carries on.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:62"
+}

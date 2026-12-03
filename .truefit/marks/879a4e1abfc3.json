@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Mate and tactics findings appear only when available; tap a row to expand its answer.",
+  "source": "README.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

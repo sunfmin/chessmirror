@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Facts only: it records what happened and never what should happen next.",
+  "source": "GLOSSARY.md:156",
+  "why": "the same promise as scheduler-output-never-written, registered from docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:15"
+}

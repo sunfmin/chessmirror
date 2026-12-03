@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Until now CStockfish was built with the define set the Stockfish Makefile uses for `ARCH=armv8` and never with `ARCH=apple-silicon`'s, and Package.swift said why: the dotprod instructions that set adds took the start position from 11.0M to 12.5M nodes per second on the development Mac, and an A12 does not have them.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "They are treated as unreviewed — absent a `ReviewDepth`, the numbers are read for display and never for ranking.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:58"
+}
