@@ -1,0 +1,3 @@
+{"note": "DrillTests 'a finished drill leaves one line, with how long it took': Qh4 is played, its search comes back costing more than the line, the attempt fails and the log gains one line"}
+{"step": "Take", "state": {"game": "far", "judging": true, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Settle", "state": {"game": "far", "judging": false, "verdict": "failed", "judged": "far", "logged": 1}}

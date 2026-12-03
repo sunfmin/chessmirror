@@ -38,8 +38,9 @@ kept = "no test found holding the two-thread default or that opening a game star
 name = "a-drill-reply-within-two-points-passes"
 says = "Replies within two percentage points of the shared bounded evaluation pass; retry, Reveal, and Skip leave the real game intact."
 source = "README.md:52"
-check = ["test aSecondChoiceThatHoldsPasses"]
-why = "the verdict is a pure reading of one finished search, and retry, Reveal and Skip are taps the player orders; nothing in it runs at once or in an order the app does not choose"
+check = ["test aSecondChoiceThatHoldsPasses", "model drill"]
+why = "the drill model holds that the verdict is of the move on the board whatever order a cancelled search answers in; no simulation drives a drill yet"
+why_until = "2027-03-01"
 
 [[promise]]
 name = "imported-scores-never-exclude-local-judgements"
@@ -281,7 +282,8 @@ name = "recurrence-alone-jumps-the-queue"
 says = "复发 is the only thing allowed to jump the enrolment queue, whatever it cost."
 source = "docs/adr/0028-a-mistake-is-a-position-and-the-games-are-its-occurrences.md:28"
 check = ["test recurrenceOutranksSeverity, recurrenceBeatsCost"]
-why = "the enrolment order is a pure function of the files and the log, read when asked; nothing runs at once or in an order the app does not choose"
+why = "the enrolment order is a pure function of the files and the log, computed in one synchronous call on whatever they hold when asked; no step of it waits, so no order of events reaches inside it"
+why_forever = true
 
 [[promise]]
 name = "practice-log-is-append-only"
@@ -383,8 +385,9 @@ kept = "no test found holding a name that fetched nothing out of ImportMemory"
 name = "a-batch-pull-is-reviewed-at-once"
 says = "Pressing it writes every game not already in the library and **puts each one in the library's review chain at once** — this is the one place a Review starts without its own press (docs/adr/0044): the player pressed for the lot, and a batch pulled before a flight should be judged by the time the plane is up."
 source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:50"
-check = ["test backgroundImportWaitsForForegroundAndCanBeCancelled"]
-why = "the review chain runs one game at a time on the one engine; its yielding to the foreground is held by ImportReviewTests, and no simulation exists yet"
+check = ["test backgroundImportWaitsForForegroundAndCanBeCancelled, aBatchPullIsReviewedAtOnce", "model import-review"]
+why = "the import-review model holds every order of pulls, edits, deletes, engine failures and a quit against the chain; no simulation drives the library yet"
+why_until = "2027-03-01"
 
 [[promise]]
 name = "a-pull-carries-on-from-its-point"
@@ -409,7 +412,8 @@ name = "a-drill-arrives-under-no-slips"
 says = "The switch is forced on where the drill is made, so every door into one — the 日课 queue, 错题本's 练习 button, a screen test — gets the same game."
 source = "docs/adr/0047-practice-is-played-under-no-slips.md:16"
 check = ["test practiceCanLeaveTheGate"]
-why = "a drill is made in one place, once; no order of events chooses its switch"
+why = "the switch is set in Drill.init, one synchronous main-actor step before the drill exists to any door; no later step writes it but the player's own flip, so no order of events can leave a drill without it"
+why_forever = true
 
 [[promise]]
 name = "a-practice-tried-move-counts-in-the-book"
@@ -421,8 +425,9 @@ check = ["test aWrongAnswerIsTakenBackAndWrittenDown"]
 name = "practice-log-records-an-attempt-once"
 says = "The alternative — a practice-only kind of 试招 the book skips — was considered and refused: it would have made the book's sentence depend on where you were sitting, and it would have needed the one thing this repo does not have, a second place where a mistake is true ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)). The practice log still records the attempt exactly once, and FSRS still schedules off the log alone ([ADR 0030](0030-fsrs-decides-the-day-and-arts-decides-the-order.md)), so the two accounts do not feed each other: the book counts occasions, the log counts goes."
 source = "docs/adr/0047-practice-is-played-under-no-slips.md:32"
-check = ["test theLogGainsOneLine, twoLogsMergeByUnion"]
-why = "a go is written by one call when the drill settles, and two devices' logs merge by union; DrillTests holds both, and no simulation exists yet"
+check = ["test theLogGainsOneLine, twoLogsMergeByUnion", "model drill"]
+why = "the drill model holds every order of the move, the engine's answer, a cancel and a retry; no simulation drives a drill yet"
+why_until = "2027-03-01"
 
 [[promise]]
 name = "every-answered-mistake-leaves-a-file"
@@ -554,7 +559,8 @@ name = "recurrence-alone-jumps-the-queue-glossary"
 says = "the strongest signal, and the only one allowed to jump the queue."
 source = "GLOSSARY.md:63"
 check = ["test recurrenceOutranksSeverity, recurrenceBeatsCost"]
-why = "the enrolment order is a pure function of the files and the log, read when asked; nothing runs at once or in an order the app does not choose"
+why = "the enrolment order is a pure function of the files and the log, computed in one synchronous call on whatever they hold when asked; no step of it waits, so no order of events reaches inside it"
+why_forever = true
 
 [[promise]]
 name = "the-record-line-is-no-slips-only-dial"
@@ -618,3 +624,48 @@ says = "**错题本:** each wrong position once, across every game it occurred i
 source = "README.md:14"
 check = ["test twoGamesOneMistake, transpositionsMerge"]
 why = "the book is derived from the saved games as a pure function when asked; nothing runs at once or in an order the app does not choose"
+
+# The models (`truefit model`): the orders the app does not choose, one model per
+# promise and the factors behind it. `covers` is the code each action stands for.
+
+# One 练习 attempt: the move, the engine's answer and the player's cancel, in any order.
+[[model]]
+name = "drill"
+spec = "models/Drill.tla"
+config = "models/Drill.cfg"
+limit = 60
+commit = "825cd74cd0d777c3941f2dbab0eac0d49a9f8a2b"
+covers = [
+  { action = "Take", file = "Sources/ChessmirrorKit/Drill.swift", function = "Drill::take" },
+  { action = "Cancel", file = "Sources/ChessmirrorKit/Drill.swift", function = "Drill::cancel" },
+  { action = "Settle", file = "Sources/ChessmirrorKit/Drill.swift", function = "Drill::judge, Drill::settle" },
+  { action = "SearchFails", file = "Sources/ChessmirrorKit/Drill.swift", function = "Drill::judge" },
+]
+
+[model.trace]
+game = "r.state.game"
+judging = "r.state.judging"
+verdict = "r.state.verdict"
+judged = "r.state.judged"
+logged = "r.state.logged"
+
+# A batch pull and the library's review chain: pulls, edits, deletes, engine failures and a quit
+# while the chain judges one game at a time.
+[[model]]
+name = "import-review"
+spec = "models/ImportReview.tla"
+config = "models/ImportReview.cfg"
+limit = 60
+commit = "825cd74cd0d777c3941f2dbab0eac0d49a9f8a2b"
+covers = [
+  { action = "Pull", file = "Sources/ChessmirrorKit/PGNImport.swift", function = "PGNImport::write" },
+  { action = "StartReview, LandReview, ReviewFails", file = "Sources/ChessmirrorKit/GameLibrary.swift", function = "GameLibrary::reviewImported" },
+  { action = "Change", file = "Sources/ChessmirrorKit/GameLibrary.swift", function = "GameLibrary::write, GameLibrary::delete" },
+]
+
+[model.trace]
+pulled = "{r.state.pulled[i] : i \\in DOMAIN r.state.pulled}"
+queued = "{r.state.queued[i] : i \\in DOMAIN r.state.queued}"
+judging = "r.state.judging"
+reviewed = "{r.state.reviewed[i] : i \\in DOMAIN r.state.reviewed}"
+ended = "{r.state.ended[i] : i \\in DOMAIN r.state.ended}"
