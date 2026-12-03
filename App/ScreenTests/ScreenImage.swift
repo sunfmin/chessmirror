@@ -153,7 +153,7 @@ enum ScreenImage {
     ///   - condition: what the screen has to say before it is taken, for a screen that is told
     ///     something after it appears (a scripted engine's snapshot). Quiet is not the same as
     ///     told: under load the screen can sit still on 正在计算 for longer than two harvests
-    ///     before the snapshot reaches it (chessmirror#92).
+    ///     before the snapshot reaches it (a fast gate of 2026-12-03, tests at 138s against 93s).
     static func write(
         _ name: String,
         style: UIUserInterfaceStyle = .light,

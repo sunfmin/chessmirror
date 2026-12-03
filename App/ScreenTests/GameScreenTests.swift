@@ -1319,7 +1319,7 @@ struct BoardStandsStill {
 extension ScreenImage {
     /// Until the screen shows how deep the deepest of `snapshots` got: what a picture of a screen
     /// searched by a scripted engine waits for, so it is of the screen the engine was scripted to
-    /// tell, not of the quiet moment before the snapshot reached it (chessmirror#92).
+    /// tell, not of the quiet moment before the snapshot reached it.
     static func searched(_ snapshots: [Analysis]) -> ([String]) -> Bool {
         let depth = localized("game.depth", snapshots.map(\.depth).max() ?? 0)
         return { words in words.contains { $0.contains(depth) } }
