@@ -1,6 +1,6 @@
 #!/bin/sh
 # Prints every test of the suite, one per line, as `swift test list` names them
-# (`<module>.<suite>/<function>`, a free function `<module>/<function>`): the package's tests
+# (`<module>.<suite>/<function>`, a free function `<module>.<function>`): the package's tests
 # (Tests/ChessmirrorKitTests) and the app's screen tests (App/ScreenTests), which no `swift test`
 # reaches. truefit.toml's `[promises] tests`: a promise's `test` check names tests from this.
 #
@@ -29,7 +29,7 @@ list() { # <module> <dir>
             pending && line ~ /func [A-Za-z_]/ {
                 match(line, /func [A-Za-z_][A-Za-z0-9_]*/)
                 name = substr(line, RSTART + 5, RLENGTH - 5)
-                if (top) print module "/" name
+                if (top) print module "." name
                 else print module "." suite "/" name
                 pending = 0
             }
