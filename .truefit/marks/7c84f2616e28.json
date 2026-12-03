@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "That is not a new limitation, only an admitted one.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:53",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

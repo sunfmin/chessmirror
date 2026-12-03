@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The search is still asked for `.untilStopped` and stopped by cancelling it, which is how every search in this app ends, a thumb coming off 让引擎走 included.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:16",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

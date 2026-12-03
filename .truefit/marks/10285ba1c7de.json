@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The bridge that answers Rules Queries is **stateless**: every call takes `(startFEN, moves)` and rebuilds a `Position` by replaying the moves.",
+  "source": "docs/adr/0003-borrow-stockfish-for-rules-queries-behind-a-stateless-bridge.md:8"
+}

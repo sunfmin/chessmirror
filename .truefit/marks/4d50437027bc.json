@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`socialMediaAgeRestricted` is asked only of an app with social media, though `asc validate` reports it missing.",
+  "source": "docs/adr/0056-the-age-rating-answers-every-question-no.md:19",
+  "why": "a fact of Apple's age-rating API: another system's rule"
+}

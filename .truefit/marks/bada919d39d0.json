@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It was drawn with White always growing from the left and Black always filling what was left, whatever way up the board was: with Black at the bottom the bar said the exact opposite of the number printed beside it, to the only person who could see either.",
+  "source": "docs/adr/0026-the-advantage-bar-turns-with-the-board.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "And the line 把关 reads is still the only dial it has on the judgement of a move: the engine's 棋力 shapes the opponent and never what a move costs ([ADR 0038](0038-strength-bounds-the-opponent-and-never-the-judge.md), [ADR 0009](0009-one-engine-unbounded-analysis-mirrored-opponent-time.md)).",
+  "source": "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:20",
+  "why": "the same promise as strength-never-shapes-what-a-move-costs, registered from GLOSSARY.md:103"
+}

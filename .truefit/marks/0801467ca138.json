@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Stepping into a 分支 promotes it to the line on the board and puts the other where it came from; the tree never loses a line.",
+  "source": "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md:19",
+  "why": "the same promise as playing-over-a-move-never-writes-it-out, registered from GLOSSARY.md:213"
+}

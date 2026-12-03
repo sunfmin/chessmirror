@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It lived only in `ReviewRun.baseline`, in memory, which meant the first move's quality could not be recomputed from a saved file at all — and everything about a Drill is derived from the saved files (docs/adr/0018).",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:46",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

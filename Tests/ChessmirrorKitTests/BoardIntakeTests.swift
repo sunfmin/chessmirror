@@ -7,16 +7,22 @@ import Testing
 /// between them (docs/adr/0011).
 struct BoardIntakeTests {
     @Test("a source that is not a picture is unreadable")
-    func garbageIsUnreadable() async {
+    func garbageIsUnreadable() async throws {
         let intake = await BoardIntake.read(.data(Data("not a picture".utf8)))
         guard case .unreadable = intake else {
             Issue.record("expected .unreadable")
             return
         }
+        // The camera and the clipboard show `unreadableAlert` without an `Intake`; a file
+        // that will not decode must say the same thing, and say it is the picture.
+        let alert = try #require(intake.alert, "a failure has to become a message")
+        #expect(alert == BoardIntake.Intake.unreadableAlert)
+        #expect(alert.title == localized("intake.unreadable.title"))
+        #expect(alert.message == localized("intake.unreadable.message"))
     }
 
     @Test("a picture without a board says so")
-    func blankIsNoBoard() async {
+    func blankIsNoBoard() async throws {
         let blank = RGBImage(
             width: 480, height: 360,
             pixels: [UInt8](repeating: 245, count: 480 * 360 * 3)
@@ -26,6 +32,11 @@ struct BoardIntakeTests {
             Issue.record("expected .noBoard")
             return
         }
+        // Its own wording, not the unreadable one: the picture opened, the board is missing.
+        let alert = try #require(intake.alert, "a failure has to become a message")
+        #expect(alert.title == localized("intake.noBoard.title"))
+        #expect(alert.message == localized("intake.noBoard.message"))
+        #expect(alert != BoardIntake.Intake.unreadableAlert)
     }
 
     /// The routing 0011 hangs on: a legal reading is a game, never an editor.
@@ -39,5 +50,6 @@ struct BoardIntakeTests {
         }
         #expect(game.state.fen == PGN.standardStartFEN)
         #expect(picture.width > 0, "the board is cut out of the frame")
+        #expect(intake.alert == nil, "a game opens; it shows no message")
     }
 }

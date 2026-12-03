@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "That rule is the whole value of the decision and it is worth being awkward about: **the scheduler's output must never be written down**, because the moment it is, changing the scheduler means migrating every row, and the app stops being able to change its mind.",
+  "source": "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:15"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The editor holds only what the Game screen cannot express (pieces on Squares, castling, en passant); nothing operable on the Game screen is duplicated there.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:27",
+  "why": "a description: c257 is the history of a decision; 6e7a is what the editor screen is built to hold, its composition, nothing a run of chessmirror could break"
+}

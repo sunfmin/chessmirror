@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "There is now a second store, and it is an append-only log of facts.**",
+  "source": "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:9"
+}

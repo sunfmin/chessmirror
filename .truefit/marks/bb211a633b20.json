@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The keychain is never asked, so a Mac with no code-signing identity (macnomac-studio) builds the release, and the personal Mac's development certificate, whose private key lives on that Mac only, is never revoked to make one.",
+  "source": "docs/adr/0055-the-release-signs-in-with-the-api-key-alone.md:9"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The pipeline is testable through any door with a scripted fetcher (`PGNFetching`), because the only thing that varies is how the text arrives.",
+  "source": "docs/adr/0014-the-import-sheet-has-four-doors-and-one-pipeline-behind-them.md:43",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

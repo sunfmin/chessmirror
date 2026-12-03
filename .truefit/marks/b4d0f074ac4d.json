@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The promise 0008 was defending — the recogniser may be wrong, never *quietly* wrong — is kept by showing the doubt where the user is actually looking, rather than by holding a screen in front of them first.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:18",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

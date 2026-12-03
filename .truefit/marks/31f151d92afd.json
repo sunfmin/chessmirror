@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Search uses at most two threads by default, and opening the game never launches an automatic historical scoring pass.",
+  "source": "README.md:37"
+}

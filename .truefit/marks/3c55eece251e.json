@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The reason is that the two lines were never two questions.",
+  "source": "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:10",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

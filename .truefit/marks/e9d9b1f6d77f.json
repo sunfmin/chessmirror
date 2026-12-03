@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`PGNImport.Site` names the three; the kit fetches a chess.com player's newest games by walking back from the newest monthly archive until there are enough or three months have been asked (`chessComMonthsBack`), and reads a 国象联盟 link with no network at all (`chesseaseGame`). Every door feeds one pipeline: text, split, plan, files.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:14",
+  "why": "the same promise as one-pipeline-behind-every-door, registered from docs/adr/0014-the-import-sheet-has-four-doors-and-one-pipeline-behind-them.md:25"
+}

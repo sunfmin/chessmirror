@@ -18,7 +18,7 @@ recover the very structs (`InfoFull`) the callbacks already hand us.
 - The NNUE networks ship as bundle resources (compiled with `NNUE_EMBEDDING_OFF`), which
   avoids making incbin's assembly embedding work under Xcode. "Fully local" is about the
   networks never being fetched, not about them living inside the executable.
-- The pinned version is the `sf_19` release (ADR-0053; it was `sf_18` until chessmirror#15).
+- The pinned version is the `sf_19` release (ADR-0053; it was `sf_18` before).
   Pinning to a release rather than master is worth its lag: an upgrade is one ticket that
   re-measures and re-pins, not a drift. sf_19 wants **one** network
   (`nn-1a298aa575a0.nnue`, 94 MiB), set through the `EvalFile` option; sf_18 wanted two,

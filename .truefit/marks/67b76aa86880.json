@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The file now says which is which, and says it only where the default is wrong — `[%trunk]` on the head of a bracketed line that is the 树干, `[%branch]` on the move where the written line leaves it — so a file with no markers reads the way every other program writes one: the mainline is the game and the brackets are asides.",
+  "source": "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md:26",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

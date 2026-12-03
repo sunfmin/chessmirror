@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "At a rung this never happened — Stockfish's `Skill` picks among its top lines with a clock-seeded random (ADR 0038) — and 满力 now has the same idea, explicit and bounded: 掷子 (`Toss`) picks at random among the lines the search scores within fifteen centipawns of its first, from the mover's side.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:39",
+  "why": "the same promise as toss-within-fifteen-centipawns, registered from GLOSSARY.md:247"
+}

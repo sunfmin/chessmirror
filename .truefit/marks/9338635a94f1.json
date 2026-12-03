@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A 错题 drill has always been able to take a wrong answer back.",
+  "source": "docs/adr/0047-practice-is-played-under-no-slips.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "战术发现器 is a second switch, off at the start of every Game, never written to PGN.**",
+  "source": "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:7"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It says how fluent the player was, and fluency is only a question once correctness is settled.",
+  "source": "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md:23",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

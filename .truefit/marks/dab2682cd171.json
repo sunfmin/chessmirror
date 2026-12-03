@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "That is the shape ADR 0040 deleted `isPractising` over: a flag with one live value is not a mode, it is a constant with a name, and every branch under its other value is a screen nobody can see.",
+  "source": "docs/adr/0042-the-hint-ladder-has-no-rung-to-press.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

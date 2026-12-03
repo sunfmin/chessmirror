@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**自建集 are never scheduled.**",
+  "source": "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:23",
+  "why": "the same promise as own-collections-are-never-scheduled, registered from GLOSSARY.md:173"
+}

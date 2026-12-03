@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The bridge never goes through the loop, and never hands the class anything it would refuse (ADR-0053).",
+  "source": "docs/adr/0002-drive-stockfish-through-its-engine-class-not-uci-text.md:34"
+}

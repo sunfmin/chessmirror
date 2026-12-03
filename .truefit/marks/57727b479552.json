@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "One adapter is a hypothetical seam: a flag with one live value is not a mode, it is a constant with a name, and every branch under its other value is a screen nobody can see.",
+  "source": "docs/adr/0040-the-engines-opinion-has-no-switch.md:19",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

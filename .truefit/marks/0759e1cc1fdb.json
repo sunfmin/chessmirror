@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "What happens next is what always happened, only now it is in a file.**",
+  "source": "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md:42",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

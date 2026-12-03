@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The import sheet's waiting state stopped saying 「打开重试」 — opening never retried anything a person could see — and says to open the game and analyse it.",
+  "source": "docs/adr/0044-an-imported-games-review-is-asked-for-and-says-how-far-it-has-got.md:38",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

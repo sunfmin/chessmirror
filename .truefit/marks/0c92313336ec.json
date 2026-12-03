@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "`EngineClockTests` holds every live search to `PositionSearches.budget`, which is the test that would have caught a clock quietly coming back.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:49"
+}

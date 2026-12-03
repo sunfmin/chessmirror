@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The list is walked lazily and cached against the game and the two lines, because the record strip asks for it on every draw and walking it is a rules probe per Ply.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:61",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

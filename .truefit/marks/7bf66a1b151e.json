@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It also does not fit the solved problem exactly, and the mismatch is worth being deliberate about: every published scheduler grades a card from **what the learner says about themselves** — again, hard, good, easy — and this app never has to ask.",
+  "source": "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

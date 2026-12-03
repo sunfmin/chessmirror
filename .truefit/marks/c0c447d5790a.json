@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "`PositionSearches` never commits a shallower result over a deeper one, which a re-search of a position a 复判 had answered would otherwise have done (ADR 0041).",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:59"
+}

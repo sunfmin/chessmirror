@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "`sharedLocation`: the app never reads the location, let alone shares it.",
+  "source": "docs/adr/0056-the-age-rating-answers-every-question-no.md:15"
+}

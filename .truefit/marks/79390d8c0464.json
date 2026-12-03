@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**The switch always moves.**",
+  "source": "docs/adr/0048-the-no-slips-switch-always-moves.md:19",
+  "why": "the same promise as no-slips-switch-always-moves, registered from GLOSSARY.md:194"
+}

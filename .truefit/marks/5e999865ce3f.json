@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "SwiftData was the alternative, rejected because it would make PGN a second format reachable only through a conversion layer, and two representations of one Game drift.",
+  "source": "docs/adr/0010-pgn-files-are-the-storage-format.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

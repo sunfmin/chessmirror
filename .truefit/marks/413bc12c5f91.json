@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The game that prompted this was a 错题 practice at `r2qk2r/ppp2ppp/2npbn2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQR1K1 w kq - 0 1`: the player had already played `Bxe6` there (0.09%, passed, in the practice log), reopened the game — cursor on the opening — and played `Qd2`. `[Intercept \"5.0\"]` was in the file, the toggle read 开, and the move stood with no `[%judged]` and no `[%tried]`: it was never weighed.",
+  "source": "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:18",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

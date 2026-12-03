@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It appeared — the library counts a game's positions through the book — and the walk is now shared: `Game.stops(by:)` lays out every position the player moved at once, and each reader keeps its own gate over it.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:58",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

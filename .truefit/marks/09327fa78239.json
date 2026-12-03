@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**分析行 (Review row)**: What an imported game says of its Review, and the one thing a caller reads of it (`ReviewRow`): offered (and whether it can start, and whether the last try failed), running (how far it has got), or done (how many 错招 it found). Nil for every game played here.",
+  "source": "GLOSSARY.md:82"
+}

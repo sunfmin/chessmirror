@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A picture stored before this — a whole frame, and so almost never square — is detectable by that and still opens in the sheet, where coordinates do not matter.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:62",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

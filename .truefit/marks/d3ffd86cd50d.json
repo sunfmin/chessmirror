@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Spending it, rather than simply never reading it, is what keeps the common case free.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:28",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A 错题 is a position, shared by every game that reached it; a 错招 is one move in one game.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:52",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

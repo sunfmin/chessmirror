@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The payoff is a sentence no other identity can produce: **「这个局面你栽过 4 次，三次走 Nf3，一次 走 Bd3，最近一次是 3 天前」**. 复发 — falling for the same position again — turns out to be the most useful thing the app knows about a player, more useful than how badly any single move scored, and it only exists if the four times are one thing.",
+  "source": "docs/adr/0028-a-mistake-is-a-position-and-the-games-are-its-occurrences.md:14",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

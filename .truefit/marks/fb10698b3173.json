@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A shot that only takes a loose piece, or that gains too little 胜率, is not kept: a set that fills with 「吃掉白送的后」 is a set nobody opens.",
+  "source": "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:12",
+  "why": "the same promise as a-free-piece-is-not-a-kept-shot, registered from GLOSSARY.md:168"
+}

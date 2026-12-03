@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "What it draws has had no descent run on it, and the photograph is searched from scratch at full size afterwards — so a frame where the box never appeared can still be photographed and still be read, and a box that sat slightly off the board costs nothing.",
+  "source": "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md:39",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

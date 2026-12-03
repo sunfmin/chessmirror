@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "ADR 0015 put the engine's opinion off at the start of every Game and behind one deliberate press; ADR 0020 brought that press down onto the strip under the board.",
+  "source": "docs/adr/0040-the-engines-opinion-has-no-switch.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

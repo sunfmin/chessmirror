@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The probe is one bounded search (`depth 10`, two Lines) and runs **before** the engine's own move or a Stint of advice, because there is still only one engine (docs/adr/0009). It does not `clear()`: the engine may be about to move, and the table should still be warm.",
+  "source": "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:22",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The pipeline was built for the rare case first (docs/adr/0007, docs/adr/0013) and gave every picture the same preparation.",
+  "source": "docs/adr/0033-the-pixels-decide-whether-a-picture-was-drawn-or-photographed.md:6",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

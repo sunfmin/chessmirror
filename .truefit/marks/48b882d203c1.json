@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every evaluation feeding a comparison must still come from one depth ([ADR 0016](0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md)). A threshold is more exposed to mixed provenance than a rank was, not less.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:49",
+  "why": "the same promise as only-a-review-writes-ply-evaluation, registered from docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:26"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The reply is not a recommendation and the app must not treat it as one: it is what the move cost, made concrete, and it appears when and only when somebody presses the chip.",
+  "source": "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:32"
+}

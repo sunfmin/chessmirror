@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`MoveQuality` named a move by centipawns — 300 a 失误, 150 an 错着, 50 an 不准 — and [ADR 0017](0017-criticality-is-a-rank-within-a-game-not-a-number-of-centipawns.md) then declined to use those numbers at all, asking instead about the worst three Ply of each Game by rank.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

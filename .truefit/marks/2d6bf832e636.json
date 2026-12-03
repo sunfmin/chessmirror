@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It was already documented as provisional and destined to be overwritten (docs/adr/0009 said it must never feed a Review's curve); it is now simply not recorded.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:28",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

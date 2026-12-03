@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "return* a `PositionSetError`; the bridge checks every one of them, and a refusal means no search and a failed Rules Query, never a half-set position.",
+  "source": "docs/adr/0053-the-engine-is-stockfish-19.md:35"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Both were typed fresh every time the sheet opened, and a name the site did not know came back as 「没有这个用户」— true, and no help, because the one thing worth checking is the spelling and the message did not show it.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

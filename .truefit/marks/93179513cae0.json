@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "When the engine controls a colour it plays at **full strength**, limited only by **Thinking Time**: by default **Mirrored Time**, about as long as the player took over their last move — and, when there is no player to mirror or somebody would rather name a number, a fixed number of seconds a move.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:20",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

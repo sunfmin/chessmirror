@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The reasons live here because JSON takes no comments and `appstore.sh page` sends every key of the file to the editable appInfo's ageRatingDeclaration as it is.",
+  "source": "docs/adr/0056-the-age-rating-answers-every-question-no.md:4",
+  "why": "what fastlane/age-rating.json holds and why the reasons live in the ADR: a description of a data file, not behaviour a run could break"
+}
