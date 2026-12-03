@@ -35,9 +35,6 @@
   "Tests/ChessmirrorKitTests/ReplyReadingTests.swift": {
     "local_refs": 1
   },
-  "docs/adr/0002-drive-stockfish-through-its-engine-class-not-uci-text.md": {
-    "local_refs": 1
-  },
   "docs/adr/0004-piece-paths-are-copied-into-swift-verbatim.md": {
     "pointers": [
       "ADR-0005"
@@ -183,7 +180,7 @@
     "local_refs": 2
   },
   "scripts/screen-tests.sh": {
-    "local_refs": 3
+    "local_refs": 2
   },
   "truefit.toml": {
     "local_refs": 2
