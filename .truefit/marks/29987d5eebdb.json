@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The bridge never goes through the UCI loop (0002). `Engine::set_position` and `Position::set`",
+  "source": "docs/adr/0053-the-engine-is-stockfish-19.md:34"
+}

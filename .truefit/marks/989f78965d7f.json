@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**Taller than wide, or narrower than two columns** (every phone, a portrait iPad, a third or half of Split View): one column, as before.",
+  "source": "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:16",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

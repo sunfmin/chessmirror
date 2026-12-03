@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Every drill says what the move cost and what the better move was doing, whether or not it passed, and `IntentReading` is what lets that be a sentence — 「Qxd5 吃 d5 上没人 守的车」 — rather than a line of notation, which to a 1200 is a second puzzle and not an answer.",
+  "source": "docs/adr/0031-the-player-no-longer-declares-a-reason.md:26"
+}

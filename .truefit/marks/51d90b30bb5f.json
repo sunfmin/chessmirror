@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The reason is that a centipawn is worth a different amount in every position.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

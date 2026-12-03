@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Two devices moving in the same game within the same seconds is the only way to lose a move, and conflict versions plus a UI to reconcile them is a great deal of machinery for one person drilling puzzles.",
+  "source": "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:18",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**The fade was unconditional and painted on the scroll view**, so it never moved.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:57",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

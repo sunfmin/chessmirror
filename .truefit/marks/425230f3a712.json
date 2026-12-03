@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The editor keeps only what the Game screen cannot express: which piece stands on which Square, plus castling rights and the en passant Square behind an advanced toggle.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:45",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

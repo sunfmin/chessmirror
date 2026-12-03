@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A game's own list compares nothing across games: every judgement in it came from the same bounded search of the same position, which is the app's own engine at the depth it reached (`[%judged]`). Reading a game's own history is a question about that game.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:45",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

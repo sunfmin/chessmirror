@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A 耕棋 game played last week has a dozen wrong moves in it, and every one of them is already in the file: the 试招 耕棋 took back are `[%tried]`, and the moves that stood with a measured cost are `[%judged]`. What the game could not do was **say where they are**. The record strip draws the moves one per half-move in one line, and a move that cost twenty points looks exactly like a move that cost nothing until the eye is on it.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

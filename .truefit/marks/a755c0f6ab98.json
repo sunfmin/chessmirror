@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The alternative — a practice-only kind of 试招 the book skips — was considered and refused: it would have made the book's sentence depend on where you were sitting, and it would have needed the one thing this repo does not have, a second place where a mistake is true ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)). The practice log still records the attempt exactly once, and FSRS still schedules off the log alone ([ADR 0030](0030-fsrs-decides-the-day-and-arts-decides-the-order.md)), so the two accounts do not feed each other: the book counts occasions, the log counts goes.",
+  "source": "docs/adr/0047-practice-is-played-under-no-slips.md:32"
+}

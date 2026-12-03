@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Rule 1 of 0007 said this already, as a threshold that \"every screenshot will\" clear; it is said as a fact about the picture now, which is both stricter and legible in the result.",
+  "source": "docs/adr/0033-the-pixels-decide-whether-a-picture-was-drawn-or-photographed.md:27",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`DeckFloor` reads the card and the column back off the picture and holds them to the arithmetic on a 375-wide screen — the two together are what says the constants are not fiction — and holds the arithmetic itself to every screen the app runs on, including a phone on its side, where the answer has to be \"no room\", because that is the fact the next decision is made of.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:37",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

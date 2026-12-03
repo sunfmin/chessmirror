@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The settlement row was only reachable with the flag off, so it had already been off every phone since the press went.",
+  "source": "docs/adr/0040-the-engines-opinion-has-no-switch.md:33",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

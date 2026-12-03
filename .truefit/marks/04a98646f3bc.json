@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The recognised Position opens as a playable board, and the screen that ADR-0008 made mandatory has become the Piece Editor — one tap away from the Game, entered only when something in the picture came out wrong.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

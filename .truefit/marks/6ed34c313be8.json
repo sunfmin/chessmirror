@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Rules Queries never touch the searching `Engine` instance, so there is no race with the search threads — the bridge owns no shared mutable state at all.",
+  "source": "docs/adr/0003-borrow-stockfish-for-rules-queries-behind-a-stateless-bridge.md:17"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "`+3.00` means White is three pawns up whichever way the board is turned: that is what a Score is in every book, every engine readout and every PGN comment, and a number that changed its owner with the view would be a number nobody could compare with anything.",
+  "source": "docs/adr/0026-the-advantage-bar-turns-with-the-board.md:16"
+}

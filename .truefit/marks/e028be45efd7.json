@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The one place it has to be handed over by hand is `Task.detached`, which starts outside every task-local.",
+  "source": "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:40",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

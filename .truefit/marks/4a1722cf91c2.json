@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every question in `fastlane/age-rating.json` is answered \"none\" or `false`, which keeps the app at 4+.",
+  "source": "docs/adr/0056-the-age-rating-answers-every-question-no.md:3",
+  "why": "what fastlane/age-rating.json holds and why the reasons live in the ADR: a description of a data file, not behaviour a run could break"
+}

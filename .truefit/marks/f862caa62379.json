@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A Review needs one uniform Depth across every move to make Scores comparable; during a game the per-move scores are whatever depth happened to be reached, so they are drawn as provisional (hollow, depth-labelled) and never fed into the Review's curve.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:46",
+  "why": "the same promise as only-a-review-writes-ply-evaluation, registered from docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:26"
+}

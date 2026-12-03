@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Playing over a move never writes it out: what followed moves in beside the new move, whole, and the record can switch between them (docs/adr/0043). A game is a tree of lines with one 树干 — the line it arrived as, imported or played out — and every other line a 树枝, inked in its own colour.",
+  "source": "GLOSSARY.md:221"
+}

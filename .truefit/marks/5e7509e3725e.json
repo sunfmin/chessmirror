@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Step one is the move that was wrong and every step after it is the move that answers it, counted from whoever played the 试招.",
+  "source": "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:37",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

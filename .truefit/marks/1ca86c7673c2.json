@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`GameSession.review()` does, and only under `canReview`; `awaitsReview`, `reviewProgress` and `reviewNews` are what the screen reads.",
+  "source": "docs/adr/0044-an-imported-games-review-is-asked-for-and-says-how-far-it-has-got.md:35",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

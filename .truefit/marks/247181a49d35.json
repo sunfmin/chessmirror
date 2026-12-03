@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A board that cannot be played on takes no taps of its own (`BoardView.isInteractive`): these small ones sit inside buttons, and a gesture on the board is one the button never sees — pressing the position was dead while pressing the figures beside it worked, which is the opposite of what a tile named by its picture promises.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:76",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Working through 日课 or revisiting a 错题, **played under 把关**: the wrong answer comes back off the board and is written down where it happened (docs/adr/0047). It arrives with the switch on, and the player can still switch it off — the answer is then judged and left standing (docs/adr/0048). Not the opposite of 把关, and never was — and not a synonym for hiding the engine's answer either: 杀 and 战术 are dealt here the way they are in an ordinary game, and opening one is counted as help rather than refused.",
+  "source": "GLOSSARY.md:131",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "ADR 0039's \"the engine's move is a full position search, which is never that fast\" is amended: it is a full position search *the first time*, and from then on it is one whenever the opponent is the one asking.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:54",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

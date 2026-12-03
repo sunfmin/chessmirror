@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Refusing it as \"no board in this picture\" was a real regression against 0008's promise — the recogniser may be wrong, but never *quietly* wrong, and never wrong in a way that throws away sixty-three correct squares.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:40",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

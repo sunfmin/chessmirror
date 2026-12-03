@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Editing is allowed only before the first move, since a new start would invalidate moves played; a position noticed late is fixed by a fresh Recognition.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:34"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The first design gave every 收藏集 a queue of its own, 「练这一组」, and that is exactly the practice docs/adr/0032 refuses: a block of 杀招 tells the player the answer is a mate before they look, which trains Einstellung and flatters the one who does it.",
+  "source": "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:16",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Everything else in it stands: one engine, unbounded advice for the ten seconds of a Stint (ADR 0020), full strength for every search that is not the opponent's own move.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:42",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

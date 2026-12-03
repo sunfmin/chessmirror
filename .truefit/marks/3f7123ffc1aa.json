@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "No `UCI_LimitStrength`, no `UCI_Elo`, no `Skill Level` — there is no difficulty setting in this app, only a clock.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:23",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

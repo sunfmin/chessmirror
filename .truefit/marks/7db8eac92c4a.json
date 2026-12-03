@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every other search stays at full strength, and everything else here stands.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:28",
+  "why": "the same promise as strength-bounds-only-the-opponents-search, registered from docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:31"
+}

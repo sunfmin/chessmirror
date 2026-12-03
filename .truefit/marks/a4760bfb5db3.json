@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "This keeps the spirit of [ADR 0009](0009-one-engine-unbounded-analysis-mirrored-opponent-time.md) — time remains the only thing said to the engine — while giving the coaching side its own number.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:41",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

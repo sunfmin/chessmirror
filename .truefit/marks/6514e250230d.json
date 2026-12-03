@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The engine's move is a full position search, which is never that fast.»",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:6",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

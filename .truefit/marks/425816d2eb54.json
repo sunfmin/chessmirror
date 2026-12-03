@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**最佳 (Best move)**: The engine's own first choice, by the search that judged the move; never a 掉幅 that rounded to zero.",
+  "source": "GLOSSARY.md:19"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The refusal itself is never rewritten: the move was taken back, and that stays written where it happened ([ADR 0037](0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md)). Only the number changes.",
+  "source": "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:12"
+}

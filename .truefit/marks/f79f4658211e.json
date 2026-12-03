@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Options are set on the serial actor between searches, never during one.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:61"
+}

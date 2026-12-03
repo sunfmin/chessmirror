@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Each column scrolls on its own, so a side's controls unfolding pushes its own bar down and never the record out of reach.",
+  "source": "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:26",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "This app's standing rule is that it may be wrong but never *quietly* wrong.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:20",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

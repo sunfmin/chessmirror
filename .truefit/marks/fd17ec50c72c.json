@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Vision is a *proposal* mechanism, never an authority; the accept/reject gate stays the same measure the original algorithm used, which is what makes the extension safe.",
+  "source": "docs/adr/0007-perspective-correction-is-a-pre-stage-the-checker-score-judges.md:30",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

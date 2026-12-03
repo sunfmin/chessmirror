@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "So each domain type owns its `.label` (`Vocabulary.swift`), the kit's tests can assert against it, and the app target holds only the eight `InfoPlist.strings` iOS reads before the app has run: the name under the icon and the two permission sentences.",
+  "source": "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:15",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

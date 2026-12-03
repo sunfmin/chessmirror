@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "In the CLI a glance at the FEN caught this; inside a game it would silently poison every move that follows.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:17",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

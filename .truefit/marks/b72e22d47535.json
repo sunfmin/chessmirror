@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "An unbounded one never had to: the number moved, so the engine was alive.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:25",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

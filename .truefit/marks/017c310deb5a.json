@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "It carries on from a point, not a count: each account keeps where its last pull reached, stored with the names and synced as they are, and a pull asks only for what came after it, at most fifty games (the first pull, with no point yet, takes the count the sheet remembers). Carrying on from a stored point rather than from the newest game in the library is what keeps a deleted game deleted; a fetch by hand in the sheet still lists it, because that is somebody looking.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:70"
+}

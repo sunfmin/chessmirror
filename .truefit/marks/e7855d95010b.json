@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "And the rows above the board stop growing at the first accessibility size** (`chromeType`). Not a quiet override of the reader's setting: the card is what the app is for, and its sentences are the only text on this screen anybody has to *read*. Everything else — whose move it is, the clock, the record's chips, the five names — is status, and those rows are also the only ones whose growth is not paid for: the board is sized from a budget and the deck takes the rest.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:75",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

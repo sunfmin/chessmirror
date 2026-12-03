@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The first cut named each entry after the move that cost the most there and showed that name in a chip — and a move is the wrong thing to name a position by, because a position takes N wrong moves: three 试招 and then a fourth move, or the same 试招 twice (which is what the phone did). Half of those names are moves that were never played.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:13",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "A position that is a 错题 is scheduled as a 错题 and only once.",
+  "source": "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:21"
+}

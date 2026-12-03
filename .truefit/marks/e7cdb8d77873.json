@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "That strip is now the whole of what the engine has to say, and the switch deciding whether it says anything came down from the navigation bar to join it (docs/adr/0015 is unchanged: the opinion is still off at the start of every Game and still turned on by one deliberate press). Four things that are one thought — whether it is talking, who is ahead, by how much, and how far it has got working it out — and the merge is what makes the last one affordable, because the bar the search produced is also the button that buys it more time.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:31",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Recognition already straightens the board and knows its rect in the picture it read, so the picture cut to that rect is square and in board coordinates: laid under an eight-by-eight board, every square of the photograph lands on the square it was read from, and a piece read wrong is two different things in one square with no eye travel between two grids.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:49",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

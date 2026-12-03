@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The clock is untouched: Mirrored Time and a named number of seconds are the courtesy they always were, not a level.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:17",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

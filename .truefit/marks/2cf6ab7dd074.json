@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Re-deriving the book from a hundred PGN files on every screen open is already too slow and gets worse under a threshold.",
+  "source": "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:38",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

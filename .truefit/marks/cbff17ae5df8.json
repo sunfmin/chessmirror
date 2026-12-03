@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The 惩罚 exercise is the last register — the only thing in the row that asks something of the player — because a row that says what happened and then offers the next thing to do is one subject, not three.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:82",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

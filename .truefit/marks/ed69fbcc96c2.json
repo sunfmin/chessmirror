@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Amended by [ADR 0048](0048-the-no-slips-switch-always-moves.md): a drill still arrives under 把关, but the player's switch can take it out — it writes into the drill, and a wrong answer is then judged and left standing.",
+  "source": "docs/adr/0047-practice-is-played-under-no-slips.md:19",
+  "why": "the same promise as a-drill-arrives-under-no-slips and switched-off-a-wrong-answer-still-fails, registered from docs/adr/0047-practice-is-played-under-no-slips.md:16 and docs/adr/0048-the-no-slips-switch-always-moves.md:30"
+}

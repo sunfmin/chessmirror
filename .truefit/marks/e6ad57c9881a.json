@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A board is looked at from twenty centimetres, inside the wide lens's minimum focus distance; the lens hunts, and an automatic shutter waits for a steadiness it never reaches.",
+  "source": "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md:11",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

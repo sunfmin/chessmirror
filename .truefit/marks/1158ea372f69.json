@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A flipped board is now photographed, in both orientations, and held to the bar's two end colours by pixels (`EvalBarTests`). It is the first screen state in the suite where colour rather than words is the assertion, and it is the first picture of a flipped board at all — the whole state was unreachable by every test in the suite before this.",
+  "source": "docs/adr/0026-the-advantage-bar-turns-with-the-board.md:25",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

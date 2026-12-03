@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The recogniser may be wrong, never *quietly* wrong: the doubt is shown where the user is looking, not on a screen held in front of them.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:14"
+}

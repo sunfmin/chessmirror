@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**The five names are an index and are the only capped words in the app.**",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:62",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

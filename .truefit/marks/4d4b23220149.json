@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Search is **unbounded** when advising: iterative deepening runs for as long as the player leaves it, and the UI re-renders every `info` update, so the recommended move and score visibly change as depth climbs.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

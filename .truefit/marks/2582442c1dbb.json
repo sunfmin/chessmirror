@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The board has since gone full width at every size and every text size (`GameScreen.boardSide` is the width and nothing else), and the deck is the one flexible child under it.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:105",
+  "why": "the same promise as every-phone-gets-a-full-width-board, registered from docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:40"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A rung the player measures themself against has to be the same rung tomorrow, and only a bound the engine itself enforces gives that.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

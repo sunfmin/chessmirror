@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The validator asks every rule sf_19's `Position::set` has, before Stockfish sees the FEN, and names it in the terms the Confirm Position screen already explains.",
+  "source": "docs/adr/0053-the-engine-is-stockfish-19.md:37"
+}

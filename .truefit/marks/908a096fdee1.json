@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "**An imported `[%eval]` is kept, labelled, and never trusted.**",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:33"
+}

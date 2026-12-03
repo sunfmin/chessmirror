@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Feedback remains visible while off; answers are explicit multi-move reveals, never a single recommendation arrow or a separate practice/analysis eye switch.",
+  "source": "README.md:31",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

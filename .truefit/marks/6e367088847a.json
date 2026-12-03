@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every other > search stays at full strength, and everything else here stands.",
+  "source": "docs/adr/0009-one-engine-unbounded-analysis-mirrored-opponent-time.md:28",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

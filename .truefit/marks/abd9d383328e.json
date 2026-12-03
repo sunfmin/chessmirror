@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "CloudKit was the alternative, rejected because it would make records a second representation of a Game reachable only through a conversion layer — the same reason SwiftData was rejected in 0010 — and because nothing about it is readable from the Files app.",
+  "source": "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:13",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

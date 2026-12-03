@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The bar reads the badge's number first, and falls back to whatever Analysis a card has asked for — the bar was always allowed to show the assessment; what is gone is the strip *saying* it.",
+  "source": "docs/adr/0040-the-engines-opinion-has-no-switch.md:30",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The list was, at first, only a list of games to open one at a time: opening a row wrote that one game and closed the sheet, and the other nine stayed on the site until the sheet was opened and the account pulled again.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:45",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "One of the reasons written down there was that the shared search is never fast — «a move every half-second is a wall of notation.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:5",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

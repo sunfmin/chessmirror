@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Editing is allowed only while the Game has no moves.",
+  "source": "docs/adr/0011-recognition-opens-a-game-and-corrections-are-an-editor-behind-it.md:65"
+}

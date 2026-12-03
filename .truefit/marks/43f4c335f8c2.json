@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Everything > below about *what can go wrong* and about validating a Position before Stockfish sees it > still holds — 0011 only moves where the screen sits in the flow.",
+  "source": "docs/adr/0008-a-confirm-position-gate-stands-between-recognition-and-game.md:4",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A coordinated read of a file that has not arrived blocks until it does, so a read is only ever attempted on a file this device already has.",
+  "source": "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:30",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

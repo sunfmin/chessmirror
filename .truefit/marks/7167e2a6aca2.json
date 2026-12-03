@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "A name is kept only after it has fetched something — a misspelling that failed is not an account, and offering it back as a chip would be offering the mistake back.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:20"
+}

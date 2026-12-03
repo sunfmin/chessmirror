@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The photograph filed beside a recognised game goes to iCloud with it, so the camera and photo library usage strings can no longer say 不会上传.",
+  "source": "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:36"
+}

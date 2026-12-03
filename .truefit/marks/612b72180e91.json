@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The 错题本 is a cache under file dates ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)), so a rewritten game is re-walked on its own; a 遭遇 whose deeper 掉幅 falls under the 记录线 leaves the book by the filter that already exists.",
+  "source": "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:34",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

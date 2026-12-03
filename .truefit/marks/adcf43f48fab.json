@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "`Toss.strongest` never tosses, and is what a test that expects a particular move asks for; `OpponentMoveTests` is where the rule is held, including the second game that used to be a replay.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:61",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

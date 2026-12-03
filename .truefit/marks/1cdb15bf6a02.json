@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A Game names a position by its Ply count because in a line that is all a position is, and the reader needs the name: the player is free to play from anywhere in the game, not only from the end of it.",
+  "source": "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md:28",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

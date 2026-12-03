@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "On a phone that limit is never reached, so the phone's layout is unchanged.",
+  "source": "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:19",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

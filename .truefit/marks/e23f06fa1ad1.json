@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "An index is needed — and it is a cache, rebuilt from the files and the log, never a third place where something is true.",
+  "source": "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:39"
+}

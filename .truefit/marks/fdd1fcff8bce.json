@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The device's name is never consulted.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:40"
+}

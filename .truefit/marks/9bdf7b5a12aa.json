@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The existing exhaustive search runs on the original pixels; if its checker score clears the threshold — every screenshot will — the image is used as is.",
+  "source": "docs/adr/0007-perspective-correction-is-a-pre-stage-the-checker-score-judges.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}
