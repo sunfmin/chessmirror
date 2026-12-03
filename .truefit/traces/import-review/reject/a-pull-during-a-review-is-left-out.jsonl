@@ -1,0 +1,4 @@
+{"note": "A pull that starts Reviews only when the chain is idle (TLC, the import-review model so broken): a second batch pulled while the first is judged is written and never put in the chain"}
+{"step": "Pull", "state": {"pulled": [["g1", 1]], "queued": [["g1", 1]], "judging": ["none", 0], "reviewed": [], "ended": []}}
+{"step": "StartReview", "state": {"pulled": [["g1", 1]], "queued": [], "judging": ["g1", 1], "reviewed": [], "ended": []}}
+{"step": "Pull", "state": {"pulled": [["g1", 1], ["g2", 2]], "queued": [], "judging": ["g1", 1], "reviewed": [], "ended": []}}

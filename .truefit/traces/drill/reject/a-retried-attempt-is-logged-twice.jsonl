@@ -1,0 +1,6 @@
+{"note": "Drill.judge without its cancellation check (TLC, the drill model so broken, the verdict invariant left out): the move is taken back and played again, and both searches write a line for the one attempt"}
+{"step": "Take", "state": {"game": "near", "judging": true, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Cancel", "state": {"game": "start", "judging": false, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Take", "state": {"game": "near", "judging": true, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Settle", "state": {"game": "near", "judging": false, "verdict": "passed", "judged": "near", "logged": 1}}
+{"step": "Settle", "state": {"game": "near", "judging": false, "verdict": "passed", "judged": "near", "logged": 2}}

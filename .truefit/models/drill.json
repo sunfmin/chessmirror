@@ -1,0 +1,30 @@
+{
+  "commit": "825cd74cd0d777c3941f2dbab0eac0d49a9f8a2b",
+  "date": "2026-12-03",
+  "inputs": "0881802e6996d4eda2aefcee00c93554f368bc864f20e89cf38bbbc6c13c448a",
+  "result": "passes",
+  "traces": {
+    "accept": [
+      {
+        "breaks": null,
+        "file": ".truefit/traces/drill/accept/a-finished-drill-leaves-one-line.jsonl",
+        "result": "allowed",
+        "step": null
+      }
+    ],
+    "reject": [
+      {
+        "breaks": "ADrillReplyWithinTwoPointsPasses",
+        "file": ".truefit/traces/drill/reject/a-cancelled-search-settles-the-attempt.jsonl",
+        "result": "disallowed",
+        "step": "Settle"
+      },
+      {
+        "breaks": "PracticeLogRecordsAnAttemptOnce",
+        "file": ".truefit/traces/drill/reject/a-retried-attempt-is-logged-twice.jsonl",
+        "result": "disallowed",
+        "step": "Settle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "commit": "825cd74cd0d777c3941f2dbab0eac0d49a9f8a2b",
+  "date": "2026-12-03",
+  "inputs": "d6cf4a930ad6024539f2edefbf5c6485a4a94e3a1b07b37e77eca340619461ce",
+  "result": "passes",
+  "traces": {
+    "accept": [
+      {
+        "breaks": null,
+        "file": ".truefit/traces/import-review/accept/a-batch-pull-is-reviewed-at-once.jsonl",
+        "result": "allowed",
+        "step": null
+      }
+    ],
+    "reject": [
+      {
+        "breaks": "ABatchPullIsReviewedAtOnce",
+        "file": ".truefit/traces/import-review/reject/a-pull-during-a-review-is-left-out.jsonl",
+        "result": "disallowed",
+        "step": "Pull"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{"note": "ImportReviewTests.aBatchPullIsReviewedAtOnce: a pull of two games puts both in the chain as it writes them, the chain reviews one then the other, and the same batch pulled again writes nothing"}
+{"step": "Pull", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [["g1", 1], ["g2", 1]], "judging": ["none", 0], "reviewed": [], "ended": []}}
+{"step": "StartReview", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [["g2", 1]], "judging": ["g1", 1], "reviewed": [], "ended": []}}
+{"step": "LandReview", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [["g2", 1]], "judging": ["none", 0], "reviewed": [["g1", 1]], "ended": []}}
+{"step": "StartReview", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [], "judging": ["g2", 1], "reviewed": [["g1", 1]], "ended": []}}
+{"step": "LandReview", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [], "judging": ["none", 0], "reviewed": [["g1", 1], ["g2", 1]], "ended": []}}
+{"step": "Pull", "state": {"pulled": [["g1", 1], ["g2", 1]], "queued": [], "judging": ["none", 0], "reviewed": [["g1", 1], ["g2", 1]], "ended": []}}

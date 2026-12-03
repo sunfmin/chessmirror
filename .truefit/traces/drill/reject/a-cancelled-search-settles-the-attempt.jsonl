@@ -1,0 +1,4 @@
+{"note": "Drill.judge without its cancellation check (TLC, the drill model so broken): the player takes the move back, and the cancelled search's answer still settles a verdict of a move no longer on the board"}
+{"step": "Take", "state": {"game": "near", "judging": true, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Cancel", "state": {"game": "start", "judging": false, "verdict": "none", "judged": "none", "logged": 0}}
+{"step": "Settle", "state": {"game": "start", "judging": false, "verdict": "passed", "judged": "near", "logged": 1}}

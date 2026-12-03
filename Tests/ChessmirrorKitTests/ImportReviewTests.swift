@@ -364,3 +364,36 @@ func selectingOneImportWritesOnlyThatGameAndTheReviewWaitsToBeAsked(engineArrive
     #expect(judged.game.plies[0].evaluation == .centipawns(20))
     #expect(judged.game.plies[0].line.isEmpty)
 }
+
+/// A pull with an engine puts every game it writes in the review chain in the step that writes
+/// it, and the chain judges them one after another (docs/adr/0045). The run
+/// `.truefit/traces/import-review/accept/` holds, as the `import-review` model's steps.
+@MainActor
+@Test func aBatchPullIsReviewedAtOnce() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let library = GameLibrary(folder: GameFolder(url: folder))
+    let engine = ScriptedEngine([Analysis(depth: ImportReview.depth, lines: [
+        Line(score: .centipawns(0), uciMoves: ["e2e4"], san: ["e4"])
+    ])])
+    let plan = PGNImport.ImportPlan(chapters: [
+        PGNImport.ImportChapter(id: 1, name: "One", pgn: try PGN(parsing: "1. e4 e5 *")),
+        PGNImport.ImportChapter(id: 2, name: "Two", pgn: try PGN(parsing: "1. d4 d5 *")),
+    ], unreadable: 0)
+
+    let outcome = PGNImport.write(plan, into: library, reviewingWith: engine)
+    #expect(outcome.imported == 2)
+    let written = Set(library.entries.map(\.url))
+    #expect(written.count == 2)
+    #expect(library.reviewingURLs == written, "both are in the chain the moment the pull returns")
+
+    await library.waitForImportReviews()
+    #expect(library.reviewingURLs.isEmpty)
+    #expect(library.entries.allSatisfy { $0.pgn?.game.isReviewed == true })
+
+    // The same batch again writes nothing, so nothing is put in the chain a second time.
+    let again = PGNImport.write(plan, into: library, reviewingWith: engine)
+    #expect(again.imported == 0 && again.skipped == 2)
+    #expect(library.reviewingURLs.isEmpty)
+}
