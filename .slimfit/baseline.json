@@ -52,6 +52,14 @@
       "commits_90d": 11,
       "commits_total": 11,
       "reason": "Deep after #82 gave the collision-naming rule one home (GameFolder.unclaimed, shared with the iCloud move): GameLibrary is the one owner of games-as-files — the listing (gather/reload off the main thread), the chained write with its unsaved set (adr 0054), tag changes in one pass, the import-review chain and the picture sidecars — over one GameFolder. Each needs the same entries and writeChain state; tests reach it only through its public calls plus written()/waitForImportReviews(). The churn is features landing at that seam (failed-save state c75a2ac, tag names a4485e1, iCloud adapter 7ea4638); splitting review or pictures out would add forwarders over that shared state, not depth."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Drill.swift",
+      "prod_lines": 183,
+      "commits_90d": 8,
+      "commits_total": 8,
+      "reason": "Already deep: one move in (take/play), and the verdict, the 把关 ruling under the drill's own 线 and the practice-log line come out; callers (GameSession, DrillVerdictRow) read state and never orchestrate judging. The last 90 days' churn was this deepening itself (one intake door, the drill rules its own attempt, one hints door). Tests go through init/take/settled. Remaining nits (startingScore public-read but only used inside settle; play is a test-facing wrapper of take) are too small to be worth a change."
     }
   ],
   "measured": {
