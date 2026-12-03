@@ -45,13 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md": {
-    "bytes": 3906,
-    "pointers": [
-      "0021-the-layer-names-a-few-squares-instead-of-reporting-them-all.md",
-      "ADR 0021"
-    ]
-  },
   "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md": {
     "bytes": 4550,
     "paragraph": 734
