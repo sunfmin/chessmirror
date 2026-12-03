@@ -70,10 +70,9 @@ struct StoreScreenshotTests {
         for (shot, style) in [("2-game", UIUserInterfaceStyle.light), ("3-game-dark", .dark)] {
             let session = GameSession.fresh(italian, controllers: [.white: .hand, .black: .engine])
             defer { session.suspend() }
-            let engine = ScriptedEngine(
-                [GameScreenScreenshots.opinion(.centipawns(24), best: ("d2d4", "d4"))], isEndless: true
-            )
-            let game = await ScreenImage.write(name(shot), style: style) {
+            let opinion = [GameScreenScreenshots.opinion(.centipawns(24), best: ("d2d4", "d4"))]
+            let engine = ScriptedEngine(opinion, isEndless: true)
+            let game = await ScreenImage.write(name(shot), style: style, until: ScreenImage.searched(opinion)) {
                 NavigationStack {
                     GameScreen(session: session, path: .constant([]))
                 }
