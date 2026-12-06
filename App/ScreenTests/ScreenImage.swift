@@ -210,6 +210,7 @@ enum ScreenImage {
             at: directory, withIntermediateDirectories: true
         )
         try? image.pngData()?.write(to: url, options: .atomic)
+        keep(Picture(name: name, style: style, size: window.bounds.size))
 
         let rendered = Rendered(
             url: url, elements: elements(in: window), bounds: window.bounds,
@@ -225,6 +226,65 @@ enum ScreenImage {
         // the next screenshot puts its own on screen.
         window.isHidden = true
         return rendered
+    }
+
+    // ----------------------------------------------------------------- the manifest
+
+    /// What one picture shows, as lightbox's manifest says it (`lightbox add --help`): a screen,
+    /// that screen's state, and the variants it was drawn in. All of it comes from what `write`
+    /// is given, so the picture's name and its entry never disagree: the name is
+    /// `<screen>-<state>`, the screen its first word or one of `screens`, and the variants the
+    /// appearance and size, in points, it was drawn at (as agent-xcode's harness names them).
+    struct Picture: Equatable {
+        let path: String
+        let screen: String
+        let state: String
+        let variants: [String: String]
+
+        /// The screens whose name is more than one word; every other screen is a name's first.
+        static let screens = ["no-slips", "face-to-face"]
+
+        init(name: String, style: UIUserInterfaceStyle, size: CGSize) {
+            path = "\(name).png"
+            let screen = Self.screens.first { name == $0 || name.hasPrefix("\($0)-") }
+                ?? String(name.prefix { $0 != "-" })
+            self.screen = screen
+            let state = name.dropFirst(screen.count).drop { $0 == "-" }
+            self.state = state.isEmpty ? "default" : String(state)
+            variants = [
+                "appearance": style == .dark ? "dark" : "light",
+                "size": "\(Int(size.width))x\(Int(size.height))",
+            ]
+        }
+    }
+
+    /// lightbox's manifest of the pictures in `directory`, `lightbox.json`, which
+    /// scripts/screen-tests.sh hands to `lightbox add` with them so the batch's page groups them
+    /// by screen and state.
+    struct Manifest: Codable, Equatable {
+        struct Entry: Codable, Equatable {
+            let screen: String
+            let state: String
+            let variants: [String: String]
+        }
+        var kind = "lightbox.manifest"
+        var version = 1
+        var images: [String: Entry] = [:]
+
+        static let file = directory.appending(path: "lightbox.json")
+    }
+
+    /// Names `picture` in the manifest, read again each time and merged into, so a narrowed run
+    /// keeps the entries of the pictures it did not draw.
+    private static func keep(_ picture: Picture) {
+        let file = Manifest.file
+        var manifest = (try? Data(contentsOf: file))
+            .flatMap { try? JSONDecoder().decode(Manifest.self, from: $0) } ?? Manifest()
+        manifest.images[picture.path] = .init(
+            screen: picture.screen, state: picture.state, variants: picture.variants)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        try? encoder.encode(manifest).write(to: file, options: .atomic)
     }
 
     // ----------------------------------------------------------------- plumbing
