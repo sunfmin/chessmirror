@@ -73,6 +73,28 @@ if ! timeout 180 xcrun simctl bootstatus "$udid" -b > "$out/boot.log" 2>&1; then
     exit 1
 fi
 
+# The run's pictures, passed or not, go to lightbox, where the owner looks them over: one batch
+# of App/out/, with the manifest ScreenImage writes beside them (App/out/lightbox.json: each
+# picture's screen, state and variants), so the batch's page groups them by screen and state
+# (`lightbox add --help`). Without lightbox on the PATH, or when it refuses, one line says so and
+# the run goes on, its exit code unchanged. Its whole answer is kept in $out/lightbox.json.
+keep_pictures() {
+    [ -d App/out ] || return 0
+    if ! command -v lightbox > /dev/null 2>&1; then
+        echo "screen-tests: lightbox is not on the PATH, so the pictures are only in App/out/"
+        return 0
+    fi
+    if lightbox add --submitter "chessmirror gate" App/out > "$out/lightbox.json" 2> "$out/lightbox.err"; then
+        jq -r '"screen-tests: lightbox batch \(.batch) of App/out/: "
+            + ([.images[].outcome] | group_by(.) | map("\(length) \(.[0])") | join(", "))' \
+            "$out/lightbox.json" 2>/dev/null ||
+            echo "screen-tests: lightbox added App/out/; its answer is in $out/lightbox.json"
+    else
+        echo "screen-tests: lightbox did not keep App/out/: $(cat "$out/lightbox.err" "$out/lightbox.json" | tr '\n' ' ' | head -c 300)"
+    fi
+    return 0
+}
+
 only=-only-testing:ScreenTests
 for arg in "$@"; do
     case $arg in -only-testing:*) only= ;; esac
@@ -99,6 +121,7 @@ wait "$child"
 rc=$?
 child=
 set -e
+keep_pictures
 if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
     echo "screen-tests: xcodebuild ran past ${limit}s and was ended; its last lines:" >&2
     tail -5 "$log" >&2
