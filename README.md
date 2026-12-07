@@ -65,7 +65,9 @@ xcodebuild -project Chessmirror.xcodeproj -scheme Chessmirror \
 
 The screen tests render the real SwiftUI screens on a simulator of the run's own and write PNGs
 under `App/out/`, to look at as well as assert on; the script hands them, with the manifest
-the tests write beside them, to `lightbox add` when it is on the PATH. From the repository root:
+the tests write beside them, to `lightbox add` when it is on the PATH. `lightbox.flows.json`
+declares the app's main flows, each step one of those pictures by screen and state; a picture
+renamed is renamed there too. From the repository root:
 
 ```bash
 scripts/screen-tests.sh

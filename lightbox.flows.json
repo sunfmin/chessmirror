@@ -1,0 +1,161 @@
+{
+  "kind": "lightbox.flows",
+  "version": 1,
+  "flows": [
+    {
+      "name": "下一局把关",
+      "description": "错招站不住，退回重走，看连正能走多长",
+      "steps": [
+        {"name": "开始把关", "description": "首页第一个按钮", "screen": "library", "state": "leads"},
+        {"name": "开局", "description": "把关开着，连正从 0 数起", "screen": "no-slips", "state": "zh-Hans"},
+        {"name": "试招退回", "description": "掉幅到了记录线，退回重走；开了练反击，先替对手找应招", "screen": "no-slips", "state": "opponent-reply"},
+        {"name": "正着站住", "description": "换一手站住了，连正加一，试招留在棋谱下面", "screen": "no-slips", "state": "cost-history"},
+        {"name": "看应招", "description": "点试招，棋盘上画出对手的应招", "screen": "no-slips", "state": "returned-reply"},
+        {"name": "复判", "description": "让引擎算得更深，重判这一手试招", "screen": "game", "state": "rejudge"},
+        {"name": "连正", "description": "把关旁边数着现在的连正", "screen": "game", "state": "tally"},
+        {"name": "连正榜", "description": "首页列出每档棋力的最长连正", "screen": "library", "state": "ladder"},
+        {"name": "打开那一局", "description": "点一档棋力，打开走出最长连正的那局", "screen": "library", "state": "ladder-opened"}
+      ]
+    },
+    {
+      "name": "做日课",
+      "description": "把今天到期的局面一个个练完",
+      "steps": [
+        {"name": "今天还剩几道", "description": "首页的日课说还剩几道", "screen": "library", "state": "daily-due"},
+        {"name": "该你走", "description": "只给局面，不给答案", "screen": "drill", "state": "asking"},
+        {"name": "没过", "description": "说掉了多少胜率、该走哪一手", "screen": "drill", "state": "settled"},
+        {"name": "下一题", "description": "判完了，日课里还有，接着练下一个", "screen": "drill", "state": "next"},
+        {"name": "过了", "description": "最后一个走对了，可以退出", "screen": "drill", "state": "passed"},
+        {"name": "今天的练完了", "description": "回到首页，日课收工", "screen": "library", "state": "daily-done"}
+      ]
+    },
+    {
+      "name": "练一条错题",
+      "description": "从错题本里自己挑一条，做计划外练习",
+      "steps": [
+        {"name": "首页的错题本", "description": "说本子里有几条错题", "screen": "library", "state": "daily"},
+        {"name": "错题本", "description": "每条错题栽过几次、掉了多少", "screen": "book", "state": "list"},
+        {"name": "一条错题", "description": "局面和每次遭遇，点「练」开始", "screen": "book", "state": "entry"},
+        {"name": "该你走", "description": "在同一个局面上重走", "screen": "drill", "state": "asking"},
+        {"name": "过了", "description": "这一手站住了", "screen": "drill", "state": "passed"}
+      ]
+    },
+    {
+      "name": "导入自己的棋局",
+      "description": "填用户名拉最近几局，错题自己进错题本",
+      "steps": [
+        {"name": "首页的导入棋局", "description": "从这里打开导入", "screen": "library", "state": "leads"},
+        {"name": "选门、填名字", "description": "用过的账号和拉几局都记着", "screen": "import", "state": "door-lichess-remembered"},
+        {"name": "拉到的棋局", "description": "列出对手、胜负和时间，等着入库", "screen": "import", "state": "door-lichess-fetched"},
+        {"name": "逐局分析", "description": "入库后一局局细判，说到了第几个局面", "screen": "import", "state": "list-analysing"},
+        {"name": "都分析完了", "description": "每局说进了几道错题", "screen": "import", "state": "list-analysed"},
+        {"name": "自动拉局", "description": "以后每天自己拉新棋局，首页说拉了几局", "screen": "library", "state": "auto-fetch"}
+      ]
+    },
+    {
+      "name": "从链接导入、分析一局",
+      "description": "贴一个 PGN 链接，打开一局，看哪里走错了",
+      "steps": [
+        {"name": "贴链接", "description": "链接这道门，等着贴", "screen": "import", "state": "sheet-idle"},
+        {"name": "链接里的棋局", "description": "列出每一局，点开一局看棋", "screen": "import", "state": "sheet-ready"},
+        {"name": "记哪一方的错题", "description": "打开前问你是白方还是黑方", "screen": "import", "state": "choosing-side"},
+        {"name": "还没分析", "description": "分析行请你点「分析这一局」", "screen": "game", "state": "import-unreviewed"},
+        {"name": "正在分析", "description": "分析行说到了第几个局面", "screen": "game", "state": "import-reviewing"},
+        {"name": "分析完了", "description": "分析行说有几处错题，棋谱上标出掉幅", "screen": "game", "state": "import-reviewed"},
+        {"name": "看错招", "description": "走到错招，看对手的应招", "screen": "game", "state": "stood-reply"}
+      ]
+    },
+    {
+      "name": "和引擎下一局",
+      "description": "从开局摆起，定好谁走和棋力，一直下完",
+      "steps": [
+        {"name": "从开局摆起", "description": "首页的按钮，还没有对局记录", "screen": "library", "state": "empty"},
+        {"name": "新对局", "description": "摆好开局，两边都是手动", "screen": "game", "state": "opens-fresh"},
+        {"name": "定谁走", "description": "展开一方，选手动或引擎，开关把关", "screen": "unfolded", "state": "controls"},
+        {"name": "掉了胜率", "description": "走完一手，优势条上说胜率变了多少", "screen": "standing", "state": "change--133"},
+        {"name": "记入错题本", "description": "错招自己记进错题本，底下说一声", "screen": "mistake", "state": "recorded"},
+        {"name": "定棋力", "description": "引擎那一方写着棋力，这里是 1800", "screen": "game", "state": "rung-1800"},
+        {"name": "看优势条", "description": "对局中，优势条说现在谁占优", "screen": "eval", "state": "bar-white-at-bottom"},
+        {"name": "引擎在想", "description": "等不及可以让它马上走", "screen": "game", "state": "engine-thinking"},
+        {"name": "将杀", "description": "对局结束，说谁赢了", "screen": "game", "state": "mated"}
+      ]
+    },
+    {
+      "name": "面对面下",
+      "description": "两个人隔着一台手机下棋",
+      "steps": [
+        {"name": "新对局", "description": "从开局摆起，两边都是手动", "screen": "game", "state": "opens-fresh"},
+        {"name": "面对面", "description": "上方棋子转过去，朝着对面的人", "screen": "face-to-face", "state": "440"},
+        {"name": "将杀", "description": "对局结束，说谁赢了", "screen": "game", "state": "mated"}
+      ]
+    },
+    {
+      "name": "看杀招和战术",
+      "description": "牌堆说这个局面有东西，点开才给答案",
+      "steps": [
+        {"name": "牌堆", "description": "发现了杀招和战术，都合着", "screen": "deck", "state": "01-mate"},
+        {"name": "打开杀招", "description": "几步杀、怎么走，棋盘上画出来", "screen": "mate", "state": "opened"},
+        {"name": "只有战术", "description": "另一个局面，牌堆里只有战术", "screen": "tactics", "state": "zh-Hans"},
+        {"name": "打开战术", "description": "说赢什么子，棋盘上画出来", "screen": "game", "state": "tactics-finder"}
+      ]
+    },
+    {
+      "name": "收进收藏集",
+      "description": "点心收下一个局面，以后再翻出来",
+      "steps": [
+        {"name": "点心", "description": "局面收进喜爱，底下可以换一个", "screen": "collection", "state": "heart"},
+        {"name": "选收藏集", "description": "勾选自建集，或新建一个", "screen": "collection", "state": "chooser"},
+        {"name": "首页的收藏集", "description": "杀招和喜爱排在错题本下面", "screen": "collections", "state": "first-screen"},
+        {"name": "喜爱", "description": "每个藏局说出自哪局、第几手", "screen": "collection", "state": "favourites"}
+      ]
+    },
+    {
+      "name": "练一个杀招",
+      "description": "从自动集里挑一个藏局来练",
+      "steps": [
+        {"name": "首页的杀招", "description": "说自动集里有几个局面", "screen": "collections", "state": "first-screen"},
+        {"name": "杀招", "description": "自己棋局里找到的藏局", "screen": "collection", "state": "mate"},
+        {"name": "该你走", "description": "牌堆合着，先自己找", "screen": "matrix", "state": "drill-zh-Hans"},
+        {"name": "打开答案", "description": "找不到就打开杀招看", "screen": "drill", "state": "mate-answer"}
+      ]
+    },
+    {
+      "name": "拍棋盘接着下",
+      "description": "拍下真棋盘，认出局面，改好就下",
+      "steps": [
+        {"name": "首页的拍棋盘", "description": "也可以从旁边的菜单选图片", "screen": "library", "state": "leads"},
+        {"name": "对准棋盘", "description": "相机取景，拍一张", "screen": "camera", "state": "aiming"},
+        {"name": "认出的局面", "description": "没把握的格子圈出来", "screen": "game", "state": "recognised"},
+        {"name": "改棋子", "description": "认错的拿走、摆对，再开始新对局", "screen": "matrix", "state": "editor-zh-Hans"}
+      ]
+    },
+    {
+      "name": "分享图片进来",
+      "description": "在别的 App 里把棋盘图分享给棋镜",
+      "steps": [
+        {"name": "收到了", "description": "分享面板说收到了，打开棋镜就能看", "screen": "share", "state": "kept"},
+        {"name": "认出的局面", "description": "打开棋镜就是认出的局面", "screen": "game", "state": "recognised"}
+      ]
+    },
+    {
+      "name": "翻看旧对局",
+      "description": "打开一局从头走，换一手走出分支",
+      "steps": [
+        {"name": "对局记录", "description": "全部对局，新的在前", "screen": "library", "state": "newest-five"},
+        {"name": "打开一局", "description": "停在开局，往前一手手走", "screen": "game", "state": "reopened"},
+        {"name": "走出分支", "description": "在前面换一手，原来的着法还在", "screen": "game", "state": "replayed"},
+        {"name": "回到树干", "description": "划一下棋谱，从树枝换回原来那条线", "screen": "game", "state": "replayed-swiped"}
+      ]
+    },
+    {
+      "name": "调判决线和搜索预算",
+      "description": "定掉多少算错、引擎看多久",
+      "steps": [
+        {"name": "首页的关于", "description": "右上角的 ⓘ", "screen": "library", "state": "leads"},
+        {"name": "判决线", "description": "记录线和入列线各定一个掉幅", "screen": "about", "state": "lines"},
+        {"name": "搜索预算", "description": "时间、深度，以哪个为准", "screen": "about", "state": "search"},
+        {"name": "对局里生效", "description": "引擎那一方写着新的预算", "screen": "game", "state": "budget-time"}
+      ]
+    }
+  ]
+}
