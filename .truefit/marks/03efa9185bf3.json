@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Games saved before this, with no Depth tag, are treated as unreviewed: their numbers are read for display and never for ranking.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:33"
+}
