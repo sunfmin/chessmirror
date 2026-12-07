@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A \"before\" from a Depth-10 live search and an \"after\" from lichess's Depth-30 cloud eval read as a swing that never happened: mixed provenance manufactures mistakes and hides real ones.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:8",
+  "why": "the decision's rationale: why mixed provenance is dangerous, not a behaviour of its own; the structural rules below it (only a Review writes, unreviewed numbers never ranked) are what a run could break"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "It was always provisional (ADR 0009: it must never feed a Review's curve); it stays on screen as a snapshot, not a record.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:16"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The app may be wrong but never *quietly* wrong.",
+  "source": "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:10",
+  "why": "the decision's rationale: why mixed provenance is dangerous, not a behaviour of its own; the structural rules below it (only a Review writes, unreviewed numbers never ranked) are what a run could break"
+}

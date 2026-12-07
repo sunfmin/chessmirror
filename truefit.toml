@@ -231,21 +231,27 @@ check = ["test DoorwayTests/theLinkDoorHandsAShareLinkToTheSameSniff, applyWrite
 
 [[promise]]
 name = "only-a-review-writes-ply-evaluation"
-says = "**Only a Review writes `Ply.evaluation`.** One engine, one uniform Depth, one pass over the whole Game."
-source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:26"
+says = "**Only a Review writes it.**"
+source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:14"
 check = ["test aPlyWithNoScoreIsNeverAMistake"]
 
 [[promise]]
 name = "imported-eval-never-trusted"
 says = "**An imported `[%eval]` is kept, labelled, and never trusted.**"
-source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:33"
+source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:18"
 check = ["test importedEvalsAreNotOurs, importedScoresAreNotTheReview"]
 
 [[promise]]
 name = "unreviewed-numbers-never-ranked"
-says = "They are treated as unreviewed — absent a `ReviewDepth`, the numbers are read for display and never for ranking."
-source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:58"
+says = "Games saved before this, with no Depth tag, are treated as unreviewed: their numbers are read for display and never for ranking."
+source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:33"
 check = ["test mixedProvenanceRefusesToJudge"]
+
+[[promise]]
+name = "live-search-writes-no-review"
+says = "It was always provisional (ADR 0009: it must never feed a Review's curve); it stays on screen as a snapshot, not a record."
+source = "docs/adr/0016-a-plys-evaluation-belongs-to-a-review-and-to-nothing-else.md:16"
+check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"]
 
 [[promise]]
 name = "untranslated-falls-back-to-chinese"
