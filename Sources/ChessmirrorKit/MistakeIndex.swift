@@ -181,15 +181,6 @@ import Foundation
         }
     }
 
-    /// The question after this one, and what the door reads — both readings of one day, which is
-    /// `practiceDay`'s. Kept as a door of its own so callers written against the cache still
-    /// find them; ask `practiceDay` for anything new.
-    public func next(after mistake: Mistake, source: Drill.Source) -> Mistake? {
-        practiceDay.next(after: mistake, source: source)
-    }
-
-    public var dailyLabel: String { practiceDay.door.label }
-
     /// Stops following, for a caller that wants the book to stand still.
     public func unfollow() { following += 1 }
 
