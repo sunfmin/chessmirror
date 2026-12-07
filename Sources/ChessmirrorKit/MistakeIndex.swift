@@ -82,37 +82,22 @@ import Foundation
     /// chain stale, and this is how it knows to stop.
     private var following = 0
 
-    /// Follows a library: the book is brought up to date now, and again whenever the games
-    /// change.
+    /// Follows a library, and the player's lines when given them: the book is brought up to date
+    /// now, and again whenever the games change or a 记录线 or 入列线 moves (a moved line changes
+    /// which moves count).
     ///
     /// **Freshness belongs to the index.** It used to belong to a view modifier on the library
     /// screen, which meant the book was as current as that screen was recent: an app that opened
     /// somewhere else — a drill, a game, a shared file — read a book nobody had rebuilt, and
-    /// nothing in `book`'s type said so. Following is idempotent; the last call wins.
-    public func follow(_ library: GameLibrary) {
+    /// nothing in `book`'s type said so. The library screen likewise used to watch the lines
+    /// itself and hand them in. Following is idempotent; the last call wins.
+    public func follow(_ library: GameLibrary, settings: PlayerSettings? = nil) {
         following += 1
         let registration = following
-        update(from: library.entries)
+        update(from: library.entries, lines: settings?.lines)
         withObservationTracking {
             _ = library.entries
-        } onChange: { [weak self] in
-            Task { @MainActor [weak self] in
-                guard let self, registration == following else { return }
-                follow(library)
-            }
-        }
-    }
-
-    /// Follows a library *and* the player's lines: a moved 记录线 or 入列线 changes which moves
-    /// count, so the book follows the settings the way it follows the games. The library screen
-    /// used to watch the lines itself and hand them in.
-    public func follow(_ library: GameLibrary, settings: PlayerSettings) {
-        following += 1
-        let registration = following
-        update(from: library.entries, lines: settings.lines)
-        withObservationTracking {
-            _ = library.entries
-            _ = settings.lines
+            _ = settings?.lines
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in
                 guard let self, registration == following else { return }
