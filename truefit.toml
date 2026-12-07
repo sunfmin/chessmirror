@@ -31,8 +31,10 @@ check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"
 [[promise]]
 name = "search-uses-at-most-two-threads"
 says = "Search uses at most two threads by default, and opening the game never launches an automatic historical scoring pass."
-source = "README.md:37"
-kept = "no test found holding the two-thread default or that opening a game starts no historical scoring pass"
+source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:75"
+# The README said this until it was cut (9266b96); ADR 0052 keeps the two threads and ADR 0044
+# that opening a game starts no Review, each half held by its test.
+check = ["test searchUsesAtMostTwoThreadsByDefault, selectingOneImportWritesOnlyThatGameAndTheReviewWaitsToBeAsked"]
 
 [[promise]]
 name = "a-drill-reply-within-two-points-passes"
