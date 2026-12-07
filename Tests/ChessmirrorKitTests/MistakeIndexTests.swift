@@ -451,22 +451,22 @@ func theNextQuestion() throws {
     index.update(from: try (1...3).map { try game(seed: $0, at: now) })
     let book = index.book.mistakes
     #expect(book.count == 3)
-    #expect(index.next(after: book[0], source: .picked) == book[1])
-    #expect(index.next(after: book[2], source: .picked) == book[0], "round to the first")
+    #expect(index.practiceDay.next(after: book[0], source: .picked) == book[1])
+    #expect(index.practiceDay.next(after: book[2], source: .picked) == book[0], "round to the first")
 
     let cards = index.daily.cards
     #expect(cards.count == 3)
     let first = try #require(cards[0].mistake)
     let second = try #require(cards[1].mistake)
-    #expect(index.next(after: first, source: .daily) == second)
-    #expect(index.next(after: second, source: .daily) == first,
+    #expect(index.practiceDay.next(after: first, source: .daily) == second)
+    #expect(index.practiceDay.next(after: second, source: .daily) == first,
             "the first card still standing that is not this one")
 
     let one = MistakeIndex(log: temporaryLog())
     one.update(from: [try game(seed: 1, at: now)])
     let only = try #require(one.book.mistakes.first)
-    #expect(one.next(after: only, source: .picked) == nil, "a book of one")
-    #expect(one.next(after: only, source: .daily) == nil, "the end of the queue")
+    #expect(one.practiceDay.next(after: only, source: .picked) == nil, "a book of one")
+    #expect(one.practiceDay.next(after: only, source: .daily) == nil, "the end of the queue")
 }
 
 /// The door says what is left today, that today is done, or that there is nothing yet.
@@ -476,10 +476,10 @@ func theDailyDoorSaysWhereTheDayIs() throws {
     let log = temporaryLog()
     defer { try? FileManager.default.removeItem(at: log.url) }
     let index = MistakeIndex(log: log)
-    #expect(index.dailyLabel == localized("daily.none"))
+    #expect(index.practiceDay.door.label == localized("daily.none"))
 
     index.update(from: try (1...3).map { try game(seed: $0, at: now) })
-    #expect(index.dailyLabel == localized("daily.left", plural: 3))
+    #expect(index.practiceDay.door.label == localized("daily.left", plural: 3))
 
     for card in index.daily.cards {
         log.append(.drilled(PracticeLog.Attempt(
@@ -489,7 +489,7 @@ func theDailyDoorSaysWhereTheDayIs() throws {
     }
     index.refresh()
     #expect(index.daily.isEmpty)
-    #expect(index.dailyLabel == localized("daily.done"))
+    #expect(index.practiceDay.door.label == localized("daily.done"))
 }
 
 /// A drill the index hands out writes to its log under its lines, and when it settles the day is
@@ -506,8 +506,7 @@ func aSettledAttemptMovesTheDay() async throws {
         Analysis(depth: Drill.depth, lines: [Line(score: .centipawns(0), uciMoves: [], san: [])])
     ])
 
-    let mistake = try #require(card.mistake)
-    let drill = try #require(index.practise(mistake, engine: engine))
+    let drill = try #require(index.practise(card.position, engine: engine, source: .daily))
     #expect(drill.lines.noSlips, "under 把关, as every 练习 is")
     drill.play(try #require(drill.game.state.legalMoves.first))
     await drill.settled()
