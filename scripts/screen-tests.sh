@@ -1,11 +1,14 @@
 #!/bin/sh
 # The app's screen tests (App/ScreenTests, README.md's "Screen snapshots"), the way the gate runs
-# them: the project generated from App/project.yml, the app-hosted ScreenTests bundle on an
-# iPhone 17 simulator made for the run and deleted after it, with this worktree's own DerivedData,
-# package checkout and result bundle, so two worktrees never build or test over each other.
+# them: the project generated from App/project.yml, the app-hosted ScreenTests bundle on a
+# simulator leased from agent-xcode's pool and released after it, with this worktree's own
+# DerivedData, package checkout and result bundle, so two worktrees never build or test over each
+# other.
 #
 # Usage: scripts/screen-tests.sh [xcodebuild test options...]
 #   e.g. scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
+# By hand, hold the host's simulator slot as the gate does:
+#   factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh
 # The options are added after the gate's own. An -only-testing among them replaces the gate's
 # -only-testing:ScreenTests (xcodebuild runs the union of every -only-testing it is given).
 # On a failure it prints the failing tests' messages from the result bundle; the full log is
@@ -24,54 +27,35 @@ log=$out/xcodebuild.log
 results=$out/ScreenTests.xcresult
 rm -rf "$results"
 
-# A device of the run's own, so two runs on this host (the fast gate, the slow gate on promotion,
-# idle work, a worker's measurement) never install over each other's test runner: on one shared
-# simulator a second run kills the first's ("Test crashed with signal kill before establishing
-# connection", chessmirror#24). It is created, not cloned, from the device type and runtime of the
-# one device_name names (iPhone 17, newest iOS): simctl clones only a shut-down device, and the named one
-# is often booted by something else. Its name carries this script's pid; the trap shuts it down and
-# deletes it on a pass, a failure, a timeout or a signal, and a run killed past its trap (SIGKILL)
-# leaves one whose pid is gone, which the next run deletes.
-device_name='iPhone 17'
-prefix='screen-tests'
-devices=$(xcrun simctl list devices --json)
-echo "$devices" | jq -r --arg p "$prefix " '.devices[][] | select(.name | startswith($p))
-    | "\(.udid) \(.name | ltrimstr($p) | split(" ") | first)"' |
-while read -r stale pid; do
-    if ! kill -0 "$pid" 2>/dev/null; then
-        xcrun simctl shutdown "$stale" 2>/dev/null || true
-        xcrun simctl delete "$stale" && echo "screen-tests: deleted $stale, left by a run (pid $pid) that is gone"
-    fi
-done
-runtime=$(echo "$devices" | jq -r --arg name "$device_name" '
-    [.devices | to_entries[] | select(.key | test("SimRuntime\\.iOS-")) | .key as $rt | .value[]
-     | select(.name == $name and .isAvailable) | $rt] | first // empty')
-if [ -z "$runtime" ]; then
-    runtime=$(xcrun simctl list runtimes available --json | jq -r '
-        [.runtimes[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber))
-        | last | .identifier // empty')
-fi
-if [ -z "$runtime" ]; then
-    echo "screen-tests: no iOS simulator runtime installed (xcrun simctl list runtimes)" >&2
-    exit 1
-fi
-udid=$(xcrun simctl create "$prefix $$ $device_name" com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
+# A simulator leased from agent-xcode's pool (`agent-xcode simulator lease --help`): the pool's
+# default kind (the newest iOS runtime, the first iPhone this Xcode lists), booted once for this
+# user's gates and kept booted between them, so a run that finds it idle boots nothing. A lease
+# is this run's alone: on one shared simulator a second run kills the first's ("Test crashed with
+# signal kill before establishing connection", chessmirror#24). The lease answers once the device
+# has booted and answers, within the pool's bound, so a device that never boots fails here, not
+# in XCTest. The trap releases it on a pass, a failure, a timeout or a signal, which resets it to
+# what a fresh device has; a run killed past its trap (SIGKILL) leaves a lease whose holder is
+# gone, which the pool resets and leases again. How many runs lease at once is factorium's host
+# resource ios-simulator (factorium.toml's [gate]); by hand, run this through
+# `factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh`.
+udid=
 child=
 cleanup() {
     [ -n "$child" ] && kill "$child" 2>/dev/null
-    xcrun simctl shutdown "$udid" 2>/dev/null || true
-    xcrun simctl delete "$udid" 2>/dev/null || true
+    [ -z "$udid" ] || agent-xcode simulator release "$udid" > /dev/null || true
 }
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
-# Booted before xcodebuild, so a device that never boots fails here, bounded, not in XCTest.
-if ! timeout 180 xcrun simctl bootstatus "$udid" -b > "$out/boot.log" 2>&1; then
-    echo "screen-tests: the run's simulator ($udid) did not boot in 180s:" >&2
-    tail -5 "$out/boot.log" >&2
+leased_at=$(date +%s)
+lease=$(agent-xcode simulator lease --holder $$ 2>&1) || true
+udid=$(printf '%s' "$lease" | sed -n 's/^{"udid":"\([^"]*\)"}$/\1/p')
+if [ -z "$udid" ]; then
+    echo "screen-tests: agent-xcode simulator lease leased no simulator: $lease" >&2
     exit 1
 fi
+echo "screen-tests: leased $udid in $(($(date +%s) - leased_at))s"
 
 # The run's pictures, passed or not, go to lightbox, where the owner looks them over: one batch
 # of App/out/, with the manifest ScreenImage writes beside them (App/out/lightbox.json: each
@@ -115,7 +99,7 @@ timeout -k 30 "$limit" xcodebuild test \
     CODE_SIGNING_ALLOWED=NO ARCHS=arm64 \
     "$@" > "$log" 2>&1 &
 # In the background and waited for, so a signal to this script runs its trap at once (sh holds a
-# trap until a foreground child ends): the trap ends the run and deletes its simulator.
+# trap until a foreground child ends): the trap ends the run and releases its simulator.
 child=$!
 wait "$child"
 rc=$?
@@ -125,7 +109,7 @@ keep_pictures
 if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
     echo "screen-tests: xcodebuild ran past ${limit}s and was ended; its last lines:" >&2
     tail -5 "$log" >&2
-    echo "screen-tests: a hang after the build is the run's simulator ($udid) not launching the tests" >&2
+    echo "screen-tests: a hang after the build is the leased simulator ($udid) not launching the tests" >&2
     exit 1
 fi
 
