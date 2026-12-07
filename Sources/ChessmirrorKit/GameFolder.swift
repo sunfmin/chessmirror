@@ -25,16 +25,19 @@ import Foundation
     /// Open on a folder, iCloud's by default. The arguments are a seam rather than a
     /// feature: the real folder is found by `connect()`, but a test hands over a
     /// temporary directory and a container of its own, and never touches the real Documents
-    /// or the real iCloud.
+    /// or the real iCloud — and a `settle` of zero, so a change reaches it without the wait
+    /// that coalesces a real burst.
     public init(
         url: URL = GameFolder.local,
         isCloud: Bool = false,
-        container: @escaping @Sendable () -> URL? = GameFolder.ubiquityContainer
+        container: @escaping @Sendable () -> URL? = GameFolder.ubiquityContainer,
+        settle: Duration = .milliseconds(600)
     ) {
         self.url = url
         self.isCloud = isCloud
         self.local = url
         self.container = container
+        self.settle = settle
     }
 
     /// The app's iCloud container, or nil when there is no account. Nil rather than the
@@ -153,11 +156,12 @@ import Foundation
     /// Coalesced: the query reports this device's own writes among the rest, and a save that
     /// writes a game and its picture is one change, not a rescan per file.
     private var pendingChange: Task<Void, Never>?
+    private let settle: Duration
 
     private func dispatchChange() {
         pendingChange?.cancel()
         pendingChange = Task {
-            try? await Task.sleep(for: .milliseconds(600))
+            try? await Task.sleep(for: settle)
             guard !Task.isCancelled else { return }
             changed?()
         }
