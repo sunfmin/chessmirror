@@ -1,0 +1,7 @@
+{
+  "tree": "5c3bfa579312c7b6f772e0cccc1f285d8c3d8f06+d1fba762150c532c",
+  "picker": "codex:01a24fc0-4364-7ab1-b02c-fe1fd23251ad:default",
+  "author": "claude-code:240eda30-9d27-5edd-80ba-ef62a144037e:opus",
+  "none": "The Swift listing contains no runnable mutants for the change to the coalescing delay.",
+  "added_lines": 5
+}

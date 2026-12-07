@@ -207,4 +207,38 @@ import Testing
         #expect(folder.isCloud, "the account notification is what notices the sign-in")
         #expect(folder.url.lastPathComponent == "Documents")
     }
+
+    @Test("a change the folder reports is listed again: the library follows a switch of account")
+    func aReportedChangeIsListedAgain() async throws {
+        let local = try directory()
+        let first = try directory()
+        let second = try directory()
+        defer {
+            for url in [local, first, second] { try? FileManager.default.removeItem(at: url) }
+        }
+        // The other account already holds a game the library has never listed.
+        let documents = second.appending(path: "Documents", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: documents, withIntermediateDirectories: true)
+        try Data("[Event \"Elsewhere\"]\n\n1. e4 e5 *\n".utf8)
+            .write(to: documents.appending(path: "elsewhere.pgn"))
+
+        let account = Account()
+        account.container = first
+        let library = GameLibrary(
+            folder: GameFolder(url: local, container: { account.container }, settle: .zero))
+        await library.connect()
+        #expect(library.entries.isEmpty)
+
+        account.container = second
+        NotificationCenter.default.post(name: .NSUbiquityIdentityDidChange, object: nil)
+        // Yielding, not sleeping: with no settle the rescan is a detached listing of one file;
+        // the deadline is only there so a regression fails.
+        let deadline = ContinuousClock.now + .seconds(5)
+        while library.entries.isEmpty, ContinuousClock.now < deadline { await Task.yield() }
+
+        #expect(library.entries.map(\.url.lastPathComponent) == ["elsewhere.pgn"],
+                "the change the folder reports is what lists the other account's games")
+        #expect(library.directory.deletingLastPathComponent().lastPathComponent
+            == second.lastPathComponent)
+    }
 }
