@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md": {
-    "bytes": 4550,
-    "paragraph": 734
-  },
   "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md": {
     "bytes": 4559,
     "paragraph": 695,
@@ -176,6 +172,6 @@
     "local_refs": 2
   },
   "truefit.toml": {
-    "local_refs": 2
+    "local_refs": 1
   }
 }
