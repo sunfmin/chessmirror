@@ -506,8 +506,7 @@ func aSettledAttemptMovesTheDay() async throws {
         Analysis(depth: Drill.depth, lines: [Line(score: .centipawns(0), uciMoves: [], san: [])])
     ])
 
-    let mistake = try #require(card.mistake)
-    let drill = try #require(index.practise(mistake, engine: engine))
+    let drill = try #require(index.practise(card.position, engine: engine, source: .daily))
     #expect(drill.lines.noSlips, "under 把关, as every 练习 is")
     drill.play(try #require(drill.game.state.legalMoves.first))
     await drill.settled()

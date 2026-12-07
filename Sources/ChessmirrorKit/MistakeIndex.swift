@@ -128,39 +128,15 @@ import Foundation
     /// keeps the walk.
     public var practiceDay: PracticeDay { PracticeDay(daily: daily, book: book) }
 
-    /// A drill of one 错题 **that 日课 handed the player**, written into this index's log under
-    /// its lines as a scheduled go (`Drill.Source.daily`). When its attempt is settled, today's
-    /// queue is worked out again, because the log it is read from has just grown.
+    /// A drill of any position — a 错题, a 藏局 — written into this index's log under its lines.
+    /// When its attempt is settled, today's queue is worked out again, because the log it is read
+    /// from has just grown. Nil for a position that will not parse.
     ///
-    /// Named apart from `practiseOnPurpose` so the source cannot be forgotten: a book drill
-    /// tagged `.daily` would quietly train FSRS on a go the schedule never asked for
-    /// (docs/adr/0032's exact failure mode). Nil for a position that will not parse.
-    public func practise(_ mistake: Mistake, engine: (any Engine)?) -> Drill? {
-        drill(mistake, engine: engine, source: .daily)
-    }
-
-    /// A drill the **player picked themselves** off the book. Recorded as a 计划外 go, and it
-    /// moves nothing's schedule (docs/adr/0029, 0032).
-    public func practiseOnPurpose(_ mistake: Mistake, engine: (any Engine)?) -> Drill? {
-        drill(mistake, engine: engine, source: .picked)
-    }
-
-    /// A drill of any position — a 错题, a 藏局 — handed over by 日课 (`.daily`) or picked by the
-    /// player (`.picked`, 计划外). The same two verbs as above, for a position that need not be
-    /// a 错题 (docs/adr/0051).
+    /// **The source has no default.** A go 日课 handed over is `.daily`; one the player picked off
+    /// the book is `.picked` (计划外) and moves nothing's schedule (docs/adr/0029, 0032). A book
+    /// drill tagged `.daily` would quietly train FSRS on a go the schedule never asked for
+    /// (docs/adr/0032's exact failure mode), so every caller says which it is.
     public func practise(
-        _ position: PositionKey, engine: (any Engine)?, source: Drill.Source
-    ) -> Drill? {
-        drill(position, engine: engine, source: source)
-    }
-
-    private func drill(
-        _ mistake: Mistake, engine: (any Engine)?, source: Drill.Source
-    ) -> Drill? {
-        drill(mistake.position, engine: engine, source: source)
-    }
-
-    private func drill(
         _ position: PositionKey, engine: (any Engine)?, source: Drill.Source
     ) -> Drill? {
         guard let drill = Drill(
