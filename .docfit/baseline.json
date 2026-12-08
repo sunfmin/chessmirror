@@ -45,9 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md": {
-    "bytes": 4206
-  },
   "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md": {
     "bytes": 3242,
     "paragraph": 630
