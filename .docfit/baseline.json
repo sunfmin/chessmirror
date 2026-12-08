@@ -45,9 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0032-the-daily-is-one-queue-and-cannot-be-sharded.md": {
-    "paragraph": 708
-  },
   "docs/adr/0033-the-pixels-decide-whether-a-picture-was-drawn-or-photographed.md": {
     "bytes": 3322,
     "paragraph": 669
