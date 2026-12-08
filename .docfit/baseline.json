@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0033-the-pixels-decide-whether-a-picture-was-drawn-or-photographed.md": {
-    "bytes": 3322,
-    "paragraph": 669
-  },
   "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md": {
     "bytes": 4554
   },
