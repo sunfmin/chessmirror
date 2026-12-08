@@ -157,7 +157,7 @@ check = ["test RejudgeTests/noRejudgeStartsUnasked"]
 name = "networks-never-fetched"
 says = "\"Fully local\" is about the networks never being fetched, not about them living inside the executable."
 source = "docs/adr/0002-drive-stockfish-through-its-engine-class-not-uci-text.md:19"
-kept = "nothing at run time reaches for the network weights; held by the build bundling the NNUE resource, not by a test"
+check = ["test EngineTests/aMissingNetIsRefused"]
 
 [[promise]]
 name = "rules-bridge-is-stateless"
