@@ -158,7 +158,8 @@ import ChessmirrorKitTesting
         #expect(session.pgn.text == off)
 
         session.save()
-        let entry = try #require(library.entry(at: try #require(session.url)))
+        let url = try #require(session.url)
+        let entry = try #require(library.entry(at: url))
         let reopened = try #require(GameSession.opened(entry, library: library).session)
         defer { reopened.suspend() }
         #expect(!reopened.isFindingTactics, "reopened, it is off again")

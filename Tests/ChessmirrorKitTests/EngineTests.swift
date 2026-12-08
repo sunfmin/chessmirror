@@ -108,7 +108,8 @@ struct EngineTests {
         async let score = service.evaluate(searched, budget: .depth(12))
         for _ in 0..<200 {
             var game = asked
-            #expect(game.apply(uci: "e2e4"))
+            let played = game.apply(uci: "e2e4")
+            #expect(played)
             #expect(game.state.legalMoves.count == 20)
         }
         #expect(await score == .mate(in: 1), "the back rank mate, whatever was asked meanwhile")
