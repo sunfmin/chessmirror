@@ -54,7 +54,7 @@ check = ["test importScoresPrioritizeButNeverExcludeLocalJudgements"]
 name = "a-drop-is-never-positive"
 says = "How much 胜率 a move gave away against the best move there; never positive."
 source = "GLOSSARY.md:16"
-kept = "no test found holding a 掉幅 to never above zero"
+check = ["test RecordReadingTests/aGainIsNoCost"]
 
 [[promise]]
 name = "best-is-the-searchs-first-line"
