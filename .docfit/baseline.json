@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md": {
-    "bytes": 5010,
-    "paragraph": 733
-  },
   "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md": {
     "bytes": 4838,
     "paragraph": 704
