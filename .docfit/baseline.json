@@ -45,14 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md": {
-    "bytes": 4559,
-    "paragraph": 695,
-    "pointers": [
-      "0021-the-layer-names-a-few-squares-instead-of-reporting-them-all.md",
-      "ADR 0021"
-    ]
-  },
   "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md": {
     "bytes": 8016,
     "paragraph": 1272
