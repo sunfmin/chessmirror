@@ -45,11 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0053-the-engine-is-stockfish-19.md": {
-    "bytes": 6480,
-    "local_refs": 4,
-    "paragraph": 817
-  },
   "factorium.toml": {
     "local_refs": 4
   },
