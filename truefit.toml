@@ -97,7 +97,7 @@ check = ["test aTacticIsAGiftThatIsNotAFreePiece"]
 name = "own-collections-are-never-scheduled"
 says = "A 收藏集 the player names and fills by hand; never scheduled."
 source = "GLOSSARY.md:111"
-kept = "no test found holding that a 自建集 position is never scheduled"
+check = ["test aPlayerCollectionIsNeverScheduled"]
 
 [[promise]]
 name = "favourites-always-there"

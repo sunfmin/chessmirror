@@ -325,6 +325,26 @@ func theDoorKnowsAboutHoldings() {
     #expect(door.label == localized("daily.done"))
 }
 
+@MainActor
+@Test("a position the player keeps by hand is never scheduled")
+func aPlayerCollectionIsNeverScheduled() throws {
+    let folder = temporaryFolder()
+    defer { try? FileManager.default.removeItem(at: folder.url) }
+    let library = GameLibrary(folder: folder)
+    let shelf = CollectionShelf(library: library)
+    let index = MistakeIndex(log: temporaryLog())
+    index.follow(library)
+    defer { index.unfollow() }
+
+    let key = try #require(PositionKey(fen: PGN.standardStartFEN))
+    #expect(shelf.add(key, to: PlayerCollection.favouritesName, now: now))
+    #expect(shelf.create("开局"))
+    #expect(shelf.add(key, to: "开局", now: now))
+    library.reload()
+    index.update(from: library.entries)
+    #expect(index.daily.all.isEmpty, "kept in two sets, and no card, due or not")
+}
+
 // ------------------------------------------------------------------- the index
 
 @MainActor
