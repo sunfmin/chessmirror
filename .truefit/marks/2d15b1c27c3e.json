@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A layout that settles in one pass never reports that measurement, and the deck's answer to \"not reported yet\" was to hide.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:11",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

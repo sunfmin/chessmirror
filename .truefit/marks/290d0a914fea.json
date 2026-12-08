@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**A `%pending` token carries the position it belongs to**, as how many Plies had been played there: the player is free to play from anywhere in the game, not only from the end of it.",
+  "source": "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md:18",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

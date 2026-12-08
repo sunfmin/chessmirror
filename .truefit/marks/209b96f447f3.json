@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The engine's own move is untouched: it ends by itself, on the shared position budget (docs/adr/0039), and is never prodded for more.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:29",
+  "why": "the same promise as every-live-search-on-the-shared-budget, registered from docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:34"
+}

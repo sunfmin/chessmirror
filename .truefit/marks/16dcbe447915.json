@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**The deck takes its room as a child of the column, never from a measurement.**",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:10",
+  "why": "how the column is laid out, not what a run shows: that the deck keeps its room on every screen is what the DeckFloor screen tests hold"
+}

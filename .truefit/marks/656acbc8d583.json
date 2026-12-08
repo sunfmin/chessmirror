@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The rest of it stands: one engine, and full strength for every search that is not the opponent's own move.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:30",
+  "why": "the same promise as strength-bounds-only-the-opponents-search, registered from docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:16"
+}

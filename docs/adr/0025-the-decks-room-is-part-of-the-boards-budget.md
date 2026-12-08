@@ -29,8 +29,6 @@ whatever position is on screen. No separate switch has to be found first.
 
 ## What a card does with its own room
 
-- **The fade shows only while the card holds more than it shows.** A fade on a card that
-  fits promises a paragraph that is not there.
 - **Numbers grow with the reader's text size, up to a cap.** Beside larger prose, a fixed
   number stops being the important half of its line.
 - **Status rows stop growing at the first accessibility size; a card's sentences do not.**

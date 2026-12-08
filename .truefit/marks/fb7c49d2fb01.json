@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A 复判's analysis replaces the everyday one for that position, and every later reader gets the deeper answer without searching.",
+  "source": "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:19",
+  "why": "the same promise as store-never-commits-a-shallower-result, registered from docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:38"
+}

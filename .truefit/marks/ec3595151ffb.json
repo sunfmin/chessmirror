@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Named after one of them, an entry is half the time named after a move that was never played.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:12",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

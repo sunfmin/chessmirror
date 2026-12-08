@@ -37,5 +37,5 @@ answer: 最佳 is still the first line, and 细判 still weighs a move against i
   it is supposed to take. A 把关 game's reply is still one search, the one that judged.
 - `PositionSearches` never commits a shallower result over a deeper one, which a re-search of a
   position a 复判 had answered would otherwise have done (ADR 0041).
-- Asking for the engine's move at once plays what the toss picked, not the first line.
+- Cutting the engine's thinking short plays what the toss picked, not the first line.
 - `Toss.strongest` never tosses: it is what a test that expects a particular move asks for.

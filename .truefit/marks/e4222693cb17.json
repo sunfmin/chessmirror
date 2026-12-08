@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every door feeds one pipeline: text, split, plan, files.",
+  "source": "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:9",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

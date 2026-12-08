@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The 记录线 is what gets written down, and what 把关 stops the player for ([ADR 0046](0046-no-slips-stops-the-player-at-the-record-line.md)). The 入列线 is what earns a place in future practice time, never below the 记录线: a mistake can be worth remembering without being worth drilling.",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:20",
+  "why": "the same promise as queue-line-never-below-record-line, registered from GLOSSARY.md:77"
+}

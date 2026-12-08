@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Amended in part by [ADR 0049](0049-the-opponent-never-replays-a-game-it-has-already-played.md): a finished position search *is* that fast, because the store answers it out of a file.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:22",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

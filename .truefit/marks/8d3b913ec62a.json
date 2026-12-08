@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The opponent gets what every live position search gets.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:12",
+  "why": "the same promise as every-live-search-on-the-shared-budget, registered from docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:34"
+}

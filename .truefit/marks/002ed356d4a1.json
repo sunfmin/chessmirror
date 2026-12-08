@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A drill could always take a wrong answer back, and the app never once did: the drill was handed the player's two numbers with 把关 off, because the switch belongs to a game and not to a setting ([ADR 0046](0046-no-slips-stops-the-player-at-the-record-line.md)). So a 日课 answer that gave away twelve points stood on the board, the engine replied, and the player carried on from the worse position they had just been told about: 「下着下着就从错题里下出一盘新棋」.",
+  "source": "docs/adr/0047-practice-is-played-under-no-slips.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

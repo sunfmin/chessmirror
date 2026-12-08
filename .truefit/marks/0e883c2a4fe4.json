@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "ADR 0039 put the opponent's own move on the shared position search, and said that search is never fast.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

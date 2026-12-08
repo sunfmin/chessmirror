@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Derived only from the moves, it did not know about the one position the player was actually stopped at.",
+  "source": "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md:38",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A game played last week has a dozen wrong moves in it, and every one is already in the file.",
+  "source": "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}
