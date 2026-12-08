@@ -424,8 +424,6 @@
 "screen.spokenMove" = "%d 반수 %@";
 "screen.mate" = "메이트";
 "screen.tactics" = "전술";
-"screen.mateSubtitle" = "강제 메이트가 가까울 수 있습니다";
-"screen.tacticsSubtitle" = "기물을 얻는 수가 있나요?";
 "finder.checking" = "전술 확인 중";
 "finder.ours" = "전술이 있습니다";
 "finder.theirs" = "상대에게 전술이 있습니다";

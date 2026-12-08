@@ -498,8 +498,6 @@
 "screen.spokenMove" = "Ply %d %@";
 "screen.mate" = "Mate";
 "screen.tactics" = "Tactics";
-"screen.mateSubtitle" = "A forced mate may be close";
-"screen.tacticsSubtitle" = "Is there a move that wins material?";
 "finder.checking" = "Checking for tactics";
 "finder.ours" = "You have a tactic";
 "finder.theirs" = "Your opponent has a tactic";

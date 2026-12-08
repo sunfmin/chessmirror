@@ -452,8 +452,6 @@
 "screen.spokenMove" = "Halbzug %d %@";
 "screen.mate" = "Matt";
 "screen.tactics" = "Taktik";
-"screen.mateSubtitle" = "Ein erzwungenes Matt könnte nahe sein";
-"screen.tacticsSubtitle" = "Gibt es einen Zug mit Materialgewinn?";
 "finder.checking" = "Suche nach Taktiken";
 "finder.ours" = "Du hast eine Taktik";
 "finder.theirs" = "Dein Gegner hat eine Taktik";

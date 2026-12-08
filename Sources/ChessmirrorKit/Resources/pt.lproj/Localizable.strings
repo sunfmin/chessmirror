@@ -453,8 +453,6 @@
 "screen.spokenMove" = "Meio-lance %d %@";
 "screen.mate" = "Mate";
 "screen.tactics" = "Táticas";
-"screen.mateSubtitle" = "Um mate forçado pode estar próximo";
-"screen.tacticsSubtitle" = "Há um lance que ganha material?";
 "finder.checking" = "Verificando táticas";
 "finder.ours" = "Você tem uma tática";
 "finder.theirs" = "Seu adversário tem uma tática";

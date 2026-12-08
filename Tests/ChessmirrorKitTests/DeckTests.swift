@@ -1,3 +1,4 @@
+import AppKit
 import ChessmirrorKit
 import ChessmirrorKitTesting
 import Foundation
@@ -33,6 +34,16 @@ import Testing
                 ]
             )
         ]
+    }
+
+    /// A misspelt SF Symbol is no error anywhere: the card simply has no picture.
+    @Test("each card has a symbol of its own, and the system can draw it")
+    func everyCardsSymbolDraws() {
+        let symbols = Deck.Card.catalogue.map(\.symbol)
+        #expect(Set(symbols).count == symbols.count)
+        for symbol in symbols {
+            #expect(NSImage(systemSymbolName: symbol, accessibilityDescription: nil) != nil, "\(symbol)")
+        }
     }
 
     @Test("the deck does not change shape, and a card with nothing behind it is not dealt")

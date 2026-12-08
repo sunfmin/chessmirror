@@ -30,15 +30,7 @@ public struct Deck: Sendable, Equatable {
             }
         }
 
-        /// One line saying what the card answers, in the words of somebody who does not yet know
-        /// the name above it.
-        public var subtitle: String {
-            switch self {
-            case .mate: localized("screen.mateSubtitle")
-            case .tactics: localized("screen.tacticsSubtitle")
-            }
-        }
-
+        /// The SF Symbol drawn beside the name.
         public var symbol: String {
             switch self {
             case .mate: "flag.fill"

@@ -424,8 +424,6 @@
 "screen.spokenMove" = "%d 半手目 %@";
 "screen.mate" = "メイト";
 "screen.tactics" = "戦術";
-"screen.mateSubtitle" = "強制メイトが近いかもしれません";
-"screen.tacticsSubtitle" = "駒得する手はありますか";
 "finder.checking" = "戦術を確認中";
 "finder.ours" = "戦術があります";
 "finder.theirs" = "相手に戦術があります";
