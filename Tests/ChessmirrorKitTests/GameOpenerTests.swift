@@ -88,6 +88,7 @@ import Testing
         let session = try #require(opener.open(url, walkingTo: 3).session)
         #expect(session.url == url)
         #expect(session.strength == rung)
+        #expect(session.lines == lines, "a reopened game is judged by the player's lines too")
         #expect(session.game.uciMoves == game.uciMoves)
         session.jump(toPly: 0)
         await session.walkToArrival(step: .zero)

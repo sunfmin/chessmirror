@@ -430,7 +430,7 @@ check = ["test LadderTests/fullStrengthIsARung, aGameSavedUnderItsOwnInterceptLi
 name = "every-session-is-handed-the-players-lines"
 says = "Every way into a session — new, reopened, photographed, corrected — is handed the player's lines for this reason; a reopened game used to be judged by the standard pair whatever 关于 said, which did not matter while 把关 brought its own number and matters now."
 source = "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:38"
-kept = "no test found holding every way into a session to the player's lines"
+check = ["test GameOpenerTests/everyWayInTakesTheOpenersRungAndLines, GameOpenerTests/aGameAskedForByItsFileIsFound, GameOpenerTests/theSettingsAreWhatItOpensUnder"]
 
 [[promise]]
 name = "a-drill-arrives-under-no-slips"
