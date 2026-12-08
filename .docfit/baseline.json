@@ -45,13 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0040-the-engines-opinion-has-no-switch.md": {
-    "bytes": 3180,
-    "paragraph": 872,
-    "pointers": [
-      "ADR 0015"
-    ]
-  },
   "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md": {
     "bytes": 4003,
     "paragraph": 666
