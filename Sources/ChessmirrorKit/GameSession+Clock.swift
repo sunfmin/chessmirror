@@ -10,7 +10,7 @@ import Foundation
 /// two ways a human cuts that clock short.
 ///
 /// Why an extension and not a module: the clock's drivers reach into `activity`, `finder`,
-/// `viewed` and landing (`playByEngine` → `commit`), so a standalone `EngineClock` would be
+/// `viewed` and landing (`commit`), so a standalone `EngineClock` would be
 /// a god-object's guts behind a thin name. The state stays on the session so screens keep
 /// reading `isSearching`, `searchProgress`, `thinking` and `analysis` without a hop; this
 /// file is the locality for the search lifecycle that moves those facts.
@@ -187,8 +187,8 @@ extension GameSession {
         heldMove = move
         // Played before the hold is woken, so `await holdForMove()` returns to a game that has
         // already moved. `stopThinking` is what wakes it (`activity`'s watcher), including when
-        // `playAsked` takes the board into a weighing of its own.
-        if let move { playAsked(move) }
+        // `commit` takes the board into a weighing of its own.
+        if let move { commit(move, by: .asked) }
         stopThinking()
     }
 
@@ -320,7 +320,7 @@ extension GameSession {
                 let uci = thinkingBest
                 thinkingBest = nil
                 if let uci, let move = position.state.move(matching: uci) {
-                    playByEngine(move)
+                    commit(move, by: .engine)
                 }
             }
         } else {
@@ -404,7 +404,7 @@ extension GameSession {
         stopSearching()
         stopThinking()
         if let uci = thinkingBest, let move = position.state.move(matching: uci) {
-            playByEngine(move)
+            commit(move, by: .engine)
         }
         thinkingBest = nil
     }

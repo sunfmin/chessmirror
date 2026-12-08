@@ -73,7 +73,7 @@ import Testing
 
         // The engine plays for White — through `commit`, not through a ruling.
         let e4 = try #require(start.state.move(matching: "e2e4"))
-        session.playByEngine(e4)
+        session.commit(e4, by: .engine)
         #expect(session.game.uciMoves == ["e2e4"])
         #expect(
             session.game.plies[0].tried.map(\.san) == ["a3"],
