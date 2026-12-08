@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md": {
-    "bytes": 8016,
-    "paragraph": 1272
-  },
   "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md": {
     "bytes": 3600,
     "paragraph": 603,
