@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "For the opponent it meant that two engines set to play from the standard position played the first game at its proper pace, and every game after it at the speed of a disk read, move for move identical, because Stockfish at 满力 is deterministic.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:6",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

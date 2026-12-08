@@ -191,6 +191,18 @@ func theTrunkSurvivesARoundTripWithABranchOnTheBoard() throws {
     #expect(reread.siblings(atPly: 2).map(\.san) == ["Nf3", "Bc4"], "树干 first, still")
 }
 
+@Test("a file whose written line is the 树干 carries no markers")
+func aTrunkOnTheBoardIsWrittenWithNoMarkers() throws {
+    var played = try game(["e2e4", "e7e5", "g1f3", "b8c6"])
+    try play("f1c4", in: &played, atPly: 2)
+    let backOnTheTrunk = played.promoteVariation(0, atPly: 2)
+    #expect(backOnTheTrunk)
+
+    let text = PGN(game: played).text
+    #expect(text.contains("("), "the 树枝 is still in the file")
+    #expect(!text.contains("[%branch]") && !text.contains("[%trunk]"))
+}
+
 @Test("judgements and refusals inside a 分支 come back with it")
 func annotationsInsideAVariationRoundTrip() throws {
     var played = try game(["e2e4", "e7e5", "g1f3", "b8c6"])

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The sentences are the only text on this screen anybody has to read, and labels grown without limit left the card one line tall.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:35",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

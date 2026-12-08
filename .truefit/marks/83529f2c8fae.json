@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Dotprod speeds up only the small affine layers, about a tenth of the search; the accumulator updates that dominate are the same in both builds.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:35",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

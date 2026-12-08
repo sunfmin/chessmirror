@@ -141,39 +141,6 @@ extension GameSession {
         save()
     }
 
-    /// Explicit legacy migration only; never started automatically by the game screen.
-    public func fillMissingNoSlipsJudgements() async {
-        guard !isOccupied, let engine else { return }
-        let original = game
-        for index in original.plies.indices {
-            guard !Task.isCancelled else { return }
-            guard original.plies[index].judgement == nil,
-                  controller(for: original.mover(ofPly: index + 1)) == .hand,
-                  let before = original.rewound(to: index),
-                  let after = original.rewound(to: index + 1) else { continue }
-            let weighed = await engine.weigh(after, from: before)
-            guard !Task.isCancelled else { return }
-            guard let weighed else { continue }
-            guard !isOccupied else { return }
-            guard game.uciMoves.prefix(index + 1).elementsEqual(original.uciMoves.prefix(index + 1)) else { return }
-            if game.plies[index].judgement == nil {
-                game.setJudgement(weighed.judgement, atPly: index)
-                save()
-            }
-        }
-    }
-    /// What a move that lands through `commit` takes with it: the refusals made where it was
-    /// played from, as its 试招 (`Game.absorbPendingTried`, docs/adr/0037).
-    ///
-    /// Nothing is judged here. Every move that lands is weighed by the one 细判 — the engine's
-    /// own move, a move played with 把关 off, a move asked of the engine — and its judgement is
-    /// written from that weighing in `measureLatestMoveChange`, the same act the badge reads. A
-    /// judgement read off the before-table alone used to be written here, and it was a seventh
-    /// copy of the 细判 that disagreed with the badge about 最佳 (GLOSSARY.md, 细判).
-    private func absorbRefusals(atPly ply: Int) {
-        game.absorbPendingTried(atPly: ply)
-    }
-
     /// Who is putting a move down. The three ways in differ by whose move it is — which decides
     /// whether 把关 weighs it and whether a rung is written on it.
     enum Mover {
@@ -252,8 +219,6 @@ extension GameSession {
             })
         }
     }
-
-
 
     /// Plays the move, asks what it cost, and either lets it stand or puts it back.
     ///
@@ -339,7 +304,7 @@ extension GameSession {
         analysis = nil
         // The refusals made where it was played from ride onto it as its 试招 (docs/adr/0037).
         // Idempotent: a `Ruling` has already folded its own in, and this finds nothing pending.
-        absorbRefusals(atPly: cursor - 1)
+        game.absorbPendingTried(atPly: cursor - 1)
         // Whatever was being said about a refusal is no longer the news.
         refused = nil
         save()
@@ -435,16 +400,4 @@ extension GameSession {
         adoptViewedAnalysis()
         emit(.stepped)
     }
-
-    /// A move the engine was asked for. Like a hand move in every way but one: it is not the
-    /// engine's own, so no rung is written on it.
-    func playAsked(_ move: Move) {
-        commit(move, by: .asked)
-    }
-
-    /// A move the engine played for itself, under its own Controller.
-    func playByEngine(_ move: Move) {
-        commit(move, by: .engine)
-    }
-
 }

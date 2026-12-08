@@ -31,7 +31,7 @@ check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"
 [[promise]]
 name = "search-uses-at-most-two-threads"
 says = "Search uses at most two threads by default, and opening the game never launches an automatic historical scoring pass."
-source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:75"
+source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:48"
 # The README said this until it was cut (9266b96); ADR 0052 keeps the two threads and ADR 0044
 # that opening a game starts no Review, each half held by its test.
 check = ["test searchUsesAtMostTwoThreadsByDefault, selectingOneImportWritesOnlyThatGameAndTheReviewWaitsToBeAsked"]
@@ -54,7 +54,7 @@ check = ["test importScoresPrioritizeButNeverExcludeLocalJudgements"]
 name = "a-drop-is-never-positive"
 says = "How much 胜率 a move gave away against the best move there; never positive."
 source = "GLOSSARY.md:16"
-kept = "no test found holding a 掉幅 to never above zero"
+check = ["test RecordReadingTests/aGainIsNoCost"]
 
 [[promise]]
 name = "best-is-the-searchs-first-line"
@@ -85,7 +85,7 @@ why = "two settings and the clamp between them; nothing runs at once or out of o
 name = "a-mate-position-is-in-mates-only"
 says = "自动集 (Found collection)**: 杀招 and 战术, one 收藏集 each, derived from the games the app has judged: a position where the side to move — the player or the opponent — has a shot is in one of them, and a position with a mate is in 杀招 only."
 source = "GLOSSARY.md:165"
-kept = "no test found holding that a position with a mate is never also in 战术"
+check = ["test aMatePositionIsInMatesOnly"]
 
 [[promise]]
 name = "a-free-piece-is-not-a-kept-shot"
@@ -97,7 +97,7 @@ check = ["test aTacticIsAGiftThatIsNotAFreePiece"]
 name = "own-collections-are-never-scheduled"
 says = "A 收藏集 the player names and fills by hand; never scheduled."
 source = "GLOSSARY.md:111"
-kept = "no test found holding that a 自建集 position is never scheduled"
+check = ["test aPlayerCollectionIsNeverScheduled"]
 
 [[promise]]
 name = "favourites-always-there"
@@ -151,13 +151,13 @@ check = ["test SearchLimitTests/theStandardBudget"]
 name = "rejudge-only-on-request"
 says = "Asked for by the player, one move at a time, never run on its own."
 source = "GLOSSARY.md:317"
-kept = "no test found holding that no 复判 starts unasked"
+check = ["test RejudgeTests/noRejudgeStartsUnasked"]
 
 [[promise]]
 name = "networks-never-fetched"
 says = "\"Fully local\" is about the networks never being fetched, not about them living inside the executable."
 source = "docs/adr/0002-drive-stockfish-through-its-engine-class-not-uci-text.md:19"
-kept = "nothing at run time reaches for the network weights; held by the build bundling the NNUE resource, not by a test"
+check = ["test EngineTests/aMissingNetIsRefused"]
 
 [[promise]]
 name = "rules-bridge-is-stateless"
@@ -169,7 +169,9 @@ check = ["test controlFollowsMoves, threefoldRepetitionIsDetected"]
 name = "rules-queries-never-touch-the-search-engine"
 says = "Rules Queries never touch the searching `Engine` instance, so there is no race with the search threads — the bridge owns no shared mutable state at all."
 source = "docs/adr/0003-borrow-stockfish-for-rules-queries-behind-a-stateless-bridge.md:17"
-kept = "held by construction: the rules bridge builds its own Position per call and never takes the Engine instance, so no interleaving can reach the search threads; no simulation or model exists to break it"
+check = ["test EngineTests/rulesQueriesRunBesideASearch"]
+why = "each rules query builds its own Position from the start FEN and the moves and keeps nothing after it returns, and takes no Engine, so no order of queries and searches shares state"
+why_forever = true
 
 [[promise]]
 name = "only-a-legal-position-starts-a-game"
@@ -223,7 +225,8 @@ check = ["test GameFolderTests/theCoordinatedPathWorks"]
 name = "shutter-fires-only-on-a-press"
 says = "It opens on the ultra-wide lens, autofocus is set for a close subject and can be aimed by tapping, the shutter fires only when a thumb presses it, and a box is drawn live around the board it sees."
 source = "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md:4"
-kept = "camera hardware; no test drives the viewfinder's shutter"
+kept = "the photo is AVCapturePhotoOutput's, which only a real camera gives; the simulator the gate runs on has none, so no check here can see the shutter fire or not"
+kept_forever = true
 
 [[promise]]
 name = "one-pipeline-behind-every-door"
@@ -257,21 +260,35 @@ check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"
 
 [[promise]]
 name = "untranslated-falls-back-to-chinese"
-says = "Chinese is the language the app was written in and the one every other falls back to, key by key: a sentence that has not been translated yet comes out in Chinese rather than as a key, and a screen is never half in symbols."
+says = "Chinese is the language the app was written in and the one every other falls back to, key by key: a sentence not yet translated comes out in Chinese rather than as a key, and a screen is never half in symbols."
 source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:3"
 check = ["test LocalizationTests/everyLanguageSaysEverything"]
+
+[[promise]]
+name = "the-chosen-language-travels"
+says = "Settings offers 跟随系统 plus the eight, and the choice travels with every other setting."
+source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:27"
+check = ["test PlayerSettingsTests/whatIsSetIsKept, TravellingSettingsTests/aValueIsKeptInBoth, LanguageChoiceTests/choosingIsSpoken"]
+
+[[promise]]
+name = "every-language-table-matches-the-chinese"
+says = "Every table must hold the same keys, none blank, with the placeholders of the Chinese they translate: a format that reads past its arguments crashes in the one language nobody on the project speaks."
+source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:42"
+check = ["test LocalizationTests/everyLanguageSaysEverything, LocalizationTests/everyLanguageTakesTheSameArguments"]
+why = "the tables are files fixed at build time, and the tests read every key of every one; no order of events changes them"
+why_forever = true
 
 [[promise]]
 name = "tactics-finder-off-at-start-never-in-pgn"
 says = "战术发现器 is a second switch, off at the start of every Game, never written to PGN.**"
 source = "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:7"
-kept = "no test found holding the finder off in a new game or out of the written PGN"
+check = ["test TacticsSessionTests/theFinderIsNeverWritten"]
 
 [[promise]]
-name = "tactics-finder-only-at-the-latest-position"
-says = "The finder talks only about the **latest** position of a Game in progress."
+name = "tactics-finder-talks-about-the-position-on-screen"
+says = "The finder talks about the position on screen, a past Ply included: opening its card is the asking, wherever the eye stands (docs/adr/0025)."
 source = "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:9"
-kept = "not kept as written: TacticsTests \"browsing back and asking again probes the position being looked at\" holds the opposite; the ADR sentence is stale"
+check = ["test TacticsSessionTests/aPastPlyIsProbedToo, TacticsSessionTests/finderOnProbesTheLatest"]
 
 [[promise]]
 name = "tactics-finder-refused-while-away"
@@ -296,182 +313,182 @@ why_forever = true
 [[promise]]
 name = "practice-log-is-append-only"
 says = "There is now a second store, and it is an append-only log of facts.**"
-source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:9"
+source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:8"
 check = ["test theLogOnlyEverGrows"]
 
 [[promise]]
 name = "scheduler-output-never-written"
-says = "That rule is the whole value of the decision and it is worth being awkward about: **the scheduler's output must never be written down**, because the moment it is, changing the scheduler means migrating every row, and the app stops being able to change its mind."
-source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:15"
+says = "**the scheduler's output must never be written down**, because the moment it is, changing the scheduler means migrating every row."
+source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:14"
 check = ["test theLogHasNoSchedulingFields, theSameLogGivesTheSameDay"]
 
 [[promise]]
 name = "mistake-index-is-only-a-cache"
 says = "An index is needed — and it is a cache, rebuilt from the files and the log, never a third place where something is true."
-source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:39"
+source = "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md:36"
 check = ["test aRebuiltIndexKeepsTheDueDates, theIndexAgreesWithADerivedBook"]
 
 [[promise]]
 name = "time-only-separates-right-answers"
 says = "**Time only separates answers that were right.**"
-source = "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md:23"
+source = "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md:22"
 check = ["test ARTSOrderTests/theDayIsOrdered"]
 
 [[promise]]
 name = "every-drill-says-what-the-move-cost"
-says = "Every drill says what the move cost and what the better move was doing, whether or not it passed, and `IntentReading` is what lets that be a sentence — 「Qxd5 吃 d5 上没人 守的车」 — rather than a line of notation, which to a 1200 is a second puzzle and not an answer."
-source = "docs/adr/0031-the-player-no-longer-declares-a-reason.md:26"
-kept = "not kept as written: DrillTests \"both a pass and a fail say why, and only the fail names the engine's move\" — a pass does not say what the better move was doing"
+says = "Every drill says whether the move held; one that failed says what it cost and what the better move was doing."
+source = "docs/adr/0031-the-player-no-longer-declares-a-reason.md:22"
+check = ["test everyAttemptIsToldSomething, theVerdictRowSaysWhereTheAttemptStands"]
 
 [[promise]]
 name = "reply-shown-only-when-the-chip-is-pressed"
 says = "The reply is not a recommendation and the app must not treat it as one: it is what the move cost, made concrete, and it appears when and only when somebody presses the chip."
-source = "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:32"
-kept = "no test found holding the 应招 hidden until the chip is pressed"
+source = "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:21"
+check = ["test ReplyReadingTests/noReplyIsShownUntilItsChipIsPressed, ReplyReadingTests/theBoardMovingOnClosesTheReading"]
 
 [[promise]]
 name = "no-slips-weighs-every-move"
-says = "That is the trade the mode asks for: 耕棋 on means every move is weighed, and a mode that weighs *most* moves is a mode nobody can trust."
-source = "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:39"
+says = "That is the trade the mode asks for: 把关 on means every move is weighed, and a mode that weighs *most* moves is a mode nobody can trust."
+source = "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:23"
 check = ["test aMovePlayedFromAnEarlierPositionIsStillWeighed"]
 
 [[promise]]
 name = "book-admits-a-stood-move-only-from-a-review"
 says = "The book compares a move's cost with the cost of moves in other games, so every score in it has to come from one uniform pass (ADR 0016), and a move that stood enters it only from a Review."
-source = "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:43"
+source = "docs/adr/0036-a-game-lists-its-own-wrong-moves.md:26"
 check = ["test GateTests/theBookAdmitsAStoodMoveOnlyWhenAReviewMeasuredIt"]
 
 [[promise]]
 name = "strength-bounds-only-the-opponents-search"
-says = "With one engine (ADR 0009) that means the limit is set for the opponent's move searches and cleared for every other search, the way MultiPV is already varied per search on the serial actor."
-source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:31"
+says = "With one engine (ADR 0009) that means the limit is set for the opponent's move searches and cleared for every other search."
+source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:16"
 check = ["test StrengthTests/theOpponentsOwnSearchIsBoundAndNothingElseIs"]
 
 [[promise]]
 name = "every-engine-move-records-its-elo"
-says = "Every engine move records the Elo it was made at**, as an annotation on that move — the way a judgement is (ADR 0027) and a refusal is written where it happened (ADR 0037). A 棋力 can change mid-game the way a Controller can, so a game is a sequence of stretches, and the 正着榜 credits each stretch to the rung it was played at; a stretch against a human is credited to no rung."
-source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:35"
+says = "Every engine move records the Elo it was made at**, as an annotation on that move."
+source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:19"
 check = ["test LadderTests/creditsFollowTheRung, StrengthTests/aReopenedGameComesBackAtTheRungOfItsLastEngineMove"]
 
 [[promise]]
 name = "engine-options-set-between-searches"
 says = "Options are set on the serial actor between searches, never during one."
-source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:61"
+source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:35"
 check = ["test StrengthTests/changingTheRungRestartsTheMoveBeingThoughtAbout"]
 
 [[promise]]
 name = "no-slips-figures-never-stored"
-says = "正着数, 连正 and the 正着榜 are readings of the games and are never stored on their own; the library derives and caches them the way it derives the 错题本."
-source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:65"
+says = "连正 and the 连正榜 are readings of the games and are never stored on their own."
+source = "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:39"
 check = ["test LadderTests/theLadderReadsAFile, NoSlipsTests/theFiguresSurviveTheFile"]
 
 [[promise]]
 name = "every-live-search-on-the-shared-budget"
 says = "`EngineClockTests` holds every live search to `PositionSearches.budget`, which is the test that would have caught a clock quietly coming back."
-source = "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:49"
+source = "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:34"
 check = ["test EngineClock/allLiveConsumersShareThePositionClock"]
 
 [[promise]]
 name = "a-refusal-is-never-rewritten"
 says = "The refusal itself is never rewritten: the move was taken back, and that stays written where it happened ([ADR 0037](0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md)). Only the number changes."
-source = "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:12"
+source = "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:9"
 check = ["test RejudgeTests/aPendingTriedMoveIsRewrittenInPlaceAndTheGameSaved, RejudgeTests/aTriedMoveOnAStoodMoveIsRewrittenAndTheStoodMoveKeepsItsJudgement"]
 
 [[promise]]
 name = "import-memory-four-names-per-site"
-says = "What the sheet remembers (`ImportMemory`, both stores like the lines): per site, the names that have fetched games, newest first, at most four; the count; the door."
-source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:19"
+says = "What the sheet remembers: per site, the names that have fetched games, newest first, at most four; the count; the door."
+source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:11"
 check = ["test PlayerSettingsTests/accountsAreKeptNewestFirst"]
 
 [[promise]]
 name = "a-name-is-kept-only-after-it-fetched"
-says = "A name is kept only after it has fetched something — a misspelling that failed is not an account, and offering it back as a chip would be offering the mistake back."
-source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:20"
-kept = "no test found holding a name that fetched nothing out of ImportMemory"
+says = "A name is kept only after it has fetched something: a misspelling that failed is not an account."
+source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:12"
+check = ["test ImportDoorsTests/fetchingRemembers"]
 
 [[promise]]
 name = "a-batch-pull-is-reviewed-at-once"
-says = "Pressing it writes every game not already in the library and **puts each one in the library's review chain at once** — this is the one place a Review starts without its own press (docs/adr/0044): the player pressed for the lot, and a batch pulled before a flight should be judged by the time the plane is up."
-source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:50"
+says = "One button writes every game not already in the library and **puts each one in the library's review chain at once**"
+source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:28"
 check = ["test backgroundImportWaitsForForegroundAndCanBeCancelled, aBatchPullIsReviewedAtOnce", "model import-review"]
 why = "the import-review model holds every order of pulls, edits, deletes, engine failures and a quit against the chain; no simulation drives the library yet"
 why_until = "2027-03-01"
 
 [[promise]]
 name = "a-pull-carries-on-from-its-point"
-says = "It carries on from a point, not a count: each account keeps where its last pull reached, stored with the names and synced as they are, and a pull asks only for what came after it, at most fifty games (the first pull, with no point yet, takes the count the sheet remembers). Carrying on from a stored point rather than from the newest game in the library is what keeps a deleted game deleted; a fetch by hand in the sheet still lists it, because that is somebody looking."
-source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:70"
+says = "each account keeps where its last pull reached, and a pull asks only for what came after it, at most fifty games."
+source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:39"
 check = ["test AutoFetchTests/theNextDayCarriesOn, AutoFetchTests/aPullIsCapped"]
 
 [[promise]]
 name = "a-judgement-keeps-its-line"
-says = "A judgement keeps the line it stood under (`under N` on the move), so a move that stood under five still says five, and the 连正榜 reads it as it always did."
-source = "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:32"
+says = "A judgement keeps the line it stood under, and the 连正榜 reads it as it always did."
+source = "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:26"
 check = ["test LadderTests/fullStrengthIsARung, aGameSavedUnderItsOwnInterceptLineReopensOnTheRecordLine"]
 
 [[promise]]
 name = "every-session-is-handed-the-players-lines"
-says = "Every way into a session — new, reopened, photographed, corrected — is handed the player's lines for this reason; a reopened game used to be judged by the standard pair whatever 关于 said, which did not matter while 把关 brought its own number and matters now."
-source = "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:38"
-kept = "no test found holding every way into a session to the player's lines"
+says = "Every way into a session — new, reopened, photographed, corrected — is handed the player's lines for this reason."
+source = "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:29"
+check = ["test GameOpenerTests/everyWayInTakesTheOpenersRungAndLines, GameOpenerTests/aGameAskedForByItsFileIsFound, GameOpenerTests/theSettingsAreWhatItOpensUnder"]
 
 [[promise]]
 name = "a-drill-arrives-under-no-slips"
-says = "The switch is forced on where the drill is made, so every door into one — the 日课 queue, 错题本's 练习 button, a screen test — gets the same game."
-source = "docs/adr/0047-practice-is-played-under-no-slips.md:16"
+says = "The switch is forced on where the drill is made, so every door into one gets the same game."
+source = "docs/adr/0047-practice-is-played-under-no-slips.md:10"
 check = ["test practiceCanLeaveTheGate"]
 why = "the switch is set in Drill.init, one synchronous main-actor step before the drill exists to any door; no later step writes it but the player's own flip, so no order of events can leave a drill without it"
 why_forever = true
 
 [[promise]]
 name = "a-practice-tried-move-counts-in-the-book"
-says = "The 试招 goes into the 错题本 through the door every other 试招 uses, so the position's 复发 counts it and 「你栽过 4 次」 includes the times you fell for it while practising."
-source = "docs/adr/0047-practice-is-played-under-no-slips.md:30"
+says = "The 试招 goes into the 错题本 through the door every other 试招 uses, so the position's 复发 counts it."
+source = "docs/adr/0047-practice-is-played-under-no-slips.md:22"
 check = ["test aWrongAnswerIsTakenBackAndWrittenDown"]
 
 [[promise]]
 name = "practice-log-records-an-attempt-once"
-says = "The alternative — a practice-only kind of 试招 the book skips — was considered and refused: it would have made the book's sentence depend on where you were sitting, and it would have needed the one thing this repo does not have, a second place where a mistake is true ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)). The practice log still records the attempt exactly once, and FSRS still schedules off the log alone ([ADR 0030](0030-fsrs-decides-the-day-and-arts-decides-the-order.md)), so the two accounts do not feed each other: the book counts occasions, the log counts goes."
-source = "docs/adr/0047-practice-is-played-under-no-slips.md:32"
+says = "The practice log still records the attempt exactly once, and FSRS schedules off the log alone."
+source = "docs/adr/0047-practice-is-played-under-no-slips.md:27"
 check = ["test theLogGainsOneLine, twoLogsMergeByUnion", "model drill"]
 why = "the drill model holds every order of the move, the engine's answer, a cancel and a retry; no simulation drives a drill yet"
 why_until = "2027-03-01"
 
 [[promise]]
 name = "every-answered-mistake-leaves-a-file"
-says = "Every answered 错题 now leaves a file in the library — a move and the engine's reply for a pass, a bare position and a 试招 for a failure."
-source = "docs/adr/0047-practice-is-played-under-no-slips.md:52"
-kept = "no test found holding a file in the library after each answered 错题"
+says = "Every answered 错题 leaves a file in the library: a move and the engine's reply for a pass, a bare position and a 试招 for a failure."
+source = "docs/adr/0047-practice-is-played-under-no-slips.md:38"
+check = ["test anAnswerThatHoldsStands, aWrongAnswerIsTakenBackAndWrittenDown"]
 
 [[promise]]
 name = "switched-off-a-wrong-answer-still-fails"
 says = "Switched off, a wrong answer is still a wrong answer: the verdict fails, the log records the go and the book counts the 遭遇; the move is only left on the board."
-source = "docs/adr/0048-the-no-slips-switch-always-moves.md:30"
+source = "docs/adr/0048-the-no-slips-switch-always-moves.md:18"
 check = ["test practiceCanLeaveTheGate"]
 
 [[promise]]
 name = "a-spent-entry-never-answers-a-second-opponent"
 says = "An entry that has had a move played out of it is **spent**, and a spent entry never stands in for a second opponent: the search runs again, at the everyday 搜索预算."
-source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:24"
+source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:12"
 check = ["test OpponentMove/aSecondGameIsNotAReplay"]
 
 [[promise]]
 name = "store-never-commits-a-shallower-result"
 says = "`PositionSearches` never commits a shallower result over a deeper one, which a re-search of a position a 复判 had answered would otherwise have done (ADR 0041)."
-source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:59"
+source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:38"
 check = ["test theStoreKeepsTheDeepestResultItKnows"]
 
 [[promise]]
 name = "play-now-plays-what-the-toss-picked"
-says = "马上走 plays what the toss picked, not the first line: both read `thinkingBest`, which is settled once per snapshot by `opponentMove`, so the two can never name different moves."
-source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:64"
+says = "Cutting the engine's thinking short plays what the toss picked, not the first line."
+source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:40"
 check = ["test OpponentMove/theOpponentPlaysWhatTheTossPicked"]
 
 [[promise]]
 name = "the-board-never-moves-for-a-new-line"
 says = "Nothing it depends on changes during a game, so the board still never moves because the engine found another line."
 source = "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:13"
-kept = "no test found holding the iPad layout still while the engine's line changes"
+check = ["test IPadLayout/theBoardStaysPut"]
 
 [[promise]]
 name = "every-phone-gets-a-full-width-board"
@@ -482,19 +499,19 @@ check = ["test DeckFloor/boardAlwaysUsesTheFullWidth"]
 [[promise]]
 name = "a-found-position-opens-from-the-side-to-move"
 says = "Both sides' shots are kept — the opponent's is the same question with the board turned — so opening one always shows the side to move at the bottom."
-source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:10"
+source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:13"
 check = ["test aMateAllowedIsFound"]
 
 [[promise]]
 name = "a-mistake-is-scheduled-once"
 says = "A position that is a 错题 is scheduled as a 错题 and only once."
-source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:21"
+source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:20"
 check = ["test aMistakeIsScheduledOnce"]
 
 [[promise]]
 name = "the-device-name-is-never-consulted"
 says = "The device's name is never consulted."
-source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:40"
+source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:22"
 check = ["test EngineBuildTests/theBuildFollowsTheCPU"]
 
 [[promise]]
@@ -526,25 +543,25 @@ check = ["test EngineRefusalTests/refusedInputsNeverReachTheEngine"]
 [[promise]]
 name = "the-bridge-never-uses-the-uci-loop-sf19"
 says = "The bridge never goes through the UCI loop (0002)."
-source = "docs/adr/0053-the-engine-is-stockfish-19.md:34"
+source = "docs/adr/0053-the-engine-is-stockfish-19.md:24"
 check = ["test EngineRefusalTests/refusedInputsNeverReachTheEngine"]
 
 [[promise]]
 name = "a-refused-position-is-never-searched"
 says = "the bridge checks every one of them, and a refusal means no search and a failed Rules Query, never a half-set position."
-source = "docs/adr/0053-the-engine-is-stockfish-19.md:35"
+source = "docs/adr/0053-the-engine-is-stockfish-19.md:25"
 check = ["test EngineRefusalTests/refusedInputsNeverReachTheEngine"]
 
 [[promise]]
 name = "the-validator-refuses-first-what-sf19-refuses"
 says = "The validator asks every rule sf_19's `Position::set` has, before Stockfish sees the FEN, and names it in the terms the Confirm Position screen already explains."
-source = "docs/adr/0053-the-engine-is-stockfish-19.md:37"
+source = "docs/adr/0053-the-engine-is-stockfish-19.md:27"
 check = ["test sf19RefusalsStopAtTheValidator"]
 
 [[promise]]
 name = "the-bridge-hands-one-space-per-field"
-says = "sf_19 added three the validator did not have, each mapped to an issue that already had words: more promoted pieces than pawns gone (*too many pieces*), more than four castling rights (*bad castling*) and a fullmove number past 100000 (*bad clock*). And sf_19 reads a FEN a character at a time, so a second space between fields is a refused en passant square to it; the bridge hands it every FEN with one space per field."
-source = "docs/adr/0053-the-engine-is-stockfish-19.md:39"
+says = "The bridge hands it every FEN with one space per field, because sf_19 reads a second space as a refused en passant square."
+source = "docs/adr/0053-the-engine-is-stockfish-19.md:29"
 check = ["test extraSpacesAreNotARefusal, sf19RefusalsStopAtTheValidator"]
 
 [[promise]]
@@ -555,8 +572,8 @@ kept = "no test found holding the camera and photo library usage strings off 不
 
 [[promise]]
 name = "a-game-through-an-accounts-door-records-its-side"
-says = "Through a player's door every game that comes down is that account's game, so a row is told from their side — a swatch for the colour they had, the opponent, 胜 / 负 / 和, when — and opening it records their side without the 「记录哪一方的错题？」"
-source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:33"
+says = "Through a player's door every game is that account's, so a row is told from their side and opening it records their side without asking."
+source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:19"
 check = ["test ImportScreenScreenshots/openingFromAnAccountTracksIt"]
 
 # The glossary's restatements of promises the ADRs make: each is held by the
@@ -599,6 +616,12 @@ name = "a-tried-move-never-enters-the-game"
 says = "It never happened in the game; the 错题 is made of it."
 source = "GLOSSARY.md:132"
 check = ["test noSlipsRejectsMateAndPreservesTheRetry, aRefusalNothingAbsorbedEntersTheBook"]
+
+[[promise]]
+name = "a-file-marks-the-trunk-only-where-the-default-is-wrong"
+says = "The file says which line is the 树干 only where the default is wrong (`[%trunk]`, `[%branch]`). A file with no markers reads the way every other program writes one: the mainline is the game and the brackets are asides."
+source = "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md:19"
+check = ["test aTrunkOnTheBoardIsWrittenWithNoMarkers, foreignVariationsAreKept"]
 
 [[promise]]
 name = "a-game-has-one-trunk"

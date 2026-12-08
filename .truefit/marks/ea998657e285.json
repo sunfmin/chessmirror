@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The board has since gone full width at every size and every text size, so the height budget this ADR first drew up is gone.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:15",
+  "why": "the same promise as every-phone-gets-a-full-width-board, registered from docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:40"
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Every way a search ends goes through one place: a Stint's clock outliving the search it was wound for would stop the search that replaced it.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:27",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

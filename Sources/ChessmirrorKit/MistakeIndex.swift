@@ -236,10 +236,6 @@ import Foundation
         )
     }
 
-    /// Every 藏局 of the 自动集, once each: a position in both would be one card, and a mate
-    /// outranks a shot so it is in one of them at most anyway.
-    private var foundHoldings: [Holding] {
-        var seen: Set<PositionKey> = []
-        return found.flatMap(\.holdings).filter { seen.insert($0.position).inserted }
-    }
+    /// Every 藏局 of the 自动集. Once each: a position is in one of the two at most (`FoundShots`).
+    private var foundHoldings: [Holding] { found.flatMap(\.holdings) }
 }

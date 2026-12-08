@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A move lands unweighed only when nobody can weigh it: the position is over, or there is no engine.",
+  "source": "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:26",
+  "why": "the same promise as no-slips-weighs-every-move, registered from docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:23"
+}

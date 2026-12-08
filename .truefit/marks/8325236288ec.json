@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**The engine's strength is never 把关's difficulty dial.**",
+  "source": "docs/adr/0027-a-move-is-judged-by-the-win-probability-it-costs.md:28",
+  "why": "the same promise as strength-never-shapes-what-a-move-costs, registered from GLOSSARY.md:150"
+}

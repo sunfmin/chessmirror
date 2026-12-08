@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Past about ten seconds another ply almost never changes which move is recommended, and where it does, the player is the one who knows, so they are the one who asks.",
+  "source": "docs/adr/0020-advice-runs-in-ten-second-stints-and-the-strip-says-so.md:8",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

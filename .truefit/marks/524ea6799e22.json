@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**But a saved game reopens at its *first* position**, because opening a game is reading it, so the one move a person is most likely to play was the one move 把关 never looked at.",
+  "source": "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md:7",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

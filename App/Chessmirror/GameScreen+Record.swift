@@ -430,8 +430,8 @@ extension GameScreen {
     /// without: the curve behind the strip is drawn against these cards being even. Two weights on
     /// the one scale the app already has (docs/adr/0027): pale is what the 记录线 put in the file,
     /// the alarm colour is what the 入列线 says the player still owes. Which weight is which is
-    /// the mark's own (`Mark.weight`).
-    @ViewBuilder func slipMark(_ mark: RecordReading.Mark?) -> some View {
+    /// the mark's own (`Enrolment.weight`).
+    @ViewBuilder func slipMark(_ mark: Enrolment?) -> some View {
         if let mark {
             UnevenRoundedRectangle(bottomLeadingRadius: 2, bottomTrailingRadius: 2)
                 .fill(Palette.alarm.opacity(mark.weight))

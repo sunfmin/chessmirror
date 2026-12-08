@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The engine's move is a full position search, which is never that fast, and a move taking too long can be asked for at once.",
+  "source": "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:19",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

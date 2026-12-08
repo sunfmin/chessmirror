@@ -158,6 +158,19 @@ import Testing
         #expect(try cell(read, 8, in: game).caption == .free, "the engine's moves are priced too")
     }
 
+    @Test("a move that improved on what the engine had cost nothing: a 掉幅 is never a gain")
+    func aGainIsNoCost() throws {
+        var game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
+        let gain = Game.Ply.Judgement(drop: -8, score: .centipawns(120), depth: 20)
+        game.setJudgement(gain, atPly: 0)
+        let read = RecordReading(game: game, mine: [.white], lines: .standard, cursor: 8)
+        let e4 = try cell(read, 1, in: game)
+        #expect(e4.caption == .free)
+        #expect(e4.caption?.figure == "0")
+        #expect(e4.spoken.hasSuffix(localized("book.cost", 0)))
+        #expect(read.slips.isEmpty)
+    }
+
     @Test("最佳 is the engine's own choice, not a nought, and it wins over a point of noise")
     func bestIsAFactAboutWhichMove() throws {
         var game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
@@ -300,12 +313,6 @@ import Testing
         #expect(twig.spoken.hasSuffix(localized("record.twig", 2, 2)))
         let first = try #require(read.rows.first { $0.number == 1 })
         #expect(first.white?.isFork == false && first.white?.isTrunk == true)
-    }
-
-    @Test("the mark's weight is what the mark means, not a rule the screen re-derives")
-    func theMarkCarriesItsOwnWeight() {
-        #expect(RecordReading.Mark.owed.weight == 1)
-        #expect(RecordReading.Mark.written.weight == 0.5)
     }
 
     @Test("a finished game's bar says who won instead of a score")

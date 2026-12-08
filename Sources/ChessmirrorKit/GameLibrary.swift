@@ -87,16 +87,6 @@ import Foundation
         entries.first { $0.url == url }
     }
 
-    public func sortedByName(_ list: [Entry]) -> [Entry] {
-        list.sorted { Self.reads($0.title, before: $1.title) }
-    }
-
-    /// Numeric-aware, locale-aware, and case-insensitive — `localizedStandardCompare` is the same
-    /// comparison the Files app sorts by, which is the one a person expects to see.
-    public static func reads(_ left: String, before right: String) -> Bool {
-        left.localizedStandardCompare(right) == .orderedAscending
-    }
-
     /// A name for a game nobody has named: when it was saved, read out of its own file name. Unique
     /// per game and sorts chronologically, which is what the flat list used to give for free.
     public nonisolated static func fallbackName(for url: URL) -> String {

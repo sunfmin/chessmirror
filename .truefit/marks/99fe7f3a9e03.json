@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The app target keeps only what iOS reads before the app runs.",
+  "source": "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:13",
+  "why": "says why the tables sit in the package and what is left in the app target, not what the app does"
+}

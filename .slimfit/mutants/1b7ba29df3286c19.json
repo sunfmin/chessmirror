@@ -1,0 +1,7 @@
+{
+  "tree": "0c88b6c85f900b70d611894750ef310c05383cc0+d1fba762150c532c",
+  "picker": "codex:01a25646-72a6-7a41-84be-65fbde4750ac:default",
+  "author": "claude-code:f9919d5e-9fd2-533c-9e1a-736a77196a46:opus",
+  "none": "The collection tests cover mate placement, and the engine-landing test checks that the pending refusal is attached to the move that just landed.",
+  "added_lines": 17
+}

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "That was wrong about its own store: every finished result is kept, on device in a file that survives relaunch, and a position already searched is answered inside a frame.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:4",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

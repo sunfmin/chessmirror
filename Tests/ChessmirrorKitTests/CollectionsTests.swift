@@ -124,6 +124,20 @@ func foundSetsMergeByPosition() throws {
     #expect(taken[0].holdings.isEmpty)
 }
 
+/// Two games can judge one position apart: the search that saw the mate in one of them stopped
+/// short of it in the other. A position with a mate is in 杀招 only (GLOSSARY.md, 自动集).
+@MainActor
+@Test("a position one game calls a mate and another a shot is in 杀招 only, with both sightings")
+func aMatePositionIsInMatesOnly() throws {
+    let mate = try reviewed(italian("g8f6"), scores: level + [.mate(in: 3)], named: "mate")
+    let shot = try reviewed(italian("g8f6"), scores: level + [.centipawns(250)], named: "shot")
+    let shots = FoundShots.sightings(in: mate) + FoundShots.sightings(in: shot)
+    #expect(shots.map(\.card) == [.mate, .tactics])
+    let sets = FoundShots.collections(of: shots)
+    #expect(sets.map(\.holdings.count) == [1, 0])
+    #expect(sets[0].holdings.first?.sightings.count == 2)
+}
+
 // ------------------------------------------------------------------- 自建集
 
 @Test("a 自建集 is a PGN of moveless games, one per position, and reads back whole")
@@ -309,6 +323,26 @@ func theDoorKnowsAboutHoldings() {
     ])
     let door = PracticeDay(daily: daily, book: MistakeBook(mistakes: [])).door
     #expect(door.label == localized("daily.done"))
+}
+
+@MainActor
+@Test("a position the player keeps by hand is never scheduled")
+func aPlayerCollectionIsNeverScheduled() throws {
+    let folder = temporaryFolder()
+    defer { try? FileManager.default.removeItem(at: folder.url) }
+    let library = GameLibrary(folder: folder)
+    let shelf = CollectionShelf(library: library)
+    let index = MistakeIndex(log: temporaryLog())
+    index.follow(library)
+    defer { index.unfollow() }
+
+    let key = try #require(PositionKey(fen: PGN.standardStartFEN))
+    #expect(shelf.add(key, to: PlayerCollection.favouritesName, now: now))
+    #expect(shelf.create("开局"))
+    #expect(shelf.add(key, to: "开局", now: now))
+    library.reload()
+    index.update(from: library.entries)
+    #expect(index.daily.all.isEmpty, "kept in two sets, and no card, due or not")
 }
 
 // ------------------------------------------------------------------- the index

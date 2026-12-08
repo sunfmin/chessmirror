@@ -469,8 +469,6 @@
 "screen.spokenMove" = "第 %d 步 %@";
 "screen.mate" = "杀招";
 "screen.tactics" = "战术";
-"screen.mateSubtitle" = "几步之内有人要被将死了";
-"screen.tacticsSubtitle" = "这一步有没有一记赢子的";
 "finder.checking" = "在看有没有战术";
 "finder.ours" = "有战术";
 "finder.theirs" = "对方有战术";

@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "On a short screen the board kept its minimum and the deck paid: it went invisible, with every action that lives on a card, and nothing on screen said so.",
+  "source": "docs/adr/0025-the-decks-room-is-part-of-the-boards-budget.md:4",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

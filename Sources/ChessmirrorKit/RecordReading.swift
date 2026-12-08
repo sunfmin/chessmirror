@@ -194,34 +194,6 @@ public struct RecordReading: Sendable {
         }
     }
 
-    /// The mark a 错招 leaves at the foot of the position it was made at, in two weights on the one
-    /// scale (docs/adr/0027): what the 记录线 wrote down, and what the 入列线 says is still owed.
-    ///
-    /// **A reading of this one 错招's own cost** (`Enrolment.slip`), not of the 错题's worth. A
-    /// position whose worst 遭遇 crossed the 入列线 is in 日课 whatever a lesser 遭遇 in another
-    /// game cost, and that lesser one's mark stays held back — how hard *this* mistake pressed is
-    /// what the mark weighs.
-    public enum Mark: Hashable, Sendable {
-        case written
-        case owed
-
-        /// How hard the mark is pressed on the glass: what the 入列线 still owes is full weight,
-        /// what is only written down is held back (docs/adr/0027). The meaning of the mark, said
-        /// here once, so a screen does not re-derive which weight is which.
-        public var weight: Double {
-            self == .owed ? 1 : 0.5
-        }
-
-        /// The same fact, under the name the rest of the app asks it by.
-        public var enrolment: Enrolment {
-            self == .owed ? .owed : .written
-        }
-
-        public init(_ enrolment: Enrolment) {
-            self = enrolment == .owed ? .owed : .written
-        }
-    }
-
     /// One place on the record, as the strip shows it and says it — **and draws it.** Everything
     /// one cell of the strip needs is here: what it reads, its caption, its mark, the 分支 ticks
     /// beside it (docs/adr/0043), how it is said out loud, and whether the eye is on it. The
@@ -234,8 +206,9 @@ public struct RecordReading: Sendable {
         /// The line under it — nil when nothing in the game has been measured, so a game nobody
         /// judged is the strip exactly as it was.
         public let caption: Caption?
-        /// The mark at its foot when the player went wrong *from* this position.
-        public let mark: Mark?
+        /// The mark at its foot when the player went wrong *from* this position: how hard this
+        /// 错招's own cost pressed, not what the 错题 is worth (`Enrolment`).
+        public let mark: Enrolment?
         /// Said the way somebody reading a game aloud says it: where it is, what it cost, and that
         /// a mistake was made from here. On a fork, which line it is of the ones played from here.
         public let spoken: String
@@ -304,7 +277,7 @@ public struct RecordReading: Sendable {
         isTrunk: Bool = true, branchNumber: Int = 1, siblingCount: Int = 1
     ) -> Cell {
         let caption = hasCosts && ply > 0 ? caption(atPly: ply) : nil
-        let mark = slipByPosition[ply].map(mark(of:))
+        let mark = slipByPosition[ply].map { Enrolment(slip: $0, lines: lines) }
         var clauses = [said]
         if let spoken = caption?.spoken { clauses.append(spoken) }
         if let slip = slipByPosition[ply] {
@@ -324,10 +297,6 @@ public struct RecordReading: Sendable {
         return Drop.points(max(0, drop)) == 0 ? .free : .cost(max(0, drop))
     }
 
-    private func mark(of slip: Slip) -> Mark {
-        Mark(Enrolment(slip: slip, lines: lines))
-    }
-
     /// One 错题 of this game as its tile under the strip says it: where in the game, how many wrong
     /// moves were tried there, what the worst of them cost, and whether it is still owed.
     public struct Tile: Hashable, Sendable, Identifiable {
@@ -342,7 +311,7 @@ public struct RecordReading: Sendable {
         /// What the worst of them cost, as a figure.
         public let figure: String
         /// Whether this 错招's own cost crossed the 入列线: full strength, else held back
-        /// (`Enrolment`). Not the 错题's worth — see `Mark`.
+        /// (`Enrolment`). Not the 错题's worth.
         public let isOwed: Bool
         /// The whole tile, said out loud.
         public let spoken: String

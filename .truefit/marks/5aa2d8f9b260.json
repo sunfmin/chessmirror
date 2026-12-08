@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The gain is small, but it costs only about 640 KB of binary.",
+  "source": "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:36",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

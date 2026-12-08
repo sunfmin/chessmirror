@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A deterministic engine asked the same question twice gives the same answer twice, so searching again would only have replayed the game more slowly.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:23",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

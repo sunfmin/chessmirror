@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "At a rung, Stockfish already picks among its top lines at random (ADR 0038). At 满力, 掷子 (`Toss`) picks at random among the lines the search scores within fifteen centipawns of its first, from the mover's side.",
+  "source": "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:24",
+  "why": "the same promise as toss-within-fifteen-centipawns, registered from GLOSSARY.md:247"
+}

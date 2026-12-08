@@ -469,28 +469,6 @@ func moveChangeUsesTheSameTwoScoresAsTheBar(_ score: Int) async throws {
     #expect(reopened.game.reviewDepth == nil, "live judgements must not pretend to be a full Review")
     #expect(reopened.game.rewound(to: 1)?.plies[0].judgement == judgement)
     print("REAL INTERCEPT: cached e4 committed in \(gateTime); opponent replied in \(started.duration(to: .now)) on a 1-second clock")
-    session.suspend()
-    let oldGame = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: session.game.uciMoves))
-    let legacy = GameSession.fresh(oldGame, controllers: [.white: .hand, .black: .engine])
-    legacy.setNoSlips(true)
-    legacy.attach(engine: engine, library: nil)
-    defer { legacy.suspend() }
-    #expect(legacy.game.plies[0].judgement == nil)
-    await legacy.fillMissingNoSlipsJudgements()
-    #expect(legacy.game != oldGame)
-    #expect(legacy.game.uciMoves == oldGame.uciMoves)
-    // The same measurement, 最佳 included — but measured after the fact, so it stood under
-    // nothing: a move nobody weighed before it was played did not stand under 把关
-    // (docs/adr/0038).
-    let measured = Game.Ply.Judgement(
-        drop: judgement.drop, score: judgement.score, depth: judgement.depth, best: judgement.best
-    )
-    #expect(legacy.game.plies[0].judgement == measured)
-    #expect(legacy.game.plies[0].judgement?.stoodUnderNoSlips == false)
-    #expect(legacy.game.plies[1].judgement == nil, "only the person's moves are backfilled")
-    let filled = legacy.game
-    await legacy.fillMissingNoSlipsJudgements()
-    #expect(legacy.game == filled)
 }
 
 @MainActor

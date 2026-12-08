@@ -76,7 +76,7 @@ import Testing
         let lines = JudgementLines(record: 10, enqueue: 20)
         let slips = game.slips(by: [.white], lines: lines)
         #expect(
-            slips.map { $0.isWorthDrilling(lines) } == [true, false],
+            slips.map { Enrolment(slip: $0, lines: lines).isOwed } == [true, false],
             "24% is owed, 14% is not"
         )
     }

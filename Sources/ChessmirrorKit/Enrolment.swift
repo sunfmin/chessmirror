@@ -35,4 +35,8 @@ public enum Enrolment: Hashable, Sendable {
     }
 
     public var isOwed: Bool { self == .owed }
+
+    /// How hard a 错招's mark is pressed on the record: what the 入列线 still owes is full weight,
+    /// what is only written down is held back (docs/adr/0027).
+    public var weight: Double { isOwed ? 1 : 0.5 }
 }

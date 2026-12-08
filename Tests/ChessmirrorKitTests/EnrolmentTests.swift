@@ -64,13 +64,9 @@ import Testing
         #expect(Enrolment(mistake: mistake([12]), lines: wide) == .owed)
     }
 
-    /// The mark on a record and `Slip.isWorthDrilling` are one fact under two names.
-    @Test func theMarkIsTheSlipsOwnEnrolment() {
-        #expect(RecordReading.Mark(Enrolment(slip: slip(30), lines: lines)) == .owed)
-        #expect(RecordReading.Mark(Enrolment(slip: slip(8), lines: lines)) == .written)
-        #expect(RecordReading.Mark.owed.enrolment == .owed)
-        #expect(RecordReading.Mark.written.enrolment == .written)
-        #expect(slip(30).isWorthDrilling(lines))
-        #expect(!slip(8).isWorthDrilling(lines))
+    @Test("a mark's weight is what it means, not a rule the screen re-derives")
+    func theMarkCarriesItsOwnWeight() {
+        #expect(Enrolment.owed.weight == 1)
+        #expect(Enrolment.written.weight == 0.5)
     }
 }

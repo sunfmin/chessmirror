@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The 入列线 still moves on its own and never sits below the 记录线, because \"worth remembering\" and \"worth drilling\" really are two questions.",
+  "source": "docs/adr/0046-no-slips-stops-the-player-at-the-record-line.md:15",
+  "why": "the same promise as queue-line-never-below-record-line, registered from GLOSSARY.md:77"
+}

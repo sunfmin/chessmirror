@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A practice-only kind of 试招 the book skips was refused: it would have needed a second place where a mistake is true ([ADR 0029](0029-the-practice-log-records-what-happened-never-what-is-due.md)).",
+  "source": "docs/adr/0047-practice-is-played-under-no-slips.md:23",
+  "why": "the same promise as a-practice-tried-move-counts-in-the-book, registered from docs/adr/0047-practice-is-played-under-no-slips.md:22"
+}

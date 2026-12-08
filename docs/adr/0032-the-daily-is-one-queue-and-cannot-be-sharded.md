@@ -20,14 +20,11 @@ So the 日课 is one queue, in one order, and that order is the scheduler's
 ([ADR 0030](0030-fsrs-decides-the-day-and-arts-decides-the-order.md)). It has no filter, no sort
 and no theme picker, and 错题 carry no classification to offer one with.
 
-**The 错题 book is a different door and it is open.** It is where a position's history lives —
-what it cost, how many times it was fallen for, what was played each time — and a position can be
-practised straight from it. What that practice cannot do is move anything: it is recorded as
-计划外, and the scheduler does not see it. The reason is narrow and worth stating, because it is
-not a re-run of the argument above: a player who re-practises the positions they like would
-otherwise convince FSRS that those positions are the most secure ones they own, and **the app
-would respond by showing them less often.** Handing the player the door while keeping the
-schedule out of their hands is what lets both be true.
+**The 错题 book is a different door and it is open.** It is where a position's history lives, and
+a position can be practised straight from it. What that practice cannot do is move anything: it is
+recorded as 计划外, and the scheduler does not see it. A player who re-practises the positions they
+like would otherwise convince FSRS that those are the most secure ones they own, and **the app
+would respond by showing them less often.**
 
 ## Consequences
 

@@ -520,10 +520,13 @@ func anAnswerThatHoldsStands() async throws {
     let (scripted, move) = try engine(
         before: .centipawns(0), playing: "Nc6", after: .centipawns(45), wanting: "d5"
     )
-    let log = temporaryLog()
-    defer { try? FileManager.default.removeItem(at: log.url) }
+    let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let library = GameLibrary(folder: GameFolder(url: directory))
+    let log = PracticeLog(url: directory.appending(path: "practice.jsonl"))
     let drill = try #require(Drill(position: afterNf3, engine: scripted, log: log))
-    let session = GameSession.practising(drill, engine: scripted)
+    let session = GameSession.practising(drill, engine: scripted, library: library)
     defer { session.suspend() }
 
     session.play(move)
@@ -533,6 +536,8 @@ func anAnswerThatHoldsStands() async throws {
     #expect(session.game.plies.count == 1)
     #expect(session.refused == nil)
     #expect(session.isNoSlipsOn, "and what follows is played under 把关 too")
+    let url = try #require(session.url, "a right answer leaves a file in the library too")
+    #expect(library.entry(at: url)?.pgn?.game.uciMoves == [move.uci])
 }
 
 // ------------------------------------------------------------------ the verdict row

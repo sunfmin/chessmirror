@@ -453,8 +453,6 @@
 "screen.spokenMove" = "Demi-coup %d %@";
 "screen.mate" = "Mat";
 "screen.tactics" = "Tactiques";
-"screen.mateSubtitle" = "Un mat forcé peut être proche";
-"screen.tacticsSubtitle" = "Un coup permet-il de gagner du matériel ?";
 "finder.checking" = "Recherche de tactiques";
 "finder.ours" = "Vous avez une tactique";
 "finder.theirs" = "L’adversaire a une tactique";

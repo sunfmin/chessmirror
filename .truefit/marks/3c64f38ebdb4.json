@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "ADR 0009 had no difficulty setting, only a clock.",
+  "source": "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md:3",
+  "why": "a description, the history of a decision, its rationale, or a fact about another system: nothing a run of chessmirror could break"
+}

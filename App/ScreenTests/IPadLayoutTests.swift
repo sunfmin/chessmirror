@@ -73,6 +73,38 @@ struct IPadLayout {
         #expect(rendered.says("优势条"))
     }
 
+    /// The board is where the window puts it, whatever the engine has to say: no line yet, a line
+    /// of one move, or a long one with a mate at the end of it (docs/adr/0050).
+    @Test("the board stays where it is when the engine finds another line")
+    func theBoardStaysPut() async throws {
+        let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
+        let window = try #require(Self.windows.first { $0.name == "11-landscape" })
+        let lines = [
+            "short": GameScreenScreenshots.opinion(.centipawns(30), best: ("d2d4", "d4")),
+            "long": GameScreenScreenshots.opinion(
+                .mate(in: 5), best: ("f3g5", "Ng5"),
+                then: ["d5", "exd5", "Na5", "Bb5+", "c6", "dxc6", "bxc6", "Be2"]
+            ),
+        ]
+        var boards: [String: CGRect] = [:]
+        for (name, opinion) in lines {
+            let engine = ScriptedEngine([opinion], isEndless: true)
+            let session = GameSession.fresh(game, engine: engine)
+            defer { session.suspend() }
+            let rendered = await ScreenImage.write(
+                "ipad-line-\(name)", size: window.size, until: ScreenImage.searched([opinion])
+            ) {
+                NavigationStack { GameScreen(session: session, path: .constant([])) }
+                    .environment(EngineHost(engine))
+                    .environment(GameLibrary()).environment(CollectionShelf(library: GameLibrary()))
+            }
+            let pixels = try #require(ScreenImage.Pixels(of: rendered.url))
+            let box: CGRect = try #require(boardBox(in: pixels), "no board drawn for the \(name) line")
+            boards[name] = box
+        }
+        #expect(boards["short"] == boards["long"])
+    }
+
     @Test("the library, book and settings read as columns, not stretched rows", arguments: windows)
     func theListsFit(_ window: Window) async throws {
         let directory = URL(filePath: NSTemporaryDirectory())

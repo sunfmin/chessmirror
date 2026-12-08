@@ -207,14 +207,17 @@ public enum FoundShots {
         of found: [(card: Deck.Card, position: PositionKey, sighting: Sighting)],
         takenOut: Set<PositionKey> = []
     ) -> [PositionCollection] {
-        Deck.Card.catalogue.map { card in
-            var byPosition: [PositionKey: [Sighting]] = [:]
-            for shot in found where shot.card == card && !takenOut.contains(shot.position) {
-                byPosition[shot.position, default: []].append(shot.sighting)
-            }
-            return PositionCollection(
+        // One card per position: two games can judge it apart, and a mate seen in either is a mate.
+        let mates = Set(found.filter { $0.card == .mate }.map(\.position))
+        var byPosition: [PositionKey: [Sighting]] = [:]
+        for shot in found where !takenOut.contains(shot.position) {
+            byPosition[shot.position, default: []].append(shot.sighting)
+        }
+        return Deck.Card.catalogue.map { card in
+            PositionCollection(
                 kind: .found(card),
-                holdings: byPosition.map { Holding(position: $0.key, sightings: $0.value) }
+                holdings: byPosition.filter { mates.contains($0.key) == (card == .mate) }
+                    .map { Holding(position: $0.key, sightings: $0.value) }
             )
         }
     }

@@ -453,8 +453,6 @@
 "screen.spokenMove" = "Media jugada %d %@";
 "screen.mate" = "Mate";
 "screen.tactics" = "Tácticas";
-"screen.mateSubtitle" = "Puede haber un mate forzado cercano";
-"screen.tacticsSubtitle" = "¿Hay una jugada que gane material?";
 "finder.checking" = "Buscando tácticas";
 "finder.ours" = "Tienes una táctica";
 "finder.theirs" = "Tu rival tiene una táctica";
