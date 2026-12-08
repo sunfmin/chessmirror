@@ -94,6 +94,17 @@ import Testing
         #expect(Language.matching(["is-IS", "ko-KR"]) == .korean)
     }
 
+    /// The picker names each language in itself, and Foundation knows what that is: somebody
+    /// looking for 한국어 must not find it on the row that switches the app to Japanese.
+    @Test func everyLanguageIsCalledWhatItCallsItself() throws {
+        for language in Language.allCases {
+            let locale = Locale(identifier: language.rawValue)
+            let own = try #require(locale.localizedString(forIdentifier: language.rawValue))
+            #expect(language.endonym == own.capitalized(with: locale), "\(language.rawValue)")
+        }
+        #expect(Set(Language.allCases.map(\.id)).count == 8, "a row each in the picker")
+    }
+
     @Test func theSameLineIsSaidInEveryLanguage() {
         let said = Language.allCases.map { language in
             Speech.speaking(language) { localized("record.previous") }
