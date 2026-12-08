@@ -151,7 +151,7 @@ check = ["test SearchLimitTests/theStandardBudget"]
 name = "rejudge-only-on-request"
 says = "Asked for by the player, one move at a time, never run on its own."
 source = "GLOSSARY.md:317"
-kept = "no test found holding that no 复判 starts unasked"
+check = ["test RejudgeTests/noRejudgeStartsUnasked"]
 
 [[promise]]
 name = "networks-never-fetched"
