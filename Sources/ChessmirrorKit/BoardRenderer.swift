@@ -1,7 +1,6 @@
 import CoreGraphics
 import CoreText
 import Foundation
-import ImageIO
 
 /// The palette a board is painted in. Defaults are python-chess's, so a board rendered
 /// here looks like the boards the recogniser was tuned against.
@@ -174,20 +173,6 @@ public enum BoardRenderer {
             out[index * 3 + 2] = bytes[index * 4 + 2]
         }
         return RGBImage(width: side, height: side, pixels: out)
-    }
-
-    /// PNG bytes of the position, for callers that want to share or store the picture.
-    public static func png(fen: String, options: Options = Options()) -> Data? {
-        guard let image = image(fen: fen, options: options)?.cgImage else { return nil }
-        let data = NSMutableData()
-        guard
-            let destination = CGImageDestinationCreateWithData(
-                data as CFMutableData, "public.png" as CFString, 1, nil
-            )
-        else { return nil }
-        CGImageDestinationAddImage(destination, image, nil)
-        guard CGImageDestinationFinalize(destination) else { return nil }
-        return data as Data
     }
 
     /// The board part of a FEN, as pieces by square. Only the first field is read: the
