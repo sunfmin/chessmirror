@@ -85,7 +85,7 @@ why = "two settings and the clamp between them; nothing runs at once or out of o
 name = "a-mate-position-is-in-mates-only"
 says = "自动集 (Found collection)**: 杀招 and 战术, one 收藏集 each, derived from the games the app has judged: a position where the side to move — the player or the opponent — has a shot is in one of them, and a position with a mate is in 杀招 only."
 source = "GLOSSARY.md:165"
-kept = "no test found holding that a position with a mate is never also in 战术"
+check = ["test aMatePositionIsInMatesOnly"]
 
 [[promise]]
 name = "a-free-piece-is-not-a-kept-shot"
