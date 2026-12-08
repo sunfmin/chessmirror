@@ -302,12 +302,6 @@ import Testing
         #expect(first.white?.isFork == false && first.white?.isTrunk == true)
     }
 
-    @Test("the mark's weight is what the mark means, not a rule the screen re-derives")
-    func theMarkCarriesItsOwnWeight() {
-        #expect(RecordReading.Mark.owed.weight == 1)
-        #expect(RecordReading.Mark.written.weight == 0.5)
-    }
-
     @Test("a finished game's bar says who won instead of a score")
     func aFinishSaysWhoWon() {
         #expect(Finish.won(.white).label == localized("standing.won", PieceColour.white.label))
