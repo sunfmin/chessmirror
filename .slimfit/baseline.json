@@ -60,6 +60,14 @@
       "commits_90d": 8,
       "commits_total": 8,
       "reason": "Already deep: one move in (take/play), and the verdict, the 把关 ruling under the drill's own 线 and the practice-log line come out; callers (GameSession, DrillVerdictRow) read state and never orchestrate judging. The last 90 days' churn was this deepening itself (one intake door, the drill rules its own attempt, one hints door). Tests go through init/take/settled. Remaining nits (startingScore public-read but only used inside settle; play is a test-facing wrapper of take) are too small to be worth a change."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/MistakeIndex.swift",
+      "prod_lines": 137,
+      "commits_90d": 11,
+      "commits_total": 11,
+      "reason": "Deep since its last deepening (a27f476, d9401b4, b73cb65): follow, practise, dismiss/takeOut/restore in, and the faces book, daily, found, ladder and wrongByGame out of one cached walk of the library and the log. What each face means lives in its own module (MistakeBook, Daily, Ladder, FoundShots, PracticeDay); the index holds only the cache, the freshness and the rebuild. The churn was those faces arriving and that deepening; splitting the cache from the faces would give every screen the freshness rule back."
     }
   ],
   "measured": {
