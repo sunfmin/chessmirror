@@ -23,8 +23,9 @@ approximately nothing — so that feature is not merely unbuilt, it is ruled out
 asked for again.
 
 **What is not negotiable is feedback.** Rowland 2014 finds no testing effect *at all* without
-corrective feedback. Every drill says what the move cost and what the better move was doing,
-whether or not it passed, and `IntentReading` is what lets that be a sentence — 「Qxd5 吃 d5 上没人
+corrective feedback. Every drill says whether the move held; one that failed says what it cost and
+what the better move was doing. A move that held is not argued with: naming the engine's choice
+over a right answer would be. `IntentReading` is what lets that be a sentence — 「Qxd5 吃 d5 上没人
 守的车」 — rather than a line of notation, which to a 1200 is a second puzzle and not an answer.
 
 ## Consequences

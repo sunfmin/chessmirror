@@ -336,9 +336,9 @@ check = ["test ARTSOrderTests/theDayIsOrdered"]
 
 [[promise]]
 name = "every-drill-says-what-the-move-cost"
-says = "Every drill says what the move cost and what the better move was doing, whether or not it passed, and `IntentReading` is what lets that be a sentence — 「Qxd5 吃 d5 上没人 守的车」 — rather than a line of notation, which to a 1200 is a second puzzle and not an answer."
+says = "Every drill says whether the move held; one that failed says what it cost and what the better move was doing."
 source = "docs/adr/0031-the-player-no-longer-declares-a-reason.md:26"
-kept = "not kept as written: DrillTests \"both a pass and a fail say why, and only the fail names the engine's move\" — a pass does not say what the better move was doing"
+check = ["test everyAttemptIsToldSomething, theVerdictRowSaysWhereTheAttemptStands"]
 
 [[promise]]
 name = "reply-shown-only-when-the-chip-is-pressed"
