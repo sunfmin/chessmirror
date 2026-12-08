@@ -6,9 +6,9 @@ board is both. This ADR is the opening, and it is narrow.
 
 **战术发现器 is a second switch, off at the start of every Game, never written to PGN.**
 Practice is untouched. The legal combination this exists for is Practice on and the
-finder on: no Score, no candidate Lines, one shot if there is one. The finder talks only
-about the **latest** position of a Game in progress. A past Ply is still a Drill, and the
-finder is silent there.
+finder on: no Score, no candidate Lines, one shot if there is one. The finder talks about
+the position on screen, a past Ply included: opening its card is the asking, wherever the
+eye stands (docs/adr/0025).
 
 A **Tactic** is a shot for the side to move that wins material or mates. The rules propose
 (mate, a winning capture, a double attack) and a short search disposes — the same two-net

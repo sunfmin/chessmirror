@@ -285,10 +285,10 @@ source = "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:7"
 check = ["test TacticsSessionTests/theFinderIsNeverWritten"]
 
 [[promise]]
-name = "tactics-finder-only-at-the-latest-position"
-says = "The finder talks only about the **latest** position of a Game in progress."
+name = "tactics-finder-talks-about-the-position-on-screen"
+says = "The finder talks about the position on screen, a past Ply included: opening its card is the asking, wherever the eye stands (docs/adr/0025)."
 source = "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:9"
-kept = "not kept as written: TacticsTests \"browsing back and asking again probes the position being looked at\" holds the opposite; the ADR sentence is stale"
+check = ["test TacticsSessionTests/aPastPlyIsProbedToo, TacticsSessionTests/finderOnProbesTheLatest"]
 
 [[promise]]
 name = "tactics-finder-refused-while-away"
