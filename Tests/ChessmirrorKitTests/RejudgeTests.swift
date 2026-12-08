@@ -119,7 +119,7 @@ struct RejudgeTests {
     /// Everything else that happens at a 试招 stays on the everyday budget: opening the game,
     /// walking its record, reading the 应招, playing on. Only the press asks for the deeper one.
     @Test func noRejudgeStartsUnasked() async throws {
-        let engine = deeperEngine(beforeDepth: 28, afterDepth: 28)
+        let engine = hangingDeeper()
         let session = GameSession.fresh(try pendingG4(), engine: engine)
         defer { session.suspend() }
         session.jumpToLatest()
@@ -128,6 +128,7 @@ struct RejudgeTests {
         session.jumpToLatest()
         session.play(try #require(session.game.state.move(matching: "d2d4")))
         await session.settled()
+        #expect(session.game.uciMoves == ["f2f3", "e7e5", "d2d4"])
         #expect(session.rejudging == nil)
         #expect(!engine.budgets.contains(PositionSearches.deeper), "\(engine.budgets)")
         #expect(session.reading.attempts.map(\.drop) == [40], "and the 试招 is as it was judged")
