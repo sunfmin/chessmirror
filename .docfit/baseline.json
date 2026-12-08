@@ -45,9 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md": {
-    "bytes": 4554
-  },
   "docs/adr/0035-tilling-weighs-a-move-wherever-it-is-played.md": {
     "paragraph": 734
   },
