@@ -344,7 +344,7 @@ check = ["test everyAttemptIsToldSomething, theVerdictRowSaysWhereTheAttemptStan
 name = "reply-shown-only-when-the-chip-is-pressed"
 says = "The reply is not a recommendation and the app must not treat it as one: it is what the move cost, made concrete, and it appears when and only when somebody presses the chip."
 source = "docs/adr/0034-a-refused-move-keeps-the-reply-it-earned.md:32"
-kept = "no test found holding the 应招 hidden until the chip is pressed"
+check = ["test ReplyReadingTests/noReplyIsShownUntilItsChipIsPressed, ReplyReadingTests/theBoardMovingOnClosesTheReading"]
 
 [[promise]]
 name = "no-slips-weighs-every-move"

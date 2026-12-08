@@ -32,6 +32,35 @@ import ChessmirrorKitTesting
         #expect(reading.steps.map(\.isYours) == [true, false])
     }
 
+    /// The refusal says nothing about its answer (docs/adr/0034): neither being refused, nor
+    /// walking the record back onto the 试招, opens the 应招 the move kept.
+    @Test func noReplyIsShownUntilItsChipIsPressed() async throws {
+        let start = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: ["f2f3", "e7e5"]))
+        let played = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: ["f2f3", "e7e5", "g2g4"]))
+        let engine = ScriptedEngine([], byPosition: [
+            start.state.fen: Analysis(depth: 20, lines: [
+                .init(score: .centipawns(0), uciMoves: ["d2d4"], san: ["d4"])
+            ]),
+            played.state.fen: Analysis(depth: 20, lines: [
+                .init(score: .mate(in: -1), uciMoves: ["d8h4"], san: ["Qh4"])
+            ]),
+        ])
+        let session = GameSession.fresh(start, engine: engine)
+        defer { session.suspend() }
+        session.jumpToLatest()
+        session.noSlips(at: 5)
+        session.play(try #require(start.state.move(matching: "g2g4")))
+        await session.settled()
+        #expect(session.refused?.san == "g4")
+        #expect(session.reading.wrongs.first?.line == ["Qh4"], "the answer is kept")
+        #expect(session.replyReading == nil, "and not shown")
+        session.jump(toPly: 0)
+        session.jumpToLatest()
+        #expect(session.replyReading == nil)
+        session.readReply(at: 0)
+        #expect(session.replyReading?.line == ["g4", "Qh4"])
+    }
+
     @Test func aMoveRefusedBeforeRepliesWereKeptAsksTheSharedSearch() async throws {
         let played = try #require(
             Game(startFEN: PGN.standardStartFEN, uciMoves: ["f2f3", "e7e5", "g2g4"])
