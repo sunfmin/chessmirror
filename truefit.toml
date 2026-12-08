@@ -257,9 +257,23 @@ check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"
 
 [[promise]]
 name = "untranslated-falls-back-to-chinese"
-says = "Chinese is the language the app was written in and the one every other falls back to, key by key: a sentence that has not been translated yet comes out in Chinese rather than as a key, and a screen is never half in symbols."
+says = "Chinese is the language the app was written in and the one every other falls back to, key by key: a sentence not yet translated comes out in Chinese rather than as a key, and a screen is never half in symbols."
 source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:3"
 check = ["test LocalizationTests/everyLanguageSaysEverything"]
+
+[[promise]]
+name = "the-chosen-language-travels"
+says = "Settings offers 跟随系统 plus the eight, and the choice travels with every other setting."
+source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:27"
+check = ["test PlayerSettingsTests/whatIsSetIsKept, TravellingSettingsTests/aValueIsKeptInBoth, LanguageChoiceTests/choosingIsSpoken"]
+
+[[promise]]
+name = "every-language-table-matches-the-chinese"
+says = "Every table must hold the same keys, none blank, with the placeholders of the Chinese they translate: a format that reads past its arguments crashes in the one language nobody on the project speaks."
+source = "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:42"
+check = ["test LocalizationTests/everyLanguageSaysEverything, LocalizationTests/everyLanguageTakesTheSameArguments"]
+why = "the tables are files fixed at build time, and the tests read every key of every one; no order of events changes them"
+why_forever = true
 
 [[promise]]
 name = "tactics-finder-off-at-start-never-in-pgn"

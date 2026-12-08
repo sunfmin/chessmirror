@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A domain value that could not name itself in the reader's language would push that job onto every screen that shows one, and the kit's tests could not assert it.",
+  "source": "docs/adr/0019-the-app-speaks-eight-languages-from-tables-in-the-package.md:12",
+  "why": "says why the tables sit in the package and what is left in the app target, not what the app does"
+}
