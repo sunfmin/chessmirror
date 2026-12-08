@@ -99,7 +99,8 @@ struct IPadLayout {
                     .environment(GameLibrary()).environment(CollectionShelf(library: GameLibrary()))
             }
             let pixels = try #require(ScreenImage.Pixels(of: rendered.url))
-            boards[name] = try #require(boardBox(in: pixels), "no board drawn for the \(name) line")
+            let box: CGRect = try #require(boardBox(in: pixels), "no board drawn for the \(name) line")
+            boards[name] = box
         }
         #expect(boards["short"] == boards["long"])
     }
