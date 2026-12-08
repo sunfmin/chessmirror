@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md": {
-    "bytes": 3242,
-    "paragraph": 630
-  },
   "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md": {
     "bytes": 5077,
     "local_refs": 1,
