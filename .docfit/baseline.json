@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0038-strength-bounds-the-opponent-and-never-the-judge.md": {
-    "bytes": 4838,
-    "paragraph": 704
-  },
   "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md": {
     "bytes": 3531,
     "paragraph": 606
