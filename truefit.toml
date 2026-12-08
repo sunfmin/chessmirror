@@ -404,7 +404,7 @@ check = ["test PlayerSettingsTests/accountsAreKeptNewestFirst"]
 name = "a-name-is-kept-only-after-it-fetched"
 says = "A name is kept only after it has fetched something — a misspelling that failed is not an account, and offering it back as a chip would be offering the mistake back."
 source = "docs/adr/0045-the-import-sheet-has-a-door-per-site-and-remembers-who-came-through.md:20"
-kept = "no test found holding a name that fetched nothing out of ImportMemory"
+check = ["test ImportDoorsTests/fetchingRemembers"]
 
 [[promise]]
 name = "a-batch-pull-is-reviewed-at-once"
