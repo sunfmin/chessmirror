@@ -225,7 +225,8 @@ check = ["test GameFolderTests/theCoordinatedPathWorks"]
 name = "shutter-fires-only-on-a-press"
 says = "It opens on the ultra-wide lens, autofocus is set for a close subject and can be aimed by tapping, the shutter fires only when a thumb presses it, and a box is drawn live around the board it sees."
 source = "docs/adr/0013-the-camera-is-ours-and-the-viewfinder-judges-with-the-same-score.md:4"
-kept = "camera hardware; no test drives the viewfinder's shutter"
+kept = "the photo is AVCapturePhotoOutput's, which only a real camera gives; the simulator the gate runs on has none, so no check here can see the shutter fire or not"
+kept_forever = true
 
 [[promise]]
 name = "one-pipeline-behind-every-door"
