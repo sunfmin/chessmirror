@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md": {
-    "bytes": 4003,
-    "paragraph": 666
-  },
   "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md": {
     "bytes": 4135,
     "paragraph": 786
