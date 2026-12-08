@@ -458,7 +458,7 @@ why_until = "2027-03-01"
 name = "every-answered-mistake-leaves-a-file"
 says = "Every answered 错题 now leaves a file in the library — a move and the engine's reply for a pass, a bare position and a 试招 for a failure."
 source = "docs/adr/0047-practice-is-played-under-no-slips.md:52"
-kept = "no test found holding a file in the library after each answered 错题"
+check = ["test anAnswerThatHoldsStands, aWrongAnswerIsTakenBackAndWrittenDown"]
 
 [[promise]]
 name = "switched-off-a-wrong-answer-still-fails"
