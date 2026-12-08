@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md": {
-    "bytes": 3531,
-    "paragraph": 606
-  },
   "docs/adr/0040-the-engines-opinion-has-no-switch.md": {
     "bytes": 3180,
     "paragraph": 872,
