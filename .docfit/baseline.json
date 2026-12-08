@@ -74,14 +74,6 @@
   "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md": {
     "bytes": 3185
   },
-  "docs/adr/0031-the-player-no-longer-declares-a-reason.md": {
-    "bytes": 3100,
-    "paragraph": 681,
-    "pointers": [
-      "ADR 0015",
-      "ADR 0022"
-    ]
-  },
   "docs/adr/0032-the-daily-is-one-queue-and-cannot-be-sharded.md": {
     "paragraph": 708
   },
@@ -163,7 +155,7 @@
     "paragraph": 817
   },
   "factorium.toml": {
-    "local_refs": 5
+    "local_refs": 4
   },
   "scripts/engine-speed.sh": {
     "local_refs": 2
