@@ -282,7 +282,7 @@ why_forever = true
 name = "tactics-finder-off-at-start-never-in-pgn"
 says = "战术发现器 is a second switch, off at the start of every Game, never written to PGN.**"
 source = "docs/adr/0023-a-tactics-finder-can-speak-during-a-game.md:7"
-kept = "no test found holding the finder off in a new game or out of the written PGN"
+check = ["test TacticsSessionTests/theFinderIsNeverWritten"]
 
 [[promise]]
 name = "tactics-finder-only-at-the-latest-position"

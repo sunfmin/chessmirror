@@ -143,6 +143,27 @@ import ChessmirrorKitTesting
         #expect(session.tactic == nil)
     }
 
+    @Test("the finder is off at the start of every game, and a saved game never says it was on")
+    func theFinderIsNeverWritten() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let library = GameLibrary(folder: GameFolder(url: directory))
+        let session = GameSession.fresh(try opening(), library: library)
+        defer { session.suspend() }
+        #expect(!session.isFindingTactics)
+        let off = session.pgn.text
+        session.setFindingTactics(true)
+        #expect(session.isFindingTactics)
+        #expect(session.pgn.text == off)
+
+        session.save()
+        let entry = try #require(library.entry(at: try #require(session.url)))
+        let reopened = try #require(GameSession.opened(entry, library: library).session)
+        defer { reopened.suspend() }
+        #expect(!reopened.isFindingTactics, "reopened, it is off again")
+    }
+
     @Test("turning the finder on searches the position on screen once, sharing the bounded result")
     func finderOnProbesTheLatest() async throws {
         let game = try opening()
