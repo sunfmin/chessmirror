@@ -45,15 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md": {
-    "bytes": 5077,
-    "local_refs": 1,
-    "paragraph": 663,
-    "pointers": [
-      "appstore.sh",
-      "deploy.sh"
-    ]
-  },
   "docs/adr/0053-the-engine-is-stockfish-19.md": {
     "bytes": 6480,
     "local_refs": 4,
