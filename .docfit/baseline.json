@@ -45,12 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0029-the-practice-log-records-what-happened-never-what-is-due.md": {
-    "paragraph": 633,
-    "pointers": [
-      "ADR 0018"
-    ]
-  },
   "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md": {
     "bytes": 3185
   },
