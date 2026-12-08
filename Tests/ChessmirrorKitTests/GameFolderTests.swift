@@ -92,6 +92,23 @@ import Testing
         #expect(second.pathExtension == "pgn")
     }
 
+    @Test("a game nobody named is called by when it was saved, and a file of another name by that")
+    func unnamedGamesAreCalledByTheirTime() throws {
+        let directory = try directory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let library = GameLibrary(folder: GameFolder(url: directory))
+        let saved = try #require(Calendar.current.date(
+            from: DateComponents(year: 2026, month: 8, day: 30, hour: 21, minute: 14, second: 5)))
+        func title(_ url: URL) -> String {
+            GameLibrary.Entry(url: url, pgn: nil, modified: .distantPast).title
+        }
+
+        Speech.speaking(.chinese) {
+            #expect(title(library.newURL(now: saved)) == "8/30 21:14")
+        }
+        #expect(title(directory.appending(path: "Immortal.pgn")) == "Immortal")
+    }
+
     @Test("a kept photograph lands on disk, never over another, and never as a game")
     func keptPhotographs() throws {
         let directory = try directory()
