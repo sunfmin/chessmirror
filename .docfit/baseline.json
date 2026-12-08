@@ -45,9 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0048-the-no-slips-switch-always-moves.md": {
-    "bytes": 3335
-  },
   "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md": {
     "bytes": 4206
   },
