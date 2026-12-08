@@ -100,6 +100,20 @@ struct EngineTests {
         }
     }
 
+    @Test("rules are asked of a game while the engine searches another, and both answer right")
+    func rulesQueriesRunBesideASearch() async throws {
+        let service = try engine()
+        let searched = try #require(Game(startFEN: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"))
+        let asked = try #require(Game(startFEN: PGN.standardStartFEN))
+        async let score = service.evaluate(searched, budget: .depth(12))
+        for _ in 0..<200 {
+            var game = asked
+            #expect(game.apply(uci: "e2e4"))
+            #expect(game.state.legalMoves.count == 20)
+        }
+        #expect(await score == .mate(in: 1), "the back rank mate, whatever was asked meanwhile")
+    }
+
     @Test("a mate is found and named as a mate")
     func mateIsFound() async throws {
         let service = try engine()

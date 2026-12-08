@@ -169,7 +169,9 @@ check = ["test controlFollowsMoves, threefoldRepetitionIsDetected"]
 name = "rules-queries-never-touch-the-search-engine"
 says = "Rules Queries never touch the searching `Engine` instance, so there is no race with the search threads — the bridge owns no shared mutable state at all."
 source = "docs/adr/0003-borrow-stockfish-for-rules-queries-behind-a-stateless-bridge.md:17"
-kept = "held by construction: the rules bridge builds its own Position per call and never takes the Engine instance, so no interleaving can reach the search threads; no simulation or model exists to break it"
+check = ["test EngineTests/rulesQueriesRunBesideASearch"]
+why = "each rules query builds its own Position from the start FEN and the moves and keeps nothing after it returns, and takes no Engine, so no order of queries and searches shares state"
+why_forever = true
 
 [[promise]]
 name = "only-a-legal-position-starts-a-game"
