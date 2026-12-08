@@ -45,9 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0030-fsrs-decides-the-day-and-arts-decides-the-order.md": {
-    "bytes": 3185
-  },
   "docs/adr/0032-the-daily-is-one-queue-and-cannot-be-sharded.md": {
     "paragraph": 708
   },

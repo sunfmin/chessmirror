@@ -7,11 +7,10 @@ scheduler grades a card from **what the learner says about themselves** — agai
 a flashcard has never had: **how long the player took.**
 
 **FSRS decides which day a 错题 comes back**, at the default `desiredRetention` of 0.90, graded
-binary: passed or not. Binary is not a compromise — Anki's two-button and four-button users get
-statistically indistinguishable FSRS accuracy — and 0.90 is the default for a specific reason.
-The advice circulating to lower it to 0.85 came from Anki's retention optimiser, which was
-removed in 25.07 after a modelling bug was found; the workload curve is roughly exponential
-either way (90→95% costs about 2.1×), so this is a dial to leave alone until there is a reason.
+binary: passed or not. Binary is not a compromise: Anki's two-button and four-button users get
+statistically indistinguishable FSRS accuracy. The advice to lower 0.90 to 0.85 came from Anki's
+retention optimiser, removed in 25.07 after a modelling bug was found, so this is a dial to leave
+alone until there is a reason.
 
 **ARTS decides the order of the day's queue.** Adaptive Response-Time-based Sequencing (Mettler,
 Massey & Kellman 2016) is the peer-reviewed way to let latency into a schedule, at d = 0.56–0.78
@@ -40,5 +39,3 @@ against fixed sequencing, and three properties of its shape are copied exactly:
   review found expanding schedules had no measurable advantage over uniform ones (62.0% vs 58.6%,
   p = .61), and FSRS earns its place by adapting *per item*, not by making intervals grow. If the
   order matters more than the day, ARTS first is a defensible build order.
-- There is no Swift FSRS this project has vetted. Porting is a few hundred lines of arithmetic
-  against a reference implementation, and it is a port, not a design.
