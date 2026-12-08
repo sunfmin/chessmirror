@@ -45,10 +45,6 @@
       "docs/adr/0014"
     ]
   },
-  "docs/adr/0036-a-game-lists-its-own-wrong-moves.md": {
-    "bytes": 6736,
-    "paragraph": 1188
-  },
   "docs/adr/0037-a-refusal-nothing-absorbed-is-written-where-it-happened.md": {
     "bytes": 5010,
     "paragraph": 733
