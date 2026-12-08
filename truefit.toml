@@ -488,7 +488,7 @@ check = ["test OpponentMove/theOpponentPlaysWhatTheTossPicked"]
 name = "the-board-never-moves-for-a-new-line"
 says = "Nothing it depends on changes during a game, so the board still never moves because the engine found another line."
 source = "docs/adr/0050-a-wide-window-puts-the-game-beside-the-board.md:13"
-kept = "no test found holding the iPad layout still while the engine's line changes"
+check = ["test IPadLayout/theBoardStaysPut"]
 
 [[promise]]
 name = "every-phone-gets-a-full-width-board"
