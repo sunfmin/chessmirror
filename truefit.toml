@@ -568,7 +568,7 @@ check = ["test extraSpacesAreNotARefusal, sf19RefusalsStopAtTheValidator"]
 name = "usage-strings-never-promise-no-upload"
 says = "The photograph filed beside a recognised game goes to iCloud with it, so the camera and photo library usage strings can no longer say 不会上传."
 source = "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:36"
-kept = "no test found holding the camera and photo library usage strings off 不会上传; they are Info.plist text in App/project.yml and each InfoPlist.strings"
+check = ["test usageStringsSayWhereThePicturesGo"]
 
 [[promise]]
 name = "a-game-through-an-accounts-door-records-its-side"

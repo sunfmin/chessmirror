@@ -14,6 +14,15 @@ import Testing
         }
     }
 
+    @Test("a site's door is called what the site is, the plain one 链接, and each says how it is used")
+    func eachDoorIsNamedAndExplained() {
+        #expect(ImportDoors.Door.allCases.map(\.label) == ["lichess", "chess.com", "国象联盟", "链接"])
+        #expect(ImportDoors.Door.lichess.explainer.contains("lichess 用户名"))
+        #expect(ImportDoors.Door.chessCom.explainer.contains("chess.com 用户名"))
+        #expect(ImportDoors.Door.chessease.explainer.contains("国象联盟"))
+        #expect(ImportDoors.Door.link.explainer.hasPrefix("贴一个链接"))
+    }
+
     /// Two of somebody's own games, in the shape the user endpoint hands them over.
     private static let myGames = """
     [Event "Rated Blitz game"]
