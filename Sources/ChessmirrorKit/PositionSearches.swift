@@ -153,8 +153,16 @@ public actor PositionSearches {
         let search = Task {
             await previous?.value
             waiting -= 1
-            guard !Task.isCancelled, entries[key]?.listeners.isEmpty == false, !engine.isPaused else {
+            guard entries[key]?.listeners.isEmpty == false, !engine.isPaused else {
                 abandon(key)
+                return
+            }
+            // Cancelled before it began, for a reader who has gone, with another one since: that
+            // one is answered by a search of its own, queued like any other (`finish`).
+            guard !Task.isCancelled else {
+                entries[key]?.running = nil
+                entries[key]?.search = nil
+                start(key, game: game, engine: engine, budget: budget)
                 return
             }
             current = key
@@ -235,9 +243,20 @@ public actor PositionSearches {
             }
             entry.finished = true
         }
+        // A search is cancelled only once nobody it was for is reading it (`yieldIfAbandoned`,
+        // `detach`), so a reader still here joined it after it was let go: the shared search was
+        // the answer it was waiting for, and it is owed one. Let go with nothing, it was a badge
+        // that never came, because nothing asks again: a game opened under way showed no change
+        // for its last move in 5 to 31 openings of 1000 (`OpenedGameChangeTests`). The search
+        // starts again for it, behind whatever the cancel made way for.
+        if cancelled, !entry.listeners.isEmpty {
+            entries[key] = entry
+            start(key, game: game, engine: engine, budget: budget)
+            return
+        }
         // An everyday search ending is the end for everyday readers; the ones that asked for
-        // more keep listening, and the deeper search starts for them. A deeper search ending —
-        // at depth, out of time, or cancelled — is the end for everyone still here.
+        // more keep listening, and the deeper search starts for them. A deeper search ending at
+        // depth or out of time is the end for everyone still here.
         let staying = !cancelled && budget != Self.deeper
         let leaving = entry.listeners.filter { !staying || !$0.value.wantsDeeper }
         for id in leaving.keys { entry.listeners[id] = nil }

@@ -73,8 +73,7 @@ struct StoreScreenshotTests {
             let opinion = [GameScreenScreenshots.opinion(.centipawns(24), best: ("d2d4", "d4"))]
             let engine = ScriptedEngine(opinion, isEndless: true)
             let game = await ScreenImage.write(
-                "store", "game", file: file(shot), style: style, until: ScreenImage.searched(opinion),
-                interact: ScreenImage.weighed(session)
+                "store", "game", file: file(shot), style: style, until: ScreenImage.searched(opinion)
             ) {
                 NavigationStack {
                     GameScreen(session: session, path: .constant([]))

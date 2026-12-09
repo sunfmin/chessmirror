@@ -257,7 +257,7 @@ struct ScreenMatrix {
             return await shoot(
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
                     .environment(EngineHost(engine)).environment(library).environment(shelf),
-                until: ScreenImage.searched(opinion), interact: ScreenImage.weighed(session))
+                until: ScreenImage.searched(opinion))
         case .drill:
             let game = try #require(Game(startFEN: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1"))
             let position = try #require(PositionKey(fen: game.state.fen))
