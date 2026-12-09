@@ -60,7 +60,7 @@ struct DailyScreenshots {
         index.update(from: library.entries)
         #expect(index.daily.remaining == 1, "one position, fallen for twice")
 
-        let waiting = await ScreenImage.write("library-daily") { screen(library, index) }
+        let waiting = await ScreenImage.write("library", "daily") { screen(library, index) }
         #expect(waiting.says("日课"))
         #expect(waiting.says("还剩 1 道"))
 
@@ -78,7 +78,7 @@ struct DailyScreenshots {
         index.refresh()
         #expect(index.daily.isEmpty)
 
-        let done = await ScreenImage.write("library-daily-done") { screen(library, index) }
+        let done = await ScreenImage.write("library", "daily-done") { screen(library, index) }
         #expect(done.says("今天的练完了"))
         #expect(!done.says("还剩"))
     }
@@ -93,8 +93,8 @@ struct DailyScreenshots {
         let index = MistakeIndex(log: PracticeLog(url: tempDir.appending(path: "p.jsonl")))
         index.update(from: library.entries)
 
-        let home = await ScreenImage.write("library-no-picker") { screen(library, index) }
-        let book = await ScreenImage.write("book-no-picker") {
+        let home = await ScreenImage.write("library", "no-picker") { screen(library, index) }
+        let book = await ScreenImage.write("book", "no-picker") {
             NavigationStack { BookScreen(path: .constant([])) }
                 .environment(library).environment(CollectionShelf(library: library))
                 .environment(index)

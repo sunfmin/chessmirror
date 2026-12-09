@@ -50,7 +50,7 @@ struct CollectionScreenshots {
         index.update(from: library.entries)
         let shelf = CollectionShelf(library: library)
 
-        let rendered = await ScreenImage.write("collections-first-screen") {
+        let rendered = await ScreenImage.write("collections", "first-screen") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library)
@@ -72,7 +72,7 @@ struct CollectionScreenshots {
         let index = MistakeIndex(log: PracticeLog(url: directory.appending(path: "p.jsonl")))
         index.update(from: library.entries)
 
-        let rendered = await ScreenImage.write("collection-mate") {
+        let rendered = await ScreenImage.write("collection", "mate") {
             NavigationStack {
                 CollectionScreen(kind: .found(.mate), path: .constant([]))
             }
@@ -97,7 +97,7 @@ struct CollectionScreenshots {
         let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .hand])
         let position = try #require(PositionKey(fen: session.viewed.state.fen))
 
-        let rendered = await ScreenImage.write("collection-heart", interact: { window in
+        let rendered = await ScreenImage.write("collection", "heart", interact: { window in
             #expect(!shelf.isKept(position))
             #expect(ScreenImage.activate(localized("collection.heart"), in: window))
             await ScreenImage.settle()
@@ -133,7 +133,7 @@ struct CollectionScreenshots {
                           game: library.entries.first?.url, ply: 4))
         #expect(shelf.create("意大利开局"))
 
-        let rendered = await ScreenImage.write("collection-favourites") {
+        let rendered = await ScreenImage.write("collection", "favourites") {
             NavigationStack {
                 CollectionScreen(kind: .favourites, path: .constant([]))
             }
@@ -159,7 +159,7 @@ struct CollectionScreenshots {
         #expect(shelf.create("后翼弃兵"))
         #expect(shelf.add(position, to: "后翼弃兵"))
 
-        let rendered = await ScreenImage.write("collection-chooser", interact: { window in
+        let rendered = await ScreenImage.write("collection", "chooser", interact: { window in
             // A tap on 喜爱 puts the position there too: several sets at once is allowed.
             #expect(ScreenImage.activate(localized("collection.favourites"), in: window))
             await ScreenImage.settle()

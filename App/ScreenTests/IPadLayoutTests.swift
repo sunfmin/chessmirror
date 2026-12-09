@@ -17,7 +17,7 @@ import ChessmirrorKitTesting
 @MainActor
 @Suite(.serialized, .drawing(in: .chinese))
 struct IPadLayout {
-    /// A window an iPad can give the app, in points, named for the picture it is written to.
+    /// A window an iPad can give the app, in points, named for the file its pictures are written to.
     struct Window: CustomTestStringConvertible, Sendable {
         let name: String
         let size: CGSize
@@ -48,7 +48,8 @@ struct IPadLayout {
         let engine = ScriptedEngine(opinion, isEndless: true)
         let session = GameSession.fresh(game, engine: engine)
         let rendered = await ScreenImage.write(
-            "ipad-game-\(window.name)", size: window.size, until: ScreenImage.searched(opinion)
+            "game", "rung-hands", file: "ipad-game-\(window.name)", size: window.size,
+            until: ScreenImage.searched(opinion)
         ) {
             NavigationStack { GameScreen(session: session, path: .constant([])) }
                 .environment(EngineHost(engine))
@@ -92,7 +93,8 @@ struct IPadLayout {
             let session = GameSession.fresh(game, engine: engine)
             defer { session.suspend() }
             let rendered = await ScreenImage.write(
-                "ipad-line-\(name)", size: window.size, until: ScreenImage.searched([opinion])
+                "game", "line-\(name)", file: "ipad-line-\(name)", size: window.size,
+                until: ScreenImage.searched([opinion])
             ) {
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
                     .environment(EngineHost(engine))
@@ -121,7 +123,7 @@ struct IPadLayout {
         let index = MistakeIndex(log: PracticeLog(url: directory.appending(path: "p.jsonl")))
         index.update(from: library.entries)
 
-        let home = await ScreenImage.write("ipad-library-\(window.name)", size: window.size) {
+        let home = await ScreenImage.write("library", "daily-due", file: "ipad-library-\(window.name)", size: window.size) {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -130,7 +132,7 @@ struct IPadLayout {
         #expect(home.says("拍棋盘"))
         #expect(home.says("错题本"))
 
-        let book = await ScreenImage.write("ipad-book-\(window.name)", size: window.size) {
+        let book = await ScreenImage.write("book", "list", file: "ipad-book-\(window.name)", size: window.size) {
             NavigationStack { BookScreen(path: .constant([])) }
                 .environment(library).environment(CollectionShelf(library: library))
                 .environment(index)
@@ -138,7 +140,7 @@ struct IPadLayout {
         }
         #expect(book.says("错题本"))
 
-        let about = await ScreenImage.write("ipad-about-\(window.name)", size: window.size) {
+        let about = await ScreenImage.write("about", "lines", file: "ipad-about-\(window.name)", size: window.size) {
             AboutScreen()
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -157,7 +159,7 @@ struct IPadLayout {
             .appending(path: "chessmirror-ipad-drill-\(UUID().uuidString).jsonl"))
         defer { try? FileManager.default.removeItem(at: log.url) }
         let drill = try #require(Drill(position: position, engine: engine, log: log))
-        let rendered = await ScreenImage.write("ipad-drill-\(window.name)", size: window.size) {
+        let rendered = await ScreenImage.write("drill", "mate-found", file: "ipad-drill-\(window.name)", size: window.size) {
             NavigationStack {
                 DrillScreen(drill: drill, position: position, path: .constant([]))
             }
@@ -174,7 +176,7 @@ struct IPadLayout {
     @Test("the editor's board is whole, square and centred", arguments: windows)
     func theEditorFits(_ window: Window) async throws {
         let draft = try #require(PositionDraft(fen: PGN.standardStartFEN))
-        let rendered = await ScreenImage.write("ipad-confirm-\(window.name)", size: window.size) {
+        let rendered = await ScreenImage.write("editor", "start-position", file: "ipad-confirm-\(window.name)", size: window.size) {
             NavigationStack {
                 ConfirmPositionScreen(proposal: PositionProposal(draft: draft), path: .constant([]))
             }

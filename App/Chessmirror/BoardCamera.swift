@@ -15,7 +15,10 @@ import UIKit
 /// a board is often small and looked at from twenty centimetres, which is *inside* the wide
 /// lens's minimum focus distance, and a wide lens that cannot focus will hunt forever while an
 /// automatic shutter waits for a steadiness that never arrives.
-nonisolated final class BoardCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
+///
+/// Not final, so that a screen test can stand a picture in for the feed: the Simulator has no
+/// camera, and the screen over it is the same screen.
+nonisolated class BoardCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
     @unchecked Sendable
 {
     /// Which of the back camera's lenses is looking.
@@ -61,7 +64,7 @@ nonisolated final class BoardCamera: NSObject, AVCaptureVideoDataOutputSampleBuf
     private var captures: [Int64: Capture] = [:]
 
     /// Whether the camera may be used at all, asking the person if nobody has yet.
-    static func authorised() async -> Bool {
+    func authorised() async -> Bool {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: true
         case .notDetermined: await AVCaptureDevice.requestAccess(for: .video)
@@ -390,13 +393,18 @@ struct BoardCameraScreen: View {
     let onCaptured: (UIImage) -> Void
     @Environment(\.dismiss) private var dismiss
 
-    @State private var camera = BoardCamera()
+    @State private var camera: BoardCamera
     @State private var lens: BoardCamera.Lens = .macro
     @State private var ready = BoardCamera.Ready()
     @State private var trouble: String?
     /// Where the last tap landed, so the reticle can be drawn there and then fade.
     @State private var reticle: CGPoint?
     @State private var isCapturing = false
+
+    init(camera: BoardCamera = BoardCamera(), onCaptured: @escaping (UIImage) -> Void) {
+        _camera = State(initialValue: camera)
+        self.onCaptured = onCaptured
+    }
 
     var body: some View {
         ZStack {
@@ -433,7 +441,7 @@ struct BoardCameraScreen: View {
         }
         .statusBarHidden()
         .task {
-            guard await BoardCamera.authorised() else {
+            guard await camera.authorised() else {
                 trouble = localized("camera.denied")
                 return
             }

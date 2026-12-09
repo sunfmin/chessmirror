@@ -39,13 +39,15 @@ struct DeckFloor {
         ])])
         let session = GameSession.fresh(game, engine: engine)
         defer { session.suspend() }
-        let rendered = await ScreenImage.write(largeText ? "deck-large-text" : "deck-small-phone", size: size) {
+        let rendered = await ScreenImage.write(
+            "deck", "nothing-found", file: largeText ? "deck-large-text" : "deck-small-phone",
+            size: size, text: largeText ? .accessibility5 : .large
+        ) {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }
             .environment(EngineHost(engine))
             .environment(GameLibrary()).environment(CollectionShelf(library: GameLibrary()))
-            .dynamicTypeSize(largeText ? .accessibility5 : .large)
         }
         #expect(!rendered.says(localized("discovery.mateFound")))
         #expect(!rendered.says(localized("discovery.tacticFound")))

@@ -1,3 +1,4 @@
+import ChessmirrorKit
 import Darwin
 import SwiftUI
 import Testing
@@ -145,19 +146,27 @@ enum ScreenImage {
     static let settleLimit: Duration = .seconds(2)
 
     /// - Parameters:
+    ///   - screen: the place in the app the picture shows, and `state` what that place shows: the
+    ///     names lightbox's manifest and lightbox.flows.json know it by. How it was drawn is in
+    ///     neither: the language is the one spoken (`.drawing(in:)`), the rest is given below.
+    ///   - file: the picture's name on disk when it is not `<screen>-<state>`, which only one
+    ///     variant of a state can be. lightbox knows a picture's history by it, so it stays when
+    ///     the names change.
     ///   - size: the screen to draw on, when it is not the phone the suite is running on. A window
     ///     of a stated size has no scene and so no safe areas — which is exactly an iPhone with a
-    ///     Home button, and is how a screen gets photographed at a size this run does not have. A
-    ///     subject that wants a different text size or colour scheme says so itself, on its own view:
-    ///     wrapping it here would put an `AnyView` in the app's own render path.
+    ///     Home button, and is how a screen gets photographed at a size this run does not have.
+    ///   - text: the text size it is drawn at.
     ///   - condition: what the screen has to say before it is taken, for a screen that is told
     ///     something after it appears (a scripted engine's snapshot). Quiet is not the same as
     ///     told: under load the screen can sit still on 正在计算 for longer than two harvests
     ///     before the snapshot reaches it (a fast gate of 2026-12-03, tests at 138s against 93s).
     static func write(
-        _ name: String,
+        _ screen: String,
+        _ state: String,
+        file: String? = nil,
         style: UIUserInterfaceStyle = .light,
         size: CGSize? = nil,
+        text: DynamicTypeSize = .large,
         until condition: ([String]) -> Bool = { _ in true },
         interact: ((UIWindow) async -> Void)? = nil,
         sourceLocation: SourceLocation = #_sourceLocation,
@@ -181,7 +190,7 @@ enum ScreenImage {
         defer { UIView.setAnimationsEnabled(animating) }
         let window = newWindow(style: style, size: size)
         let controller = UIHostingController(
-            rootView: subject().transaction {
+            rootView: subject().dynamicTypeSize(text).transaction {
                 $0.disablesAnimations = true
                 $0.animation = nil
             })
@@ -205,12 +214,17 @@ enum ScreenImage {
                 window.layer.render(in: context.cgContext)
             }
         }
+        let name = file ?? "\(screen)-\(state)"
         let url = directory.appending(path: "\(name).png")
         try? FileManager.default.createDirectory(
             at: directory, withIntermediateDirectories: true
         )
         try? image.pngData()?.write(to: url, options: .atomic)
-        keep(Picture(name: name, style: style, size: window.bounds.size))
+        keep(
+            .init(
+                screen: screen, state: state,
+                variants: variants(style: style, size: window.bounds.size, text: text)),
+            of: url.lastPathComponent)
 
         let rendered = Rendered(
             url: url, elements: elements(in: window), bounds: window.bounds,
@@ -230,38 +244,26 @@ enum ScreenImage {
 
     // ----------------------------------------------------------------- the manifest
 
-    /// What one picture shows, as lightbox's manifest says it (`lightbox add --help`): a screen,
-    /// that screen's state, and the variants it was drawn in. All of it comes from what `write`
-    /// is given, so the picture's name and its entry never disagree: the name is
-    /// `<screen>-<state>`, the screen its first word or one of `screens`, and the variants the
-    /// appearance and size, in points, it was drawn at (as agent-xcode's harness names them).
-    struct Picture: Equatable {
-        let path: String
-        let screen: String
-        let state: String
-        let variants: [String: String]
-
-        /// The screens whose name is more than one word; every other screen is a name's first.
-        static let screens = ["no-slips", "face-to-face"]
-
-        init(name: String, style: UIUserInterfaceStyle, size: CGSize) {
-            path = "\(name).png"
-            let screen = Self.screens.first { name == $0 || name.hasPrefix("\($0)-") }
-                ?? String(name.prefix { $0 != "-" })
-            self.screen = screen
-            let state = name.dropFirst(screen.count).drop { $0 == "-" }
-            self.state = state.isEmpty ? "default" : String(state)
-            variants = [
-                "appearance": style == .dark ? "dark" : "light",
-                "size": "\(Int(size.width))x\(Int(size.height))",
-            ]
-        }
+    /// How a picture was drawn, as lightbox's manifest says it: the language spoken while it was,
+    /// and the appearance, size in points and text size it was given, each named as agent-xcode's
+    /// harness names them (`agent-xcode help render`).
+    static func variants(
+        style: UIUserInterfaceStyle, size: CGSize, text: DynamicTypeSize
+    ) -> [String: String] {
+        let steps = ["xs", "s", "m", "l", "xl", "xxl", "xxxl", "ax1", "ax2", "ax3", "ax4", "ax5"]
+        return [
+            "language": Speech.language.rawValue,
+            "appearance": style == .dark ? "dark" : "light",
+            "size": "\(Int(size.width))x\(Int(size.height))",
+            "text": zip(DynamicTypeSize.allCases, steps).first { $0.0 == text }?.1 ?? "\(text)",
+        ]
     }
 
     /// lightbox's manifest of the pictures in `directory`, `lightbox.json`, which
     /// scripts/screen-tests.sh hands to `lightbox add` with them so the batch's page groups them
     /// by screen and state.
     struct Manifest: Codable, Equatable {
+        /// What one picture shows (`lightbox add --help`).
         struct Entry: Codable, Equatable {
             let screen: String
             let state: String
@@ -274,14 +276,13 @@ enum ScreenImage {
         static let file = directory.appending(path: "lightbox.json")
     }
 
-    /// Names `picture` in the manifest, read again each time and merged into, so a narrowed run
-    /// keeps the entries of the pictures it did not draw.
-    private static func keep(_ picture: Picture) {
+    /// Puts the picture at `path` in the manifest, read again each time and merged into, so a
+    /// narrowed run keeps the entries of the pictures it did not draw.
+    private static func keep(_ entry: Manifest.Entry, of path: String) {
         let file = Manifest.file
         var manifest = (try? Data(contentsOf: file))
             .flatMap { try? JSONDecoder().decode(Manifest.self, from: $0) } ?? Manifest()
-        manifest.images[picture.path] = .init(
-            screen: picture.screen, state: picture.state, variants: picture.variants)
+        manifest.images[path] = entry
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try? encoder.encode(manifest).write(to: file, options: .atomic)

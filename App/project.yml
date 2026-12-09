@@ -132,8 +132,10 @@ targets:
     sources:
       - path: ShareExtension
       # The app's colours, so the sheet is recognisably this app rather than a system grey
-      # panel. The one file it borrows; everything else it needs is in the kit.
+      # panel, and the panel itself, which the screen tests draw from the app. The two files it
+      # borrows; everything else it needs is in the kit.
       - path: Chessmirror/Palette.swift
+      - path: Chessmirror/SharePanel.swift
     dependencies:
       - package: ChessmirrorKit
         product: ChessmirrorKit

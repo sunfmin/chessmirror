@@ -32,10 +32,10 @@ struct UnfoldedControls {
         let game = try #require(Game(startFEN: Self.opera))
         let engine = mateFinding(game)
         let shut = GameSession.fresh(game, engine: engine)
-        let shutShot = await ScreenImage.write("unfolded-shut") { screen(shut, engine: engine) }
+        let shutShot = await ScreenImage.write("unfolded", "shut") { screen(shut, engine: engine) }
 
         let open = GameSession.fresh(game, engine: engine)
-        let openShot = await ScreenImage.write("unfolded-open", interact: { window in
+        let openShot = await ScreenImage.write("unfolded", "open", interact: { window in
             #expect(
                 ScreenImage.activate(localized("game.settings.expand", PieceColour.white.label), in: window),
                 "a side's settings must be openable"
@@ -62,7 +62,7 @@ struct UnfoldedControls {
         let game = try #require(Game(startFEN: Self.opera))
         let engine = mateFinding(game)
         let session = GameSession.fresh(game, engine: engine)
-        let rendered = await ScreenImage.write("unfolded-controls", interact: { window in
+        let rendered = await ScreenImage.write("unfolded", "controls", interact: { window in
             _ = ScreenImage.activate(localized("game.settings.expand", PieceColour.white.label), in: window)
         }, of: { screen(session, engine: engine) })
 

@@ -36,7 +36,8 @@ resources = ["ios-simulator"]
 regenerated = [".docfit/baseline.json", ".slimfit/baseline.json", ".truefit/models/*.json"]
 
 # Idle work (factorium SPEC §1.16): slimfit's tasks, then truefit's (truefit.toml), then docfit's
-# (docfit.toml), filed as issues while the host is idle. The version lines come first, as on
+# (docfit.toml), then lightbox's (what is missing of the screens' pictures and flows, read from
+# its store and lightbox.flows.json), filed as issues while the host is idle. The version lines come first, as on
 # sesame: factorium reads the answers as JSON, each starting a line with `{`, so the answers
 # follow the versions. `docfit next --all` reads only the documents. `truefit
 # next --all` took 0.06s here (chessmirror#3): it runs no case, only reads the promise sources.
@@ -52,6 +53,6 @@ regenerated = [".docfit/baseline.json", ".slimfit/baseline.json", ".truefit/mode
 # `--sample 5` here once the suite has a tool that takes `mutants_diff_flag` and
 # `mutants_pick_flag` (slimfit.toml).
 [idle]
-tasks = "slimfit --version && truefit --version && docfit --version && slimfit next --all && truefit next --all && docfit next --all"
+tasks = "slimfit --version && truefit --version && docfit --version && lightbox --version && slimfit next --all && truefit next --all && docfit next --all && lightbox next --all"
 every = 86400
 limit = 3600

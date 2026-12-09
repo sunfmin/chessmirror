@@ -23,7 +23,7 @@ struct ImportScreenScreenshots {
         ]))
         await session.run("https://lichess.org/study/HgiqcIqW.pgn")
         var opened: GameLibrary.Entry?
-        _ = await ScreenImage.write("import-select-\(side == .white ? "white" : "black")", interact: { window in
+        _ = await ScreenImage.write("import", side == .white ? "select-white" : "select-black", interact: { window in
             #expect(ScreenImage.activate("第一题", in: window))
             await ScreenImage.settle()
             #expect(opened == nil, "opening the side chooser must not import the game")
@@ -45,6 +45,27 @@ struct ImportScreenScreenshots {
         let files = try FileManager.default.contentsOfDirectory(at: directory,
             includingPropertiesForKeys: nil).filter { $0.pathExtension == "pgn" }
         #expect(files.count == 1, "the other chapter must not be imported")
+    }
+
+    /// The question itself, left standing: whose 错题 the game is opened for.
+    @Test("opening a game from a link asks which side to track")
+    func choosingSide() async throws {
+        let directory = tempDir()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let library = library(in: directory)
+        let session = ImportSession(fetcher: ScriptedFetcher([
+            "https://lichess.org/study/HgiqcIqW.pgn": .success(Self.study)
+        ]))
+        await session.run("https://lichess.org/study/HgiqcIqW.pgn")
+        let rendered = await ScreenImage.write("import", "choosing-side", interact: { window in
+            #expect(ScreenImage.activate("第一题", in: window))
+        }) {
+            ImportSheet(session: session, memory: memory(), initialDoor: .link)
+                .environment(library).environment(CollectionShelf(library: library)).environment(book(in: directory))
+        }
+        #expect(rendered.says(localized("import.trackSide")))
+        #expect(rendered.says("\(PieceColour.white.label) · Sunfmin"))
+        #expect(rendered.says("\(PieceColour.black.label) · Stockfish 14"))
     }
 
     /// A two-chapter study in the shape lichess exports, with chapters named like the ones a
@@ -101,7 +122,7 @@ struct ImportScreenScreenshots {
         let tempDir = tempDir()
         defer { try? FileManager.default.removeItem(at: tempDir) }
 
-        let rendered = await ScreenImage.write("import-sheet-idle") {
+        let rendered = await ScreenImage.write("import", "sheet-idle") {
             ImportSheet(memory: memory(), initialDoor: .link)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }
@@ -131,7 +152,7 @@ struct ImportScreenScreenshots {
         )
         await session.run("https://lichess.org/study/HgiqcIqW.pgn")
 
-        let rendered = await ScreenImage.write("import-sheet-ready") {
+        let rendered = await ScreenImage.write("import", "sheet-ready") {
             ImportSheet(session: session, memory: memory(), initialDoor: .link).environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }
 
@@ -160,7 +181,7 @@ struct ImportScreenScreenshots {
         await session.run("https://lichess.org/study/HgiqcIqW.pgn")
         _ = session.apply(into: library)
 
-        let rendered = await ScreenImage.write("import-sheet-done") {
+        let rendered = await ScreenImage.write("import", "sheet-done") {
             ImportSheet(session: session, memory: memory(), initialDoor: .link).environment(library).environment(CollectionShelf(library: library)).environment(book(in: tempDir))
         }
 
@@ -217,7 +238,7 @@ struct ImportScreenScreenshots {
         )
         await session.recent(of: "sunfmin", count: 10)
 
-        let rendered = await ScreenImage.write("import-sheet-recent") {
+        let rendered = await ScreenImage.write("import", "sheet-recent") {
             ImportSheet(session: session, memory: memory(remembering: ["sunfmin"]), initialDoor: .lichess)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir)))
                 .environment(book(in: tempDir))
@@ -247,7 +268,7 @@ struct ImportScreenScreenshots {
         )
         await session.recent(of: "sunfmin", count: 10)
         var opened: GameLibrary.Entry?
-        _ = await ScreenImage.write("import-door-lichess-open", interact: { window in
+        _ = await ScreenImage.write("import", "door-lichess-open", interact: { window in
             #expect(ScreenImage.activate("黑方 · penguingm1 · 负 · 2026.08.29 09:02", in: window))
             await ScreenImage.settle()
             #expect(!ScreenImage.words(in: window).contains(localized("import.trackSide")), "nothing to ask")
@@ -296,7 +317,7 @@ struct ImportScreenScreenshots {
             position.state.fen == held && budget == .depth(ImportReview.depth) ? gate.stream : nil
         })
 
-        let running = await ScreenImage.write("import-list-analysing", interact: { window in
+        let running = await ScreenImage.write("import", "list-analysing", interact: { window in
             #expect(ScreenImage.activate("入库 2 局", in: window))
             let deadline = ContinuousClock.now + .seconds(5)
             while !library.reviewing.values.contains(where: { $0.judged == 1 }), ContinuousClock.now < deadline {
@@ -320,7 +341,7 @@ struct ImportScreenScreenshots {
         #expect(library.reviewing.isEmpty)
         book.update(from: library.entries)
 
-        let landed = await ScreenImage.write("import-list-analysed") {
+        let landed = await ScreenImage.write("import", "list-analysed") {
             ImportSheet(session: session, memory: memory(remembering: ["sunfmin"]), engine: engine)
                 .environment(library).environment(CollectionShelf(library: library)).environment(book)
         }
@@ -352,7 +373,7 @@ struct ImportScreenScreenshots {
         let memory = memory(remembering: ["sunfmin", "DrNykterstein"])
         memory.count = 20
 
-        let rendered = await ScreenImage.write("import-door-lichess-remembered") {
+        let rendered = await ScreenImage.write("import", "door-lichess-remembered") {
             ImportSheet(memory: memory)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }
@@ -377,7 +398,7 @@ struct ImportScreenScreenshots {
             fetcher: ScriptedFetcher([url.absoluteString: .success(Self.myGames)])
         )
 
-        _ = await ScreenImage.write("import-door-lichess-fetched", interact: { window in
+        _ = await ScreenImage.write("import", "door-lichess-fetched", interact: { window in
             #expect(ScreenImage.activate("sunfmin", in: window), "the other account's chip")
             await ScreenImage.settle()
             #expect(ScreenImage.activate("拉 sunfmin 最近 10 局", in: window))
@@ -408,7 +429,7 @@ struct ImportScreenScreenshots {
         ]))
         await session.recent(of: "SunFmn", count: 10, on: .chessCom)
 
-        let rendered = await ScreenImage.write("import-door-chesscom-unknown") {
+        let rendered = await ScreenImage.write("import", "door-chesscom-unknown") {
             ImportSheet(session: session, memory: memory, initialDoor: .chessCom)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }
@@ -427,7 +448,7 @@ struct ImportScreenScreenshots {
         defer { try? FileManager.default.removeItem(at: tempDir) }
         let session = ImportSession(fetcher: ScriptedFetcher([:]))
 
-        let idle = await ScreenImage.write("import-door-chessease") {
+        let idle = await ScreenImage.write("import", "door-chessease") {
             ImportSheet(session: session, memory: memory(), initialDoor: .chessease)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }
@@ -443,7 +464,7 @@ struct ImportScreenScreenshots {
     func doorsOnASmallPhone() async throws {
         let tempDir = tempDir()
         defer { try? FileManager.default.removeItem(at: tempDir) }
-        let rendered = await ScreenImage.write("import-doors-small-phone", size: CGSize(width: 375, height: 667)) {
+        let rendered = await ScreenImage.write("import", "door-chesscom", file: "import-doors-small-phone", size: CGSize(width: 375, height: 667)) {
             ImportSheet(memory: memory(remembering: ["sunfmin"]), initialDoor: .chessCom)
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir))).environment(book(in: tempDir))
         }

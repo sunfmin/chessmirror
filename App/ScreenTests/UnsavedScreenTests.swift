@@ -34,7 +34,7 @@ struct UnsavedScreenshots {
         #expect(session.saveFailed)
 
         let unsaved = localized("game.unsaved")
-        _ = await ScreenImage.write("game-unsaved", interact: { window in
+        _ = await ScreenImage.write("game", "unsaved", interact: { window in
             #expect(ScreenImage.words(in: window).contains { $0.contains(unsaved) })
             // On the screen the session has the host's engine, and a move waits to be weighed
             // before it is saved; the save that lands is asked for directly.
@@ -71,7 +71,7 @@ struct UnsavedScreenshots {
         try refusing(directory, true)
         session.play(try #require(session.game.state.move(matching: "e2e4")))
 
-        let rendered = await ScreenImage.write("game-unsaved-line") {
+        let rendered = await ScreenImage.write("game", "unsaved-line") {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }
