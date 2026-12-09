@@ -22,7 +22,7 @@ struct DeckGallery {
         let session = GameSession.fresh(game)
         let engine = ScriptedEngine([])
         defer { session.suspend() }
-        let rendered = await ScreenImage.write("face-to-face-\(width)", size: CGSize(width: width, height: 850), interact: { window in
+        let rendered = await ScreenImage.write("face-to-face", "on", file: "face-to-face-\(width)", size: CGSize(width: width, height: 850), interact: { window in
             #expect(!session.isFaceToFace)
             #expect(ScreenImage.activate(localized("board.faceToFace"), in: window))
             await ScreenImage.settle()
@@ -54,7 +54,7 @@ struct DeckGallery {
         await session.measureLatestMoveChange()
         defer { session.suspend() }
         let value = String(format: "%+.1f%%", Score.centipawns(score).winPercent - 50)
-        let rendered = await ScreenImage.write("standing-change-\(score)", size: CGSize(width: 320, height: 850)) {
+        let rendered = await ScreenImage.write("standing", "change-\(score)", size: CGSize(width: 320, height: 850)) {
             screen(session, engine: engine)
         }
         #expect(rendered.says(localized("standing.change", value)))
@@ -70,7 +70,7 @@ struct DeckGallery {
         let session = GameSession.fresh(game, engine: engine)
         session.setNoSlips(true)
         defer { session.suspend() }
-        let rendered = await ScreenImage.write("standing-layout-\(width)",
+        let rendered = await ScreenImage.write("standing", "no-slips-on", file: "standing-layout-\(width)",
             size: CGSize(width: width, height: 850)) {
             screen(session, engine: engine)
         }
@@ -87,7 +87,7 @@ struct DeckGallery {
         let session = GameSession.fresh(game, engine: engine)
         defer { session.suspend() }
         session.setNoSlips(true)
-        let rendered = await ScreenImage.write("no-slips-toggle-off", interact: { window in
+        let rendered = await ScreenImage.write("no-slips", "toggle-off", interact: { window in
             let before = ScreenImage.words(in: window)
             #expect(ScreenImage.activate(localized("noSlips.name"), in: window))
             await ScreenImage.settle()
@@ -118,7 +118,7 @@ struct DeckGallery {
             controllers: [.white: .hand, .black: engineOpponent ? .engine : .hand], engine: engine)
         defer { session.suspend() }
         session.setNoSlips(true)
-        let rendered = await ScreenImage.write(engineOpponent ? "game-settings-inline-engine" : "game-settings-inline", interact: { window in
+        let rendered = await ScreenImage.write("game", engineOpponent ? "settings-inline-engine" : "settings-inline", interact: { window in
             let before = ScreenImage.words(in: window)
             #expect(!before.contains(localized("punish.toggle")))
             #expect(ScreenImage.activate(localized("game.settings.expand", PieceColour.black.label), in: window))
@@ -173,7 +173,7 @@ struct DeckGallery {
         session.play(try #require(game.state.move(matching: "e2e4")))
         await hop()
         try #require(session.game.plies.count == 1)
-        let rendered = await ScreenImage.write("no-slips-cost-history") {
+        let rendered = await ScreenImage.write("no-slips", "cost-history") {
             screen(session, engine: engine)
         }
         #expect(rendered.says(localized("noSlips.returned")))
@@ -210,7 +210,7 @@ struct DeckGallery {
         session.play(try #require(game.state.move(matching: "e2e4")))
         await hop()
         try #require(session.reading.attempts.first?.line == ["d5", "Nf3"])
-        let rendered = await ScreenImage.write("no-slips-returned-reply", interact: { window in
+        let rendered = await ScreenImage.write("no-slips", "returned-reply", interact: { window in
             let before = ScreenImage.words(in: window)
             #expect(!before.contains { $0.contains("Nf3") }, "the answer waits to be asked for")
             #expect(!before.contains { $0.contains(localized("tried.reply")) })
@@ -248,7 +248,7 @@ struct DeckGallery {
         ])])
         let session = GameSession.fresh(game, engine: engine)
         defer { session.suspend() }
-        let rendered = await ScreenImage.write("mate-opened", interact: { window in
+        let rendered = await ScreenImage.write("mate", "opened", interact: { window in
             #expect(!ScreenImage.words(in: window).contains { $0.contains("Rd8#") })
             #expect(ScreenImage.activate(localized("discovery.view"), in: window),
                     "the rendered View button must accept a real accessibility action")
@@ -277,7 +277,7 @@ struct DeckGallery {
         let session = GameSession.fresh(game, engine: engine)
         defer { session.suspend() }
         session.setNoSlips(true)
-        let rendered = await ScreenImage.write("no-slips-\(language.rawValue)") {
+        let rendered = await ScreenImage.write("no-slips", "started", file: "no-slips-\(language.rawValue)") {
             screen(session, engine: engine)
         }
         #expect(rendered.says(localized("noSlips.name")))
@@ -292,7 +292,7 @@ struct DeckGallery {
         ])])
         let mateSession = GameSession.fresh(mateGame, engine: mateEngine)
         defer { mateSession.suspend() }
-        let mate = await ScreenImage.write("mate-\(language.rawValue)") {
+        let mate = await ScreenImage.write("mate", "found", file: "mate-\(language.rawValue)") {
             screen(mateSession, engine: mateEngine)
         }
         let news = try #require(mateSession.mateNews)
@@ -310,7 +310,7 @@ struct DeckGallery {
         let tacticSession = GameSession.fresh(tacticGame, engine: tacticEngine)
         defer { tacticSession.suspend() }
         tacticSession.setFindingTactics(true)
-        let tactic = await ScreenImage.write("tactics-\(language.rawValue)") {
+        let tactic = await ScreenImage.write("tactics", "found", file: "tactics-\(language.rawValue)") {
             screen(tacticSession, engine: tacticEngine)
         }
         let shot = try #require(tacticSession.tactic)
@@ -327,7 +327,7 @@ struct DeckGallery {
         ])])
         let session = GameSession.fresh(game, engine: engine)
         session.setNoSlips(true)
-        let rendered = await ScreenImage.write("no-slips-no-hints") {
+        let rendered = await ScreenImage.write("no-slips", "no-hints") {
             screen(session, engine: engine)
         }
         #expect(rendered.says("把关"))
@@ -356,7 +356,7 @@ struct DeckGallery {
         session.play(try #require(game.state.move(matching: "d2d4")))
         await session.settled()
         try #require(session.activePunishment != nil)
-        let rendered = await ScreenImage.write("no-slips-opponent-reply") {
+        let rendered = await ScreenImage.write("no-slips", "opponent-reply") {
             screen(session, engine: engine)
         }
         #expect(rendered.says("替对手走一步"))
@@ -386,7 +386,7 @@ struct DeckGallery {
         defer { session.suspend() }
         session.jump(toPly: 0)
 
-        let rendered = await ScreenImage.write("game-slips", interact: { window in
+        let rendered = await ScreenImage.write("game", "slips", interact: { window in
             let words = ScreenImage.words(in: window)
             // Three positions: two owed by the 入列线 (24% and 30%) and one only written down (14%).
             #expect(words.contains { $0.contains(localized("slips.here", 3)) })
@@ -471,7 +471,7 @@ struct DeckGallery {
         session.attach(engine: engine, library: nil)
         await hop()
 
-        let rendered = await ScreenImage.write("deck-01-mate") {
+        let rendered = await ScreenImage.write("deck", "01-mate") {
             screen(session, engine: engine)
         }
         #expect(rendered.says(localized("discovery.mateFound")))
@@ -500,7 +500,7 @@ struct DeckGallery {
         let session = GameSession.fresh(game)
         session.attach(engine: engine, library: nil)
 
-        let rendered = await ScreenImage.write("deck-02-tactics") {
+        let rendered = await ScreenImage.write("deck", "02-tactics") {
             screen(session, engine: engine)
         }
         await hop()

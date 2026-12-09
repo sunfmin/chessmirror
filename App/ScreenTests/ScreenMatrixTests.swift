@@ -53,6 +53,21 @@ struct ScreenMatrix {
         case library, book, about, game, drill, editor, collection, importSheet
         var testDescription: String { rawValue }
 
+        /// The screen and the state its pictures show, as the manifest names them: those of the
+        /// screen's own suite where that draws the same state.
+        var shows: (screen: String, state: String) {
+            switch self {
+            case .library: ("library", "daily-due")
+            case .book: ("book", "list")
+            case .about: ("about", "lines")
+            case .game: ("game", "in-play")
+            case .drill: ("drill", "mate-asking")
+            case .editor: ("editor", "start-position")
+            case .collection: ("collection", "favourites")
+            case .importSheet: ("import", "sheet-idle")
+            }
+        }
+
         /// A word only this screen says, in whatever language it is drawn in: that the language
         /// reached the screen at all.
         var ownWord: String {
@@ -201,15 +216,18 @@ struct ScreenMatrix {
             .appending(path: "chessmirror-matrix-\(UUID().uuidString)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let name = "matrix-\(screen.rawValue)-\(row.testDescription)"
+        let shows = screen.shows
+        let file = "matrix-\(screen.rawValue)-\(row.testDescription)"
 
         func shoot(
             _ view: some View, until condition: ([String]) -> Bool = { _ in true },
             interact: ((UIWindow) async -> Void)? = nil
         ) async -> ScreenImage.Rendered {
-            await ScreenImage.write(name, style: row.style, size: row.size, until: condition, interact: interact) {
-                view.dynamicTypeSize(row.typeSize)
-            }
+            await ScreenImage.write(
+                shows.screen, shows.state, file: file,
+                style: row.style, size: row.size, text: row.typeSize, until: condition,
+                interact: interact
+            ) { view }
         }
 
         let library = try Self.library(in: directory)

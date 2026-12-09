@@ -22,7 +22,7 @@ struct LibraryScreenScreenshots {
         game.applyReview([.centipawns(-400)], startEvaluation: .centipawns(0), depth: 20)
         let pgn = PGN(game: game, tags: [PGN.Tag("White", Controller.hand.playerName)])
         let message = localized("book.recorded", 1)
-        let rendered = await ScreenImage.write("mistake-recorded", interact: { window in
+        let rendered = await ScreenImage.write("mistake", "recorded", interact: { window in
             #expect(ScreenImage.activate(localized("library.fromStart"), in: window))
             await ScreenImage.settle()
             #expect(ScreenImage.words(in: window).contains { $0.contains(localized("noSlips.name")) })
@@ -78,7 +78,7 @@ struct LibraryScreenScreenshots {
         library.reload()
 
         let rendered = await ScreenImage.write(
-            "library-newest-five", size: CGSize(width: 390, height: 2600), interact: { window in
+            "library", "newest-five", size: CGSize(width: 390, height: 2600), interact: { window in
                 let first = ScreenImage.words(in: window)
                 for number in 3...7 {
                     #expect(first.contains { $0.contains("第\(number)盘") }, "the newest five are here")
@@ -142,7 +142,7 @@ struct LibraryScreenScreenshots {
         let pull = AutoFetch(memory: memory, fetcher: fetcher, now: { evening })
 
         let rendered = await ScreenImage.write(
-            "library-auto-fetch", size: CGSize(width: 390, height: 2600), interact: { window in
+            "library", "auto-fetch", size: CGSize(width: 390, height: 2600), interact: { window in
                 // Arrival: the scene is active and the engine settled, so today's pull runs.
                 if pull.phase == .idle {
                     await pull.pullIfDue(into: library, reviewingWith: nil)
@@ -186,7 +186,7 @@ struct LibraryScreenScreenshots {
         )
         await pull.pull(into: library, reviewingWith: nil)
 
-        let rendered = await ScreenImage.write("library-auto-fetch-failed") {
+        let rendered = await ScreenImage.write("library", "auto-fetch-failed") {
             LibraryScreen(autoFetch: pull)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -214,7 +214,7 @@ struct LibraryScreenScreenshots {
         let tempDir = tempDir()
         defer { try? FileManager.default.removeItem(at: tempDir) }
 
-        let rendered = await ScreenImage.write("library-empty") {
+        let rendered = await ScreenImage.write("library", "empty") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir)))
@@ -235,7 +235,7 @@ struct LibraryScreenScreenshots {
         let tempDir = tempDir()
         defer { try? FileManager.default.removeItem(at: tempDir) }
 
-        let rendered = await ScreenImage.write("library-leads") {
+        let rendered = await ScreenImage.write("library", "leads") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir)))
@@ -263,7 +263,7 @@ struct LibraryScreenScreenshots {
         let index = try bookOfOne(library: library, in: tempDir)
         #expect(index.daily.remaining == 1)
 
-        let rendered = await ScreenImage.write("library-daily-due") {
+        let rendered = await ScreenImage.write("library", "daily-due") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -298,7 +298,7 @@ struct LibraryScreenScreenshots {
         #expect(index.daily.remaining == 0)
         #expect(!index.book.isEmpty)
 
-        let rendered = await ScreenImage.write("library-daily-done") {
+        let rendered = await ScreenImage.write("library", "daily-done") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -321,14 +321,13 @@ struct LibraryScreenScreenshots {
         let index = try bookOfOne(library: library, in: tempDir)
 
         let rendered = await ScreenImage.write(
-            "library-small-\(type == .large ? "type" : "biggest")",
-            size: CGSize(width: 320, height: 568)
+            "library", "daily-due", file: "library-small-\(type == .large ? "type" : "biggest")",
+            size: CGSize(width: 320, height: 568), text: type
         ) {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
                 .environment(index)
-                .dynamicTypeSize(type)
         }
 
         #expect(rendered.says("开始把关"))
@@ -385,7 +384,7 @@ struct LibraryScreenScreenshots {
         index.update(from: library.entries)
         #expect(index.ladder.rows.map(\.strength) == [.elo(1400), .elo(1800), .full])
 
-        let rendered = await ScreenImage.write("library-ladder") {
+        let rendered = await ScreenImage.write("library", "ladder") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -425,7 +424,7 @@ struct LibraryScreenScreenshots {
         let index = MistakeIndex(log: PracticeLog(url: tempDir.appending(path: "p.jsonl")))
         index.update(from: library.entries)
 
-        let rendered = await ScreenImage.write("library-ladder-opened", interact: { window in
+        let rendered = await ScreenImage.write("library", "ladder-opened", interact: { window in
             #expect(ScreenImage.activate("最长连正 3", in: window))
             await ScreenImage.settle()
             let words = ScreenImage.words(in: window)
@@ -456,7 +455,7 @@ struct LibraryScreenScreenshots {
         let index = MistakeIndex(log: PracticeLog(url: tempDir.appending(path: "p.jsonl")))
         index.update(from: library.entries)
 
-        let rendered = await ScreenImage.write("library-no-ladder") {
+        let rendered = await ScreenImage.write("library", "no-ladder") {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library).environment(CollectionShelf(library: library))
@@ -477,7 +476,7 @@ struct LibraryScreenScreenshots {
         #expect(PlayerSettings.shared.lines.enqueue == 10)
         #expect(!PlayerSettings.shared.lines.noSlips, "把关 is not a standing setting")
 
-        let rendered = await ScreenImage.write("about-lines") {
+        let rendered = await ScreenImage.write("about", "lines") {
             AboutScreen()
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir)))
@@ -499,7 +498,7 @@ struct LibraryScreenScreenshots {
         #expect(PlayerSettings.shared.searchLimit == .standard)
         #expect(PositionSearches.limit == .standard, "and the kit runs on it")
 
-        let rendered = await ScreenImage.write("about-search") {
+        let rendered = await ScreenImage.write("about", "search") {
             AboutScreen()
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library(in: tempDir)).environment(CollectionShelf(library: library(in: tempDir)))
@@ -584,7 +583,7 @@ struct BookScreenshots {
 
         // In a stack, because the title is part of what this screen says and a bare view has
         // no bar to put it in.
-        let rendered = await ScreenImage.write("book-list") {
+        let rendered = await ScreenImage.write("book", "list") {
             NavigationStack {
                 BookScreen(path: .constant([]))
             }
@@ -610,7 +609,7 @@ struct BookScreenshots {
         index.update(from: library.entries)
         let mistake = try #require(index.book.mistakes.first)
 
-        let rendered = await ScreenImage.write("book-entry") {
+        let rendered = await ScreenImage.write("book", "entry") {
             NavigationStack {
                 BookEntryScreen(mistake: mistake, path: .constant([]))
             }
@@ -633,7 +632,7 @@ struct BookScreenshots {
         defer { try? FileManager.default.removeItem(at: tempDir) }
         try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
 
-        let rendered = await ScreenImage.write("book-empty") {
+        let rendered = await ScreenImage.write("book", "empty") {
             NavigationStack {
                 BookScreen(path: .constant([]))
             }

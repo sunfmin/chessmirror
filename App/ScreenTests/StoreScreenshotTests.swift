@@ -24,7 +24,7 @@ struct StoreScreenshotTests {
 
     private func shoot(store language: String, gameName: String) async throws {
         let device = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-        let name = { (shot: String) in "store-\(language)-\(device)-\(shot)" }
+        let file = { (shot: String) in "store-\(language)-\(device)-\(shot)" }
 
         let directory = URL(filePath: NSTemporaryDirectory())
             .appending(path: "chessmirror-store-\(UUID().uuidString)", directoryHint: .isDirectory)
@@ -53,7 +53,7 @@ struct StoreScreenshotTests {
         let library = GameLibrary(folder: GameFolder(url: directory))
         let index = MistakeIndex(log: PracticeLog(url: directory.appending(path: "p.jsonl")))
         index.update(from: library.entries)
-        let home = await ScreenImage.write(name("1-home")) {
+        let home = await ScreenImage.write("store", "home", file: file("1-home")) {
             LibraryScreen(autoFetch: .quiet)
                 .environment(EngineHost(ScriptedEngine([])))
                 .environment(library)
@@ -73,7 +73,8 @@ struct StoreScreenshotTests {
             let opinion = [GameScreenScreenshots.opinion(.centipawns(24), best: ("d2d4", "d4"))]
             let engine = ScriptedEngine(opinion, isEndless: true)
             let game = await ScreenImage.write(
-                name(shot), style: style, until: ScreenImage.searched(opinion), interact: ScreenImage.weighed(session)
+                "store", "game", file: file(shot), style: style, until: ScreenImage.searched(opinion),
+                interact: ScreenImage.weighed(session)
             ) {
                 NavigationStack {
                     GameScreen(session: session, path: .constant([]))

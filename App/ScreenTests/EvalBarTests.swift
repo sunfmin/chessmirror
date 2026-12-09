@@ -29,10 +29,10 @@ struct EvalBarSides {
     @Test("the bar's ends wear the colours of the board's own sides")
     func endsFollowTheBoard() async throws {
         let whiteAtBottom = try #require(
-            await shoot("eval-bar-white-at-bottom", facing: .white), "no bar in the picture"
+            await shoot("bar-white-at-bottom", facing: .white), "no bar in the picture"
         )
         let blackAtBottom = try #require(
-            await shoot("eval-bar-black-at-bottom", facing: .black), "no bar in the picture"
+            await shoot("bar-black-at-bottom", facing: .black), "no bar in the picture"
         )
 
         #expect(
@@ -56,13 +56,13 @@ struct EvalBarSides {
     // ------------------------------------------------------------------- glue
 
     /// One screen, one way up, with White three pawns to the good on it.
-    private func shoot(_ name: String, facing: PieceColour) async throws -> (left: Int, right: Int)? {
+    private func shoot(_ state: String, facing: PieceColour) async throws -> (left: Int, right: Int)? {
         var game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         game.setJudgement(Self.winning, atPly: Self.italian.count - 1)
         let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .engine])
         session.orientation = .facing(facing)
 
-        let rendered = await ScreenImage.write(name) {
+        let rendered = await ScreenImage.write("eval", state) {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }
