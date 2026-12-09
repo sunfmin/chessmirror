@@ -49,7 +49,7 @@ struct IPadLayout {
         let session = GameSession.fresh(game, engine: engine)
         let rendered = await ScreenImage.write(
             "game", "rung-hands", file: "ipad-game-\(window.name)", size: window.size,
-            until: ScreenImage.searched(opinion), interact: ScreenImage.weighed(session)
+            until: ScreenImage.searched(opinion)
         ) {
             NavigationStack { GameScreen(session: session, path: .constant([])) }
                 .environment(EngineHost(engine))
@@ -94,7 +94,7 @@ struct IPadLayout {
             defer { session.suspend() }
             let rendered = await ScreenImage.write(
                 "game", "line-\(name)", file: "ipad-line-\(name)", size: window.size,
-                until: ScreenImage.searched([opinion]), interact: ScreenImage.weighed(session)
+                until: ScreenImage.searched([opinion])
             ) {
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
                     .environment(EngineHost(engine))
