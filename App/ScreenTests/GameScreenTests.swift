@@ -92,7 +92,7 @@ struct GameScreenScreenshots {
     /// the last move answered once, deep, with that move as its best. What the move changed is
     /// weighed from there, and through the deepening script either end was read at whichever depth
     /// the shared search had got to when another reader let it go, so the figure differed between
-    /// runs (+0.0% in one, +1.3% in the next). The session weighs it as the screen opens (chessmirror#105).
+    /// runs (+0.0% in one, +1.3% in the next). The session weighs it itself as the screen opens (`OpenedGameChangeTests`).
     private static func playing() -> ScriptedEngine {
         let before = Game(startFEN: PGN.standardStartFEN, uciMoves: Array(italian.dropLast()))!
         let answer = Analysis(
@@ -124,7 +124,7 @@ struct GameScreenScreenshots {
         #expect(rendered.says("白方"))
         #expect(rendered.says("该走了"))
         #expect(rendered.says(localized("game.depth", 26)), "the deeper snapshot should have replaced the shallow one")
-        // What the last move changed is weighed as the screen opens (chessmirror#105);
+        // What the last move changed is weighed as the screen opens (`OpenedGameChangeTests`);
         // `gameInPlaySaysNothing` is the one that holds the default to silence (docs/adr/0040).
         #expect(rendered.says("优势条"), "said once, at the end of the bar that draws it")
         #expect(

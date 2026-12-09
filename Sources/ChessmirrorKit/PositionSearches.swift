@@ -246,8 +246,9 @@ public actor PositionSearches {
         // A search is cancelled only once nobody it was for is reading it (`yieldIfAbandoned`,
         // `detach`), so a reader still here joined it after it was let go: the shared search was
         // the answer it was waiting for, and it is owed one. Let go with nothing, it was a badge
-        // that never came, because nothing asks again (chessmirror#105). The search starts again
-        // for it, behind whatever the cancel made way for.
+        // that never came, because nothing asks again: a game opened under way showed no change
+        // for its last move in 5 to 31 openings of 1000 (`OpenedGameChangeTests`). The search
+        // starts again for it, behind whatever the cancel made way for.
         if cancelled, !entry.listeners.isEmpty {
             entries[key] = entry
             start(key, game: game, engine: engine, budget: budget)

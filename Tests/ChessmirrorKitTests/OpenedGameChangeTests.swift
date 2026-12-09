@@ -3,7 +3,7 @@ import Foundation
 import Testing
 import ChessmirrorKitTesting
 
-/// A game opened under way shows what its last move changed (chessmirror#105). Opening it asks
+/// A game opened under way shows what its last move changed. Opening it asks
 /// twice: `appear` retunes, which starts the badge's weighing, and the deck arriving retunes
 /// again, which cancels that weighing and starts a second that joins the first one's search.
 /// The search the first reader left must still answer the one that joined it.
