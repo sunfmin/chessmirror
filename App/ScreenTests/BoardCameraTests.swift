@@ -48,8 +48,9 @@ struct BoardCameraScreenshots {
         let game = try #require(Game(
             startFEN: PGN.standardStartFEN, uciMoves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]
         ))
+        let draft = try #require(PositionDraft(fen: game.state.fen))
         let renderer = ImageRenderer(content:
-            BoardView(pieces: game.state.pieces)
+            BoardView(pieces: draft.pieces)
                 .frame(width: size.width * 0.8, height: size.width * 0.8)
                 .rotation3DEffect(.degrees(24), axis: (x: 1, y: 0.15, z: 0.1))
                 .frame(width: size.width, height: size.height)
