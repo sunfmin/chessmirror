@@ -198,6 +198,7 @@ enum ScreenImage {
                 await interact(window)
                 await settle(sourceLocation: sourceLocation)
             }
+            await holdStill(sourceLocation: sourceLocation)
         }
 
         let image = UIGraphicsImageRenderer(bounds: window.bounds).image { context in
@@ -377,6 +378,38 @@ enum ScreenImage {
                     sourceLocation: sourceLocation)
                 return
             }
+            last = now
+        }
+    }
+
+    /// How many harvests in a row find every word where it was before the picture is taken.
+    /// Counted, not timed: on a loaded host the harvests slow down with the screen they watch.
+    static let stillHarvests = 10
+
+    /// Until nothing on the screen moves, so that a screen nobody changed draws the same picture
+    /// each run: scripts/screen-tests.sh fails a landing whose pictures changed and whose commits
+    /// do not say how.
+    ///
+    /// `settle` asks only what the screen says, which is the same all through a scroll (the
+    /// record's `scrollTo` animates whatever the transaction above it says) and for a moment before
+    /// a second answer lands (the change a move made, weighed after the search the test waited for).
+    private static func holdStill(sourceLocation: SourceLocation) async {
+        guard let window = drawing else { return }
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(10))
+        var last = elements(in: window)
+        var still = 0
+        while still < stillHarvests {
+            if clock.now >= deadline {
+                Issue.record(
+                    "the screen was still moving after 10 s; it last said: \(last.map(\.text).joined(separator: " | "))",
+                    sourceLocation: sourceLocation)
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(25))
+            window.layoutIfNeeded()
+            let now = elements(in: window)
+            still = now == last ? still + 1 : 0
             last = now
         }
     }

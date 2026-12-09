@@ -48,7 +48,8 @@ struct IPadLayout {
         let engine = ScriptedEngine(opinion, isEndless: true)
         let session = GameSession.fresh(game, engine: engine)
         let rendered = await ScreenImage.write(
-            "ipad-game-\(window.name)", size: window.size, until: ScreenImage.searched(opinion)
+            "ipad-game-\(window.name)", size: window.size, until: ScreenImage.searched(opinion),
+            interact: ScreenImage.weighed(session)
         ) {
             NavigationStack { GameScreen(session: session, path: .constant([])) }
                 .environment(EngineHost(engine))
@@ -80,11 +81,11 @@ struct IPadLayout {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let window = try #require(Self.windows.first { $0.name == "11-landscape" })
         let lines = [
-            "short": GameScreenScreenshots.opinion(.centipawns(30), best: ("d2d4", "d4")),
-            "long": GameScreenScreenshots.opinion(
+            ("short", GameScreenScreenshots.opinion(.centipawns(30), best: ("d2d4", "d4"))),
+            ("long", GameScreenScreenshots.opinion(
                 .mate(in: 5), best: ("f3g5", "Ng5"),
                 then: ["d5", "exd5", "Na5", "Bb5+", "c6", "dxc6", "bxc6", "Be2"]
-            ),
+            )),
         ]
         var boards: [String: CGRect] = [:]
         for (name, opinion) in lines {
@@ -92,7 +93,8 @@ struct IPadLayout {
             let session = GameSession.fresh(game, engine: engine)
             defer { session.suspend() }
             let rendered = await ScreenImage.write(
-                "ipad-line-\(name)", size: window.size, until: ScreenImage.searched([opinion])
+                "ipad-line-\(name)", size: window.size, until: ScreenImage.searched([opinion]),
+                interact: ScreenImage.weighed(session)
             ) {
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
                     .environment(EngineHost(engine))

@@ -204,9 +204,10 @@ struct ScreenMatrix {
         let name = "matrix-\(screen.rawValue)-\(row.testDescription)"
 
         func shoot(
-            _ view: some View, until condition: ([String]) -> Bool = { _ in true }
+            _ view: some View, until condition: ([String]) -> Bool = { _ in true },
+            interact: ((UIWindow) async -> Void)? = nil
         ) async -> ScreenImage.Rendered {
-            await ScreenImage.write(name, style: row.style, size: row.size, until: condition) {
+            await ScreenImage.write(name, style: row.style, size: row.size, until: condition, interact: interact) {
                 view.dynamicTypeSize(row.typeSize)
             }
         }
@@ -238,7 +239,7 @@ struct ScreenMatrix {
             return await shoot(
                 NavigationStack { GameScreen(session: session, path: .constant([])) }
                     .environment(EngineHost(engine)).environment(library).environment(shelf),
-                until: ScreenImage.searched(opinion))
+                until: ScreenImage.searched(opinion), interact: ScreenImage.weighed(session))
         case .drill:
             let game = try #require(Game(startFEN: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1"))
             let position = try #require(PositionKey(fen: game.state.fen))

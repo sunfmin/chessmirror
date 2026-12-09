@@ -68,7 +68,9 @@ and write PNGs
 under `App/out/`, to look at as well as assert on; the script hands them, with the manifest
 the tests write beside them, to `lightbox add` when it is on the PATH. `lightbox.flows.json`
 declares the app's main flows, each step one of those pictures by screen and state; a picture
-renamed is renamed there too. From the repository root:
+renamed is renamed there too. A screen state that changed visibly with no commit's
+`Screen-Change:` trailer saying how fails the run, which names it and how to add one.
+From the repository root:
 
 ```bash
 factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh

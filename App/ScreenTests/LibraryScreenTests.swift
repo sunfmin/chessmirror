@@ -55,7 +55,8 @@ struct LibraryScreenScreenshots {
                 PGN(
                     game: played, seats: [.white: .hand, .black: .engine], origin: .fresh,
                     lines: JudgementLines(noSlips: true),
-                    carrying: [PGN.Tag(PGN.Tags.name, "第\(number)盘")]
+                    // A date of its own, or each row says the day the picture was drawn.
+                    carrying: [PGN.Tag(PGN.Tags.name, "第\(number)盘"), PGN.Tag(PGN.Tags.date, "2026.09.28")]
                 ),
                 to: directory.appending(path: "played-\(number).pgn")
             ))
@@ -134,7 +135,11 @@ struct LibraryScreenScreenshots {
             first.absoluteString: .success(lichessGame("morning1", against: "晨间对手", at: "09:00:00")),
             second.absoluteString: .success(lichessGame("evening1", against: "晚间对手", at: "20:00:00")),
         ])
-        let pull = AutoFetch(memory: memory, fetcher: fetcher)
+        // The line says when the pull was, so the clock stands still: the picture is the same
+        // whenever it is drawn.
+        let evening = try #require(Calendar.current.date(
+            from: DateComponents(year: 2026, month: 9, day: 28, hour: 20, minute: 30)))
+        let pull = AutoFetch(memory: memory, fetcher: fetcher, now: { evening })
 
         let rendered = await ScreenImage.write(
             "library-auto-fetch", size: CGSize(width: 390, height: 2600), interact: { window in
