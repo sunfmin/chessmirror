@@ -1,0 +1,7 @@
+{
+  "tree": "3527e8e481f9ab242ab09c27058e36997ac2673d+d1fba762150c532c",
+  "picker": "codex:01a25977-3f7e-73f3-9843-6a8dea1fff6f:default",
+  "author": "claude-code:0f7f264e-4502-55bd-97eb-3e7ae9353b68:opus",
+  "none": "The mutant abandons queued searches with active listeners, so the new test would fail when the last-move change never appears.",
+  "added_lines": 12
+}
