@@ -76,6 +76,14 @@
       "commits_90d": 6,
       "commits_total": 6,
       "reason": "Already deep: one value read off a Game, its 判决线 and the player's sides answers every question the record strip asks (slips, place/wrongs/lead, rows of ready-drawn Cells, tiles) behind init and moved(to:); the screen only paints. Its 6 commits are that deepening itself (out of GameSession 9004dc3, cells and tiles 4ada6ff, rows ecfdc10, Enrolment as the mark 864b1eb); splitting captions or tiles out would put the slipByPosition walk and the 判决线 in two places."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/PositionSearches.swift",
+      "prod_lines": 197,
+      "commits_90d": 7,
+      "commits_total": 7,
+      "reason": "Deep: one call, analyse(_:using:budget:playing:), hides one shared search per position, the queue of one search at a time, yielding an abandoned search, the deeper 复判 pass and when it commits, the spent rule for the opponent (adr 0049) and the store on disk. Its churn is concurrency fixes inside that seam (chessmirror#10, #105, the opponent replaying), each held by a test through analyse; splitting the queue from the store would expose Entry and its listeners to two owners."
     }
   ],
   "kept_spans": [
