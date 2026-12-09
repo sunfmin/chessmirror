@@ -79,6 +79,15 @@
       "function": "$s14ChessmirrorKit6SpeechO3Box33_236EC6394F81BBC359E1267A90A5C819LLC6chosenAA8LanguageOSgvg",
       "hash": "31729287199db6fb",
       "reason": "Speech.chosen is the process-wide language PlayerSettings.install() sets on the app's way up; the kit's tests deliberately never move it (PlayerSettingsTests, Speaking: only serialized drawing suites set it), since a parallel test reading words would see it change under it. The app's ScreenMatrixTests set it per row and assert each screen says its own word in that language; slimfit's swift suite does not measure them."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/SharedInbox.swift",
+      "start": 30,
+      "end": 39,
+      "function": "$s14ChessmirrorKit11SharedInboxV6sharedACSgvgZ",
+      "hash": "5bbfb6cc87ff8017",
+      "reason": "SharedInbox.shared answers only from the app group's container, which exists for a process entitled to group.com.sunfmin.chessmirror (the app and its share extension): on the host it is nil or a real folder in the user's Group Containers. What it decides is the real host's; the inbox's behaviour is held through init(url:) on a temporary folder in SharedInboxTests."
     }
   ],
   "measured": {
