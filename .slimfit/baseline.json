@@ -84,6 +84,14 @@
       "commits_90d": 7,
       "commits_total": 7,
       "reason": "Deep: one call, analyse(_:using:budget:playing:), hides one shared search per position, the queue of one search at a time, yielding an abandoned search, the deeper 复判 pass and when it commits, the spent rule for the opponent (adr 0049) and the store on disk. Its churn is concurrency fixes inside that seam (chessmirror#10, #105, the opponent replaying), each held by a test through analyse; splitting the queue from the store would expose Entry and its listeners to two owners."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameSession+Clock.swift",
+      "prod_lines": 267,
+      "commits_90d": 5,
+      "commits_total": 5,
+      "reason": "Kept as an extension of GameSession on purpose, as its header records: the search clock's drivers (retune, the probe, the asked move, the hold, moveNow, suspend) reach into activity, finder, viewed and commit, so a standalone EngineClock would be the session's guts behind a thin name. The seam is retune() with one searchTask ended only through stopSearching; the churn was the split into Landing/Clock/Walk (6993d3c) and drops of forwarders (26fdcbd, 1f02d6f), i.e. already the deepening."
     }
   ],
   "kept_spans": [
