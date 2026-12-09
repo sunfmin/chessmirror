@@ -180,6 +180,24 @@ func favouritesIsFixed() throws {
     #expect(shelf.names == [PlayerCollection.favouritesName])
 }
 
+@Test(
+    "a 自动集 is named for its card, 喜爱 in the app's language, any other set as the player wrote it",
+    .speaking(.chinese)
+)
+func setsAreNamed() {
+    #expect(CollectionKind.found(.mate).isFound)
+    #expect(!CollectionKind.found(.mate).isFavourites)
+    #expect(CollectionKind.found(.mate).title == "杀招")
+
+    #expect(!CollectionKind.favourites.isFound)
+    #expect(CollectionKind.favourites.isFavourites)
+    #expect(CollectionKind.favourites.title == "喜爱", "not the file's name, Favourites")
+
+    #expect(!CollectionKind.player("残局").isFound)
+    #expect(!CollectionKind.player("残局").isFavourites)
+    #expect(CollectionKind.player("残局").title == "残局")
+}
+
 @MainActor
 @Test("a position can be in several sets, and the sets are files that outlive the shelf")
 func positionsLiveInSeveralSetsOnDisk() throws {
