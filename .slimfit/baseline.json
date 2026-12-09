@@ -68,6 +68,14 @@
       "commits_90d": 11,
       "commits_total": 11,
       "reason": "Deep since its last deepening (a27f476, d9401b4, b73cb65): follow, practise, dismiss/takeOut/restore in, and the faces book, daily, found, ladder and wrongByGame out of one cached walk of the library and the log. What each face means lives in its own module (MistakeBook, Daily, Ladder, FoundShots, PracticeDay); the index holds only the cache, the freshness and the rebuild. The churn was those faces arriving and that deepening; splitting the cache from the faces would give every screen the freshness rule back."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/RecordReading.swift",
+      "prod_lines": 233,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Already deep: one value read off a Game, its 判决线 and the player's sides answers every question the record strip asks (slips, place/wrongs/lead, rows of ready-drawn Cells, tiles) behind init and moved(to:); the screen only paints. Its 6 commits are that deepening itself (out of GameSession 9004dc3, cells and tiles 4ada6ff, rows ecfdc10, Enrolment as the mark 864b1eb); splitting captions or tiles out would put the slipByPosition walk and the 判决线 in two places."
     }
   ],
   "kept_spans": [
