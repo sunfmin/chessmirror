@@ -88,6 +88,24 @@ struct GameScreenScreenshots {
         ),
     ]
 
+    /// The engine the pictures of the Italian are drawn on: `searching`, and the position before
+    /// the last move answered once, deep, with that move as its best. What the move changed is
+    /// weighed from there, and through the deepening script either end was read at whichever depth
+    /// the shared search had got to when another reader let it go, so the figure differed between
+    /// runs (+0.0% in one, +1.3% in the next). Goes with `ScreenImage.weighed`.
+    private static func playing() -> ScriptedEngine {
+        let before = Game(startFEN: PGN.standardStartFEN, uciMoves: Array(italian.dropLast()))!
+        let answer = Analysis(
+            depth: 26,
+            selectiveDepth: 34,
+            lines: [Line(score: .centipawns(38), uciMoves: ["g8f6", "d2d4"], san: ["Nf6", "d4"])],
+            nodes: 63_400_000,
+            nodesPerSecond: 2_480_000,
+            timeMilliseconds: 25_600
+        )
+        return ScriptedEngine(searching, isEndless: true, byPosition: [before.state.fen: answer])
+    }
+
     /// A game under way against the engine. The engine's opinion of the position is not on the
     /// screen — there is no switch for it (docs/adr/0040) — but the search of the position is,
     /// as the depth it has got to.
@@ -98,17 +116,16 @@ struct GameScreenScreenshots {
             game, controllers: [.white: .hand, .black: .engine]
         )
 
-        let rendered = await ScreenImage.write("game", "in-play", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "in-play", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         // Whose move it is, said in that side's own bar, and how far the engine has looked.
         #expect(rendered.says("白方"))
         #expect(rendered.says("该走了"))
         #expect(rendered.says(localized("game.depth", 26)), "the deeper snapshot should have replaced the shallow one")
-        // Whether the bar carries a number here turns on which of the dealt card and the board's own
-        // search asked first, so the picture is not held to either; `gameInPlaySaysNothing` is the
-        // one that holds the default to silence (docs/adr/0040).
+        // What the last move changed is weighed before the picture (`ScreenImage.weighed`);
+        // `gameInPlaySaysNothing` is the one that holds the default to silence (docs/adr/0040).
         #expect(rendered.says("优势条"), "said once, at the end of the bar that draws it")
         #expect(
             !rendered.says("搜索深度"),
@@ -175,7 +192,7 @@ struct GameScreenScreenshots {
             game, shaky: [Square("c6")!, Square("f6")!, Square("c5")!]
         )
 
-        let rendered = await ScreenImage.write("game", "recognised", until: ScreenImage.searched(Self.searching)) {
+        let rendered = await ScreenImage.write("game", "recognised", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
             screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
         }
 
@@ -202,8 +219,8 @@ struct GameScreenScreenshots {
         )
         let session = try #require(GameSession.opened(entry).session)
 
-        let rendered = await ScreenImage.write("game", "reopened", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "reopened", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         #expect(session.cursor == 0, "a reopened game opens at the position it began in")
@@ -257,8 +274,8 @@ struct GameScreenScreenshots {
             game, controllers: [.white: .hand, .black: .engine]
         )
 
-        let rendered = await ScreenImage.write("game", "search-spent", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "search-spent", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         #expect(!session.isSearching, "the search stopped on its own rather than running on")
@@ -306,8 +323,8 @@ struct GameScreenScreenshots {
             game, controllers: [.white: .hand, .black: .engine]
         )
 
-        let rendered = await ScreenImage.write("game", "in-play", file: "game-in-play-dark", style: .dark, until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "in-play", file: "game-in-play-dark", style: .dark, until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         #expect(rendered.says("白方"))
@@ -330,7 +347,7 @@ struct GameScreenScreenshots {
         // And stand one back from it, so the record is drawn with a past to walk back into.
         session.step(by: -1)
 
-        let rendered = await ScreenImage.write("game", "replayed", until: ScreenImage.searched(Self.searching)) {
+        let rendered = await ScreenImage.write("game", "replayed", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
             screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
         }
 
@@ -396,8 +413,8 @@ struct GameScreenScreenshots {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let session = GameSession.fresh(game)
 
-        let rendered = await ScreenImage.write("game", "practising", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "practising", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         #expect(!rendered.says("练习"))
@@ -415,11 +432,12 @@ struct GameScreenScreenshots {
     @Test("an opened finding names the depth reached by its completed probe")
     func aSearchingCardNamesItsDepth() async throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
-        let engine = ScriptedEngine(Self.searching, isEndless: true)
+        let engine = Self.playing()
         let session = GameSession.fresh(game)
         session.attach(engine: engine, library: nil)
         let rendered = await ScreenImage.write("game", "card-searching", until: ScreenImage.searched(Self.searching), interact: { window in
             #expect(ScreenImage.activate(localized("discovery.view"), in: window))
+            await session.measureLatestMoveChange()
         }) {
             screen(session, engine: engine)
         }
@@ -625,8 +643,8 @@ struct GameScreenScreenshots {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .engine])
 
-        let rendered = await ScreenImage.write("game", "in-play-silent", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "in-play-silent", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         // Not one number, not one line, not one of the engine's candidates.
@@ -703,8 +721,8 @@ struct GameScreenScreenshots {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .engine])
 
-        let rendered = await ScreenImage.write("game", "in-play", file: "game-in-french", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "in-play", file: "game-in-french", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
 
         #expect(rendered.says("Au trait"))
@@ -981,8 +999,8 @@ struct GameScreenScreenshots {
     func noTallyWithoutNoSlips() async throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let session = GameSession.fresh(game, controllers: [.white: .hand, .black: .engine])
-        let rendered = await ScreenImage.write("game", "no-tally", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "no-tally", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
         #expect(!rendered.says("连正"))
     }
@@ -997,8 +1015,8 @@ struct GameScreenScreenshots {
         let bound = GameSession.fresh(
             game, controllers: [.white: .hand, .black: .engine], strength: .elo(1800)
         )
-        let rendered = await ScreenImage.write("game", "rung-1800", until: ScreenImage.searched(Self.searching)) {
-            screen(bound, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "rung-1800", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(bound)) {
+            screen(bound, engine: Self.playing())
         }
         // What the name says at each rung is the kit's (StrengthTests); this is that the bar
         // says it, and says what the number is.
@@ -1028,8 +1046,8 @@ struct GameScreenScreenshots {
     func aHandHasNoRung() async throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: Self.italian))
         let session = GameSession.fresh(game)
-        let rendered = await ScreenImage.write("game", "rung-hands", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "rung-hands", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
         #expect(!rendered.says("Stockfish 19"))
         #expect(!rendered.says("棋力"))
@@ -1049,8 +1067,8 @@ struct GameScreenScreenshots {
         let session = try #require(GameSession.opened(entry, strength: .elo(1400)).session)
         #expect(session.strength == .elo(2000))
 
-        let rendered = await ScreenImage.write("game", "reopened-rung", until: ScreenImage.searched(Self.searching)) {
-            screen(session, engine: ScriptedEngine(Self.searching, isEndless: true))
+        let rendered = await ScreenImage.write("game", "reopened-rung", until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
+            screen(session, engine: Self.playing())
         }
         #expect(rendered.says("Stockfish 19 · 2000"))
     }
@@ -1261,7 +1279,7 @@ struct BoardStandsStill {
     // ------------------------------------------------------------------- glue
 
     private func shoot(_ state: String, _ session: GameSession) async -> ScreenImage.Rendered {
-        await ScreenImage.write("game", state, until: ScreenImage.searched(Self.searching)) {
+        await ScreenImage.write("game", state, until: ScreenImage.searched(Self.searching), interact: ScreenImage.weighed(session)) {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }
@@ -1323,5 +1341,14 @@ extension ScreenImage {
     static func searched(_ snapshots: [Analysis]) -> ([String]) -> Bool {
         let depth = localized("game.depth", snapshots.map(\.depth).max() ?? 0)
         return { words in words.contains { $0.contains(depth) } }
+    }
+
+    /// The `interact` of a picture of a game under way: the last move weighed, so the change it made
+    /// is always on the strip. The session asks for it as the screen appears, and asks again as the
+    /// deck is dealt; the second ask is sometimes lost with the first one's search, so a picture that
+    /// left it to the session had the figure in one run and not in the next. Not for an engine
+    /// scripted never to finish (`isEndless` on a budget of time alone), which this would wait on.
+    static func weighed(_ session: GameSession) -> (UIWindow) async -> Void {
+        { _ in await session.measureLatestMoveChange() }
     }
 }

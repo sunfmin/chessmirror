@@ -62,6 +62,9 @@ echo "screen-tests: leased $udid in $(($(date +%s) - leased_at))s"
 # picture's screen, state and variants), so the batch's page groups them by screen and state
 # (`lightbox add --help`). Without lightbox on the PATH, or when it refuses, one line says so and
 # the run goes on, its exit code unchanged. Its whole answer is kept in $out/lightbox.json.
+# The screen states it names as changed with no commit saying how are left in $undescribed, which
+# fails the run at its end; an older lightbox's answer names none.
+undescribed=
 keep_pictures() {
     [ -d App/out ] || return 0
     if ! command -v lightbox > /dev/null 2>&1; then
@@ -73,6 +76,7 @@ keep_pictures() {
             + ([.images[].outcome] | group_by(.) | map("\(length) \(.[0])") | join(", "))' \
             "$out/lightbox.json" 2>/dev/null ||
             echo "screen-tests: lightbox added App/out/; its answer is in $out/lightbox.json"
+        undescribed=$(jq -r '.undescribed[]?' "$out/lightbox.json" 2>/dev/null) || undescribed=
     else
         echo "screen-tests: lightbox did not keep App/out/: $(cat "$out/lightbox.err" "$out/lightbox.json" | tr '\n' ' ' | head -c 300)"
     fi
@@ -127,5 +131,16 @@ if [ "$rc" -ne 0 ]; then
         grep -E 'error:|BUILD FAILED|TEST FAILED|Testing failed' "$log" | head -40 >&2
     fi
     echo "screen-tests: failed (exit $rc); full log: $log" >&2
+fi
+if [ -n "$undescribed" ]; then
+    {
+        echo "screen-tests: failed: these screens changed, and no commit says what a person sees differ:"
+        printf '%s\n' "$undescribed" | sed 's/^/  /'
+        echo "screen-tests: the pictures are in lightbox. Commit a trailer for each, then run again"
+        echo "  (git commit --allow-empty when the change is committed already):"
+        echo "    Screen-Change: <screen>/<state>: <text>"
+        echo "  How a text is written: lightbox add --help. A change you did not mean: undo it."
+    } >&2
+    [ "$rc" -ne 0 ] || rc=1
 fi
 exit "$rc"
