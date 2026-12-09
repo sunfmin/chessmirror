@@ -70,6 +70,17 @@
       "reason": "Deep since its last deepening (a27f476, d9401b4, b73cb65): follow, practise, dismiss/takeOut/restore in, and the faces book, daily, found, ladder and wrongByGame out of one cached walk of the library and the log. What each face means lives in its own module (MistakeBook, Daily, Ladder, FoundShots, PracticeDay); the index holds only the cache, the freshness and the rebuild. The churn was those faces arriving and that deepening; splitting the cache from the faces would give every screen the freshness rule back."
     }
   ],
+  "kept_spans": [
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Localization.swift",
+      "start": 155,
+      "end": 165,
+      "function": "$s14ChessmirrorKit6SpeechO3Box33_236EC6394F81BBC359E1267A90A5C819LLC6chosenAA8LanguageOSgvg",
+      "hash": "31729287199db6fb",
+      "reason": "Speech.chosen is the process-wide language PlayerSettings.install() sets on the app's way up; the kit's tests deliberately never move it (PlayerSettingsTests, Speaking: only serialized drawing suites set it), since a parallel test reading words would see it change under it. The app's ScreenMatrixTests set it per row and assert each screen says its own word in that language; slimfit's swift suite does not measure them."
+    }
+  ],
   "measured": {
     "swift": {
       "uncovered_lines": 403,
