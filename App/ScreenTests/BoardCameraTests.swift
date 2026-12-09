@@ -26,7 +26,7 @@ struct BoardCameraWithoutDevice {
 @Suite(.serialized, .drawing(in: .chinese))
 struct BoardCameraScreenshots {
     /// A phone with two lenses and a board in front of them: a picture under the preview's own
-    /// layers, and the board's corners where the viewfinder would have found them.
+    /// layers. Sendable as the camera is, and what it adds is one image that never changes.
     nonisolated private final class PicturedCamera: BoardCamera, @unchecked Sendable {
         let feed: CGImage
 
