@@ -1,0 +1,8 @@
+{
+  "kind": "lightbox.excuses",
+  "version": 1,
+  "no_flow": [
+    { "screen": "harness", "reason": "the screen tests' harness drawing views of its own to test itself; no screen of the app" },
+    { "screen": "store", "reason": "the App Store page's pictures of the first screen and a game, which the flows show as library and game" }
+  ]
+}

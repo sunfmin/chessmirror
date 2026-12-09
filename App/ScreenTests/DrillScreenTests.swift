@@ -26,7 +26,7 @@ struct DrillScreenshots {
         // 练习日志's `hints` counts (docs/adr/0047). The screen below is that cell — the drill
         // forces the switch on, and the 杀 card is on it, open and counted.
         #expect(drill.lines.noSlips)
-        let rendered = await ScreenImage.write("drill-mate-answer", interact: { window in
+        let rendered = await ScreenImage.write("drill", "mate-answer", interact: { window in
             #expect(drill.hintsOpened == 0)
             #expect(!ScreenImage.words(in: window).contains("Rd8#"))
             #expect(ScreenImage.words(in: window).contains { $0.contains(localized("discovery.mateFound")) })
@@ -106,7 +106,7 @@ struct DrillScreenshots {
         let (drill, _, log, _) = try drill(playing: nil, before: 0, after: 0, wanting: "Nc6")
         defer { try? FileManager.default.removeItem(at: log.url) }
 
-        let rendered = await ScreenImage.write("drill-asking", interact: { window in
+        let rendered = await ScreenImage.write("drill", "asking", interact: { window in
             #expect(ScreenImage.activate(localized("game.flip"), in: window))
             await ScreenImage.settle()
             #expect(ScreenImage.activate(localized("game.flip"), in: window))
@@ -147,7 +147,7 @@ struct DrillScreenshots {
         session.play(try #require(move))
         await session.settled()
 
-        let rendered = await ScreenImage.write("drill-settled") {
+        let rendered = await ScreenImage.write("drill", "settled") {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }
@@ -177,6 +177,55 @@ struct DrillScreenshots {
         #expect(session.dealsCards, "and practice keeps its cards under 把关")
     }
 
+    /// Today's queue with another question in it: the verdict offers that one, not the way out.
+    @Test("a judged attempt offers the next question while today has one")
+    func theNextQuestionIsOffered() async throws {
+        let directory = URL(filePath: NSTemporaryDirectory())
+            .appending(path: "chessmirror-drill-next-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // Two games lost at two positions: after 2. Nf3, which is the one practised, and after 1. d4.
+        for (name, ucis) in [("monday", ["e2e4", "e7e5", "g1f3", "d8h4"]), ("tuesday", ["d2d4", "g7g5"])] {
+            var game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: ucis))
+            game.applyReview(
+                Array(repeating: Score.centipawns(20), count: ucis.count - 1) + [.centipawns(420)],
+                startEvaluation: .centipawns(20), depth: 16
+            )
+            let tags = [PGN.Tag("White", Controller.hand.playerName), PGN.Tag("Black", Controller.hand.playerName)]
+            try PGN(game: game, tags: tags).text
+                .write(to: directory.appending(path: "\(name).pgn"), atomically: true, encoding: .utf8)
+        }
+        let library = GameLibrary(folder: GameFolder(url: directory))
+        let (_, move, log, engine) = try drill(playing: "Qh4", before: 0, after: 133, wanting: "Nc6")
+        defer { try? FileManager.default.removeItem(at: log.url) }
+        let index = MistakeIndex(log: log)
+        index.update(from: library.entries)
+        #expect(index.daily.remaining == 2)
+
+        let drill = try #require(index.practise(position, engine: engine, source: .daily))
+        let session = GameSession.practising(drill, engine: engine)
+        defer { session.suspend() }
+        session.play(try #require(move))
+        await session.settled()
+        let next = try #require(index.practiceDay.next(after: position), "the other game's position")
+
+        var asked: PositionKey?
+        let rendered = await ScreenImage.write("drill", "next", interact: { window in
+            #expect(ScreenImage.activate(localized("drill.next"), in: window))
+        }) {
+            NavigationStack {
+                GameScreen(session: session, path: .constant([]), practiceNext: { asked = next })
+            }
+            .environment(EngineHost(engine))
+            .environment(library).environment(CollectionShelf(library: library))
+            .environment(index)
+        }
+        #expect(rendered.says(localized("drill.dropped")))
+        #expect(rendered.says("下一题"))
+        #expect(!rendered.says(localized("drill.leave")), "the way out waits for the last one")
+        #expect(asked == next && next != position)
+    }
+
     @Test("a move that holds is told so too, and is not argued with")
     func aPassIsAlsoToldSomething() async throws {
         let (drill, move, log, engine) = try drill(
@@ -189,7 +238,7 @@ struct DrillScreenshots {
         await session.settled()
         #expect(session.game.plies.count == 1, "an answer that holds stands")
 
-        let rendered = await ScreenImage.write("drill-passed") {
+        let rendered = await ScreenImage.write("drill", "passed") {
             NavigationStack {
                 GameScreen(session: session, path: .constant([]))
             }

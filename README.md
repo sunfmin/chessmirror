@@ -67,8 +67,9 @@ The screen tests render the real SwiftUI screens on a simulator leased from agen
 and write PNGs
 under `App/out/`, to look at as well as assert on; the script hands them, with the manifest
 the tests write beside them, to `lightbox add` when it is on the PATH. `lightbox.flows.json`
-declares the app's main flows, each step one of those pictures by screen and state; a picture
-renamed is renamed there too. From the repository root:
+declares the app's main flows, each step one of those pictures by screen and state; a state
+renamed in its test is renamed there too. `lightbox.excuses.json` says which screens are in no
+flow, and why (`lightbox help flows`). From the repository root:
 
 ```bash
 factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh

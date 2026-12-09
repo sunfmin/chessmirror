@@ -1,13 +1,14 @@
 {
   "kind": "lightbox.flows",
   "version": 1,
+  "language": "zh-Hans",
   "flows": [
     {
       "name": "下一局把关",
       "description": "错招站不住，退回重走，看连正能走多长",
       "steps": [
         {"name": "开始把关", "description": "首页第一个按钮", "screen": "library", "state": "leads"},
-        {"name": "开局", "description": "把关开着，连正从 0 数起", "screen": "no-slips", "state": "zh-Hans"},
+        {"name": "开局", "description": "把关开着，连正从 0 数起", "screen": "no-slips", "state": "started"},
         {"name": "试招退回", "description": "掉幅到了记录线，退回重走；开了练反击，先替对手找应招", "screen": "no-slips", "state": "opponent-reply"},
         {"name": "正着站住", "description": "换一手站住了，连正加一，试招留在棋谱下面", "screen": "no-slips", "state": "cost-history"},
         {"name": "看应招", "description": "点试招，棋盘上画出对手的应招", "screen": "no-slips", "state": "returned-reply"},
@@ -85,7 +86,7 @@
       "description": "两个人隔着一台手机下棋",
       "steps": [
         {"name": "新对局", "description": "从开局摆起，两边都是手动", "screen": "game", "state": "opens-fresh"},
-        {"name": "面对面", "description": "上方棋子转过去，朝着对面的人", "screen": "face-to-face", "state": "440"},
+        {"name": "面对面", "description": "上方棋子转过去，朝着对面的人", "screen": "face-to-face", "state": "on"},
         {"name": "将杀", "description": "对局结束，说谁赢了", "screen": "game", "state": "mated"}
       ]
     },
@@ -95,7 +96,7 @@
       "steps": [
         {"name": "牌堆", "description": "发现了杀招和战术，都合着", "screen": "deck", "state": "01-mate"},
         {"name": "打开杀招", "description": "几步杀、怎么走，棋盘上画出来", "screen": "mate", "state": "opened"},
-        {"name": "只有战术", "description": "另一个局面，牌堆里只有战术", "screen": "tactics", "state": "zh-Hans"},
+        {"name": "只有战术", "description": "另一个局面，牌堆里只有战术", "screen": "tactics", "state": "found"},
         {"name": "打开战术", "description": "说赢什么子，棋盘上画出来", "screen": "game", "state": "tactics-finder"}
       ]
     },
@@ -115,7 +116,7 @@
       "steps": [
         {"name": "首页的杀招", "description": "说自动集里有几个局面", "screen": "collections", "state": "first-screen"},
         {"name": "杀招", "description": "自己棋局里找到的藏局", "screen": "collection", "state": "mate"},
-        {"name": "该你走", "description": "牌堆合着，先自己找", "screen": "matrix", "state": "drill-zh-Hans"},
+        {"name": "该你走", "description": "只给局面，先自己找", "screen": "drill", "state": "mate-asking"},
         {"name": "打开答案", "description": "找不到就打开杀招看", "screen": "drill", "state": "mate-answer"}
       ]
     },
@@ -126,7 +127,7 @@
         {"name": "首页的拍棋盘", "description": "也可以从旁边的菜单选图片", "screen": "library", "state": "leads"},
         {"name": "对准棋盘", "description": "相机取景，拍一张", "screen": "camera", "state": "aiming"},
         {"name": "认出的局面", "description": "没把握的格子圈出来", "screen": "game", "state": "recognised"},
-        {"name": "改棋子", "description": "认错的拿走、摆对，再开始新对局", "screen": "matrix", "state": "editor-zh-Hans"}
+        {"name": "改棋子", "description": "认错的拿走、摆对，再开始新对局", "screen": "editor", "state": "start-position"}
       ]
     },
     {

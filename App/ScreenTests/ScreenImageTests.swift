@@ -1,3 +1,4 @@
+import ChessmirrorKitTesting
 import SwiftUI
 import Testing
 import UIKit
@@ -5,7 +6,7 @@ import UIKit
 /// The harness held to what makes it worth trusting: a screen it cannot hear fails, and the words
 /// it hands back say where they were drawn.
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .drawing(in: .english))
 struct ScreenImageTests {
     /// With nothing listening SwiftUI builds no accessibility tree, and a harness that handed back
     /// that silence would pass every `#expect(!rendered.says(…))` in the suite. A tree SwiftUI has
@@ -20,7 +21,7 @@ struct ScreenImageTests {
         #expect(!ScreenImage.isListening, "and it can be put off")
 
         await withKnownIssue("the harness hears nothing and says so") {
-            _ = await ScreenImage.write("harness-switched-off", size: CGSize(width: 300, height: 200)) {
+            _ = await ScreenImage.write("harness", "switched-off", size: CGSize(width: 300, height: 200)) {
                 Text("Something to say")
             }
         } matching: { issue in
@@ -33,7 +34,7 @@ struct ScreenImageTests {
     @Test("a screen that says nothing fails rather than passes")
     func silenceFails() async {
         await withKnownIssue("an empty screen is a failure, not a pass") {
-            _ = await ScreenImage.write("harness-silent", size: CGSize(width: 300, height: 200)) {
+            _ = await ScreenImage.write("harness", "silent", size: CGSize(width: 300, height: 200)) {
                 Color.clear
             }
         } matching: { issue in
@@ -44,7 +45,7 @@ struct ScreenImageTests {
     @Test("a screen that never settles fails, saying what it last said")
     func neverSettlingFails() async {
         await withKnownIssue("the wait is bounded") {
-            _ = await ScreenImage.write("harness-unsettled", size: CGSize(width: 300, height: 200), interact: { _ in
+            _ = await ScreenImage.write("harness", "unsettled", size: CGSize(width: 300, height: 200), interact: { _ in
                 await ScreenImage.settle(until: { $0.contains("never") })
             }) {
                 Text("always")
@@ -58,7 +59,7 @@ struct ScreenImageTests {
     @Test("each word comes back with its frame in window points")
     func framesAreInWindowPoints() async throws {
         let size = CGSize(width: 300, height: 400)
-        let rendered = await ScreenImage.write("harness-frames", size: size) {
+        let rendered = await ScreenImage.write("harness", "frames", size: size) {
             VStack(spacing: 0) {
                 Spacer().frame(height: 100)
                 Button {} label: { Text("Press").frame(width: 120, height: 50) }
@@ -79,7 +80,7 @@ struct ScreenImageTests {
     /// so it is held to its row. A small button beside a row's text is pressed only where it is.
     @Test("a control that is its list row's content is held to the row, and nothing else is")
     func rowContentIsHeldToItsRow() async throws {
-        let rendered = await ScreenImage.write("harness-list-row", size: CGSize(width: 390, height: 400)) {
+        let rendered = await ScreenImage.write("harness", "list-row", size: CGSize(width: 390, height: 400)) {
             List {
                 Picker("Pick", selection: .constant(1)) {
                     Text("One").tag(1)
@@ -104,31 +105,31 @@ struct ScreenImageTests {
                 "and a small one is still a breach: \(breaches)")
     }
 
-    /// lightbox groups the pictures by what the manifest says each shows, and the manifest says
-    /// it from the picture's name and how it was drawn: the screen a name's first word (or a
-    /// screen of more than one), its state the rest, the variants the drawing's own.
-    @Test("a picture's name and drawing are its manifest entry")
+    /// lightbox groups the pictures by what the manifest says each shows: the screen and the state
+    /// as the test names them, whatever the file is called, and every way it was drawn a variant.
+    @Test("a picture's entry is what its test says and how it was drawn", .drawing(in: .german))
     func pictureEntry() async throws {
-        let plain = ScreenImage.Picture(name: "library-auto-fetch-failed", style: .light, size: CGSize(width: 402, height: 874))
-        #expect(plain.path == "library-auto-fetch-failed.png")
-        #expect(plain.screen == "library")
-        #expect(plain.state == "auto-fetch-failed")
-        #expect(plain.variants == ["appearance": "light", "size": "402x874"])
-
-        let long = ScreenImage.Picture(name: "no-slips-toggle-off", style: .dark, size: CGSize(width: 320, height: 568))
-        #expect(long.screen == "no-slips")
-        #expect(long.state == "toggle-off")
-        #expect(long.variants == ["appearance": "dark", "size": "320x568"])
-
-        #expect(ScreenImage.Picture(name: "unfolded", style: .light, size: .zero).state == "default")
-
-        let drawn = await ScreenImage.write("harness-manifest", size: CGSize(width: 300, height: 200)) {
-            Text("Kept")
+        func entry(_ drawn: ScreenImage.Rendered) throws -> ScreenImage.Manifest.Entry? {
+            let manifest = try JSONDecoder().decode(
+                ScreenImage.Manifest.self, from: Data(contentsOf: ScreenImage.Manifest.file))
+            #expect(manifest.kind == "lightbox.manifest")
+            return manifest.images[drawn.url.lastPathComponent]
         }
-        let manifest = try JSONDecoder().decode(
-            ScreenImage.Manifest.self, from: Data(contentsOf: ScreenImage.Manifest.file))
-        #expect(manifest.kind == "lightbox.manifest")
-        #expect(manifest.images[drawn.url.lastPathComponent]
-                == .init(screen: "harness", state: "manifest", variants: ["appearance": "light", "size": "300x200"]))
+        let size = CGSize(width: 300, height: 200)
+        let plain = await ScreenImage.write("harness", "manifest", size: size) { Text("Kept") }
+        #expect(plain.url.lastPathComponent == "harness-manifest.png")
+        #expect(try entry(plain) == .init(
+            screen: "harness", state: "manifest",
+            variants: ["language": "de", "appearance": "light", "size": "300x200", "text": "l"]))
+
+        let other = await ScreenImage.write(
+            "harness", "manifest", file: "harness-manifest-other", style: .dark, size: size, text: .accessibility3
+        ) { Text("Kept") }
+        #expect(other.url.lastPathComponent == "harness-manifest-other.png")
+        #expect(try entry(other) == .init(
+            screen: "harness", state: "manifest",
+            variants: ["language": "de", "appearance": "dark", "size": "300x200", "text": "ax3"]))
+        let (small, large) = (plain.frames(of: "Kept").first, other.frames(of: "Kept").first)
+        #expect(try #require(large).height > (try #require(small).height), "drawn at the text size it says")
     }
 }
