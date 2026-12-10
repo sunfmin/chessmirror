@@ -127,8 +127,6 @@
 "import.network.notHTTP" = "HTTP 응답이 아님";
 
 "import.done" = "%d판을 가져왔다";
-"import.done.skipped" = "이미 있는 %d판은 건너뛰었다";
-"import.done.unreadable" = "다른 %d판은 읽지 못했다";
 "import.name.players" = "%1$@ 대 %2$@";
 "import.name.chapter" = "%d장";
 

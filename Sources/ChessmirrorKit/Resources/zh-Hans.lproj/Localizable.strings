@@ -145,8 +145,6 @@
 "import.network.notHTTP" = "不是 HTTP 响应";
 
 "import.done" = "导入了 %d 局";
-"import.done.skipped" = "跳过 %d 局已有的";
-"import.done.unreadable" = "另有 %d 局没能读出来";
 "import.name.players" = "%1$@ 对 %2$@";
 "import.name.chapter" = "第 %d 章";
 

@@ -258,18 +258,6 @@ public enum PGNImport {
             self.skipped = skipped
             self.unreadable = unreadable
         }
-
-        /// The one sentence the screen shows. Each clause only when it happened — a
-        /// clean import should say one thing and stop.
-        public var message: String {
-            var parts = [localized("import.done", plural: imported)]
-            if skipped > 0 { parts.append(localized("import.done.skipped", plural: skipped)) }
-            if unreadable > 0 {
-                parts.append(localized("import.done.unreadable", plural: unreadable))
-            }
-            return parts.joined(separator: localized("clause.separator"))
-                + localized("sentence.end")
-        }
     }
 
     /// How many recent games one import may ask for. A ceiling because this is the thing you
