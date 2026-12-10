@@ -158,6 +158,16 @@ func evaluationTextRoundTrips() {
     }
 }
 
+@Test("a score reads as on a board: always signed, pawns to two decimals, mates as #n")
+func scoreDisplayText() {
+    #expect(Score.centipawns(120).displayText == "+1.20", "an advantage carries its plus")
+    #expect(Score.centipawns(-35).displayText == "-0.35")
+    #expect(Score.centipawns(0).displayText == "+0.00")
+    #expect(Score.centipawns(31).pgnText == "0.31", "the file's form has no plus; the board's has")
+    #expect(Score.mate(in: 3).displayText == "#3")
+    #expect(Score.mate(in: -2).displayText == "#-2")
+}
+
 @Test("setting a tag keeps its place, and nil takes it away")
 func setTagKeepsOrder() throws {
     let game = try #require(Game(startFEN: start))
