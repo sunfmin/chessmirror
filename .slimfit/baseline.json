@@ -92,6 +92,14 @@
       "commits_90d": 5,
       "commits_total": 5,
       "reason": "Kept as an extension of GameSession on purpose, as its header records: the search clock's drivers (retune, the probe, the asked move, the hold, moveNow, suspend) reach into activity, finder, viewed and commit, so a standalone EngineClock would be the session's guts behind a thin name. The seam is retune() with one searchTask ended only through stopSearching; the churn was the split into Landing/Clock/Walk (6993d3c) and drops of forwarders (26fdcbd, 1f02d6f), i.e. already the deepening."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameSession+Landing.swift",
+      "prod_lines": 221,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Kept as an extension of GameSession on purpose, as its header records: landing is the session's own effects (game, cursor, activity, save, retune, the exercise), and Ruling already owns the pure decision, so a Landing type would be an adapter over the session's state. The seam is one door, land(Ruling,played:engine:), with stoodOnBoard as the one routine a standing move goes through; the 90-day churn was that consolidation (6993d3c split, d32d06c one routine, bb9e03d one badge door, 1f02d6f dropping forwarders) and one fix inside the seam (321c423), i.e. already the deepening."
     }
   ],
   "kept_spans": [
