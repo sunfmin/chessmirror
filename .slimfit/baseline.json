@@ -108,6 +108,14 @@
       "commits_90d": 6,
       "commits_total": 6,
       "reason": "Deep: the import sheet's whole state behind a few verbs (open, ask, pick, forget, clear, again, fetch) and three read faces (fetchLabel/retryLabel, reading, row), hiding the per-door typed text, ImportMemory's remembering rules and every sentence the sheet shows; the pipeline stays ImportSession's (one fetch verb, through). The 90-day churn was moving this state out of the sheet into the kit (ddffb6f) and narrowing it (d170684 one fetch, ecfdc10, 0c1c3f0 the door/site pairing once); the last two raw-value pairings now go through Door(site:). Nothing shallow left worth a split."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/MistakeBook.swift",
+      "prod_lines": 137,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Deep enough: the 错题本's value types (PositionKey, Encounter, Mistake) each own the answers computed from their own fields (arrivalPly, recurrence, attempts, isMorePressing, sentence), and the book is made in one place, book(of:dismissed:), from the walk encounters(in:lines:) whose which-moves-are-wrong question is Gate.book's. The 90-day churn was that consolidation (d89d94a one wrong-move value, 5b36b5e one assembly, f080cf7 the gate named once, 5dbe7d1 dating by the game, 336fb40 a rename); derive(from:) is the walk and the assembly in one call, used by the tests, and adds no second path."
     }
   ],
   "kept_spans": [
