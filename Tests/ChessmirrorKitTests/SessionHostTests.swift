@@ -78,6 +78,24 @@ struct SessionHostTests {
         #expect(session.isSearching, "the engine arrived, and the session took it without being told")
     }
 
+    /// A host whose engine cannot start says why, in words a screen shows: a missing net and a
+    /// truncated one are different things to tell somebody, and neither leaves an engine behind.
+    @Test func anEngineThatCannotStartSaysWhy() async throws {
+        let missing = EngineHost(net: { nil })
+        await missing.start()
+        #expect(!missing.isReady)
+        #expect(missing.unavailableReason == localized("engine.networkMissing"))
+
+        let stub = FileManager.default.temporaryDirectory
+            .appendingPathComponent("chessmirror-host-truncated-\(UUID()).nnue")
+        try Data(repeating: 0, count: 1024).write(to: stub)
+        defer { try? FileManager.default.removeItem(at: stub) }
+        let truncated = EngineHost(net: { stub })
+        await truncated.start()
+        #expect(!truncated.isReady)
+        #expect(truncated.unavailableReason == localized("engine.networkTooSmall"))
+    }
+
     /// The host's two facts are one seam (`onStatusChange`): a subscriber is a standing
     /// subscription, and dropping the token is what unsubscribes.
     @Test func aWatchOnTheHostFiresOnChangeAndStopsWhenDropped() async throws {
