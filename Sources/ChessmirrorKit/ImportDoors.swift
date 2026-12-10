@@ -91,9 +91,7 @@ import Foundation
         self.memory = memory
         var typed: [Door: String] = [:]
         for site in PGNImport.Site.withPlayers {
-            if let name = memory.latest(on: site), let door = Door(rawValue: site.rawValue) {
-                typed[door] = name
-            }
+            if let name = memory.latest(on: site) { typed[Door(site: site)] = name }
         }
         var door = initialDoor ?? Door(rawValue: memory.door) ?? .lichess
         if !initialInput.isEmpty {

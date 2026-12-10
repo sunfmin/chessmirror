@@ -149,10 +149,6 @@
 
 "import.done" = "Imported %d games";
 "import.done.one" = "Imported %d game";
-"import.done.skipped" = "skipped %d already there";
-"import.done.skipped.one" = "skipped %d already there";
-"import.done.unreadable" = "%d more could not be read";
-"import.done.unreadable.one" = "%d more could not be read";
 "import.name.players" = "%1$@ vs %2$@";
 "import.name.chapter" = "Chapter %d";
 

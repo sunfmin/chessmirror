@@ -1,13 +1,13 @@
 {
   "suites": {
     "swift": {
-      "prod_lines": 12596,
-      "test_lines": 14640,
-      "tests": 833,
+      "prod_lines": 12567,
+      "test_lines": 14722,
+      "tests": 839,
       "failures": 0,
       "test_seconds": 92.959,
-      "covered_lines": 9660,
-      "uncovered_lines": 401
+      "covered_lines": 9707,
+      "uncovered_lines": 327
     }
   },
   "loosened": [],
@@ -92,6 +92,30 @@
       "commits_90d": 5,
       "commits_total": 5,
       "reason": "Kept as an extension of GameSession on purpose, as its header records: the search clock's drivers (retune, the probe, the asked move, the hold, moveNow, suspend) reach into activity, finder, viewed and commit, so a standalone EngineClock would be the session's guts behind a thin name. The seam is retune() with one searchTask ended only through stopSearching; the churn was the split into Landing/Clock/Walk (6993d3c) and drops of forwarders (26fdcbd, 1f02d6f), i.e. already the deepening."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameSession+Landing.swift",
+      "prod_lines": 221,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Kept as an extension of GameSession on purpose, as its header records: landing is the session's own effects (game, cursor, activity, save, retune, the exercise), and Ruling already owns the pure decision, so a Landing type would be an adapter over the session's state. The seam is one door, land(Ruling,played:engine:), with stoodOnBoard as the one routine a standing move goes through; the 90-day churn was that consolidation (6993d3c split, d32d06c one routine, bb9e03d one badge door, 1f02d6f dropping forwarders) and one fix inside the seam (321c423), i.e. already the deepening."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/ImportDoors.swift",
+      "prod_lines": 191,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Deep: the import sheet's whole state behind a few verbs (open, ask, pick, forget, clear, again, fetch) and three read faces (fetchLabel/retryLabel, reading, row), hiding the per-door typed text, ImportMemory's remembering rules and every sentence the sheet shows; the pipeline stays ImportSession's (one fetch verb, through). The 90-day churn was moving this state out of the sheet into the kit (ddffb6f) and narrowing it (d170684 one fetch, ecfdc10, 0c1c3f0 the door/site pairing once); the last two raw-value pairings now go through Door(site:). Nothing shallow left worth a split."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/MistakeBook.swift",
+      "prod_lines": 137,
+      "commits_90d": 6,
+      "commits_total": 6,
+      "reason": "Deep enough: the 错题本's value types (PositionKey, Encounter, Mistake) each own the answers computed from their own fields (arrivalPly, recurrence, attempts, isMorePressing, sentence), and the book is made in one place, book(of:dismissed:), from the walk encounters(in:lines:) whose which-moves-are-wrong question is Gate.book's. The 90-day churn was that consolidation (d89d94a one wrong-move value, 5b36b5e one assembly, f080cf7 the gate named once, 5dbe7d1 dating by the game, 336fb40 a rename); derive(from:) is the walk and the assembly in one call, used by the tests, and adds no second path."
     }
   ],
   "kept_spans": [
@@ -116,8 +140,8 @@
   ],
   "measured": {
     "swift": {
-      "uncovered_lines": 403,
-      "test_seconds": 108.216
+      "uncovered_lines": 327,
+      "test_seconds": 109.638
     }
   }
 }

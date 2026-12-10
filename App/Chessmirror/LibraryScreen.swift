@@ -560,7 +560,7 @@ struct LibraryScreen: View {
                     // A failure opens the door it failed at; with no account yet, the sheet is
                     // where one is given.
                     if case .failed(let site, _) = autoFetch.phase {
-                        importDoor = ImportDoors.Door(rawValue: site.rawValue)
+                        importDoor = ImportDoors.Door(site: site)
                         isImporting = true
                     } else if autoFetch.accounts.isEmpty {
                         importDoor = nil

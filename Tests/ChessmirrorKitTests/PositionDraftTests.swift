@@ -15,6 +15,22 @@ func draftRoundTrips() throws {
     }
 }
 
+@Test("a draft built from its pieces keeps every field it is given, and defaults the rest to a fresh game's")
+func draftFromPieces() throws {
+    // The Confirm Position screen's empty board when the game's start does not read as a FEN.
+    #expect(PositionDraft(pieces: [:]).fen == "8/8/8/8/8/8/8/8 w - - 0 1")
+
+    let draft = PositionDraft(
+        pieces: [
+            try #require(Square("e1")): Piece(colour: .white, kind: .king),
+            try #require(Square("h1")): Piece(colour: .white, kind: .rook),
+            try #require(Square("e8")): Piece(colour: .black, kind: .king),
+        ],
+        sideToMove: .black, castling: ["K"], enPassant: nil, halfmoveClock: 7, fullmoveNumber: 31
+    )
+    #expect(draft.fen == "4k3/8/8/8/8/8/8/4K2R b K - 7 31")
+}
+
 @Test("a draft is editable while it is illegal, and says so")
 func anIllegalDraftIsStillADraft() throws {
     var draft = try #require(PositionDraft(fen: PGN.standardStartFEN))

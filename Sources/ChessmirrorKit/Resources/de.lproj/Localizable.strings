@@ -131,10 +131,6 @@
 
 "import.done" = "%d Partien importiert";
 "import.done.one" = "%d Partie importiert";
-"import.done.skipped" = "%d schon vorhandene übersprungen";
-"import.done.skipped.one" = "%d schon vorhandene übersprungen";
-"import.done.unreadable" = "%d weitere waren nicht lesbar";
-"import.done.unreadable.one" = "%d weitere war nicht lesbar";
 "import.name.players" = "%1$@ gegen %2$@";
 "import.name.chapter" = "Kapitel %d";
 

@@ -127,8 +127,6 @@
 "import.network.notHTTP" = "HTTP 応答ではない";
 
 "import.done" = "%d 局を取り込んだ";
-"import.done.skipped" = "すでにある %d 局は飛ばした";
-"import.done.unreadable" = "ほかに %d 局は読めなかった";
 "import.name.players" = "%1$@ 対 %2$@";
 "import.name.chapter" = "第 %d 章";
 
