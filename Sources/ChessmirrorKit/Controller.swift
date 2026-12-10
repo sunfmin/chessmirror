@@ -51,16 +51,6 @@ public enum MoveQuality: String, Hashable, Sendable, CaseIterable {
     case inaccuracy
     case fine
 
-    /// The marks these get in annotated chess, which is what a move list shows.
-    public var mark: String {
-        switch self {
-        case .blunder: "??"
-        case .mistake: "?"
-        case .inaccuracy: "?!"
-        case .fine: ""
-        }
-    }
-
     /// Where the three names begin, in percentage points of win probability given away.
     ///
     /// The lowest of them is also the default 记录线 and 拦截线, which is not a coincidence: a
