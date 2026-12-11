@@ -1,8 +1,8 @@
 /// The two questions the strip under the board can ask about one 试招: what the 应招 to it was,
 /// and what it is worth judged again, deeper.
 ///
-/// The vocabulary lives here with the conversation, not on the session: a screen reads one face
-/// (`StripQuestions`), and the session only asks it to open, fill and put away. Each half pairs
+/// The vocabulary lives here with the conversation, not on the session: the session holds one
+/// `StripQuestions` and only asks its two halves to open, fill and put away. Each half pairs
 /// the thing on screen with the Task filling it in, so a search cannot outlive the reading it was
 /// answering — putting the question away *is* stopping the search.
 ///
@@ -174,49 +174,15 @@ struct StripRejudge {
 }
 
 /// One conversation on the strip: at most one 应招 open, at most one 复判 going. The session
-/// holds this and asks it; the vocabulary above is what a screen reads.
+/// holds this and asks each half by name; the vocabulary above is what a screen reads. What is
+/// the conversation's own, rather than either half's, is putting both away at once.
 struct StripQuestions {
-    private var reply = StripReply()
-    private var rejudge = StripRejudge()
-
-    var replyReading: ReplyReading? { reply.reading }
-    var rejudging: Rejudging? { rejudge.rejudging }
-    var isRejudging: Bool { rejudge.isBusy }
-    var rejudgingTried: Game.Ply.Tried? { rejudge.tried }
-    var replyPending: Task<Void, Never>? { reply.pending }
-    var rejudgePending: Task<Void, Never>? { rejudge.pending }
+    var reply = StripReply()
+    var rejudge = StripRejudge()
 
     /// Puts the whole conversation away: the board moved on, or the session is going.
     mutating func close() {
         reply.close()
         rejudge.cancel()
     }
-
-    // MARK: 应招
-
-    func isReplyOpen(at index: Int) -> Bool { reply.isOpen(at: index) }
-
-    mutating func openReply(_ reading: ReplyReading) { reply.open(reading) }
-
-    mutating func askReply(_ task: Task<Void, Never>) { reply.ask(task) }
-
-    mutating func fillReply(_ line: [String], of move: RecordReading.WrongMove, at index: Int) {
-        reply.fill(line, of: move, at: index)
-    }
-
-    mutating func rewriteReply(as reading: ReplyReading) { reply.rewrite(as: reading) }
-
-    mutating func closeReply() { reply.close() }
-
-    // MARK: 复判
-
-    mutating func beginRejudge(_ rejudging: Rejudging) { rejudge.begin(rejudging) }
-
-    mutating func askRejudge(_ task: Task<Void, Never>) { rejudge.ask(task) }
-
-    mutating func noteRejudge(depth: Int) { rejudge.note(depth: depth) }
-
-    mutating func finishRejudge() { rejudge.finish() }
-
-    mutating func cancelRejudge() { rejudge.cancel() }
 }
