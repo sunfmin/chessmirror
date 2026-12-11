@@ -1,0 +1,22 @@
+{
+  "tree": "0ca95d9ea0da166a0cbd00e1bec5b7aaaa472ae5+d1fba762150c532c",
+  "picker": "codex:01a266ae-0ea1-70f0-81d9-d83b17db8434:default",
+  "author": "claude-code:50b08805-4af4-58c8-b614-c0458575fc2c:opus",
+  "picks": {
+    "swift": [
+      {
+        "name": "Sources/ChessmirrorKit/GameSession.swift:1398:35: replace || with && in GameSession.rejudgeOffer",
+        "why": "A second eligible move should show Waiting while the first move is being rejudged, even when the session is otherwise idle.",
+        "outcome": "killed",
+        "first_outcome": "survived"
+      },
+      {
+        "name": "Sources/ChessmirrorKit/GameSession.swift:1398:78: replace || with && in GameSession.rejudgeOffer",
+        "why": "A paused engine with no active search should still make an eligible rejudge offer show Waiting.",
+        "outcome": "killed",
+        "first_outcome": "survived"
+      }
+    ]
+  },
+  "added_lines": 20
+}
