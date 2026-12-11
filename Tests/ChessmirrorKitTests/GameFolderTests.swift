@@ -124,10 +124,8 @@ import Testing
         await library.written()
 
         let url = try #require(session.url)
-        // Yielding, not sleeping: iCloud's copy is written by a detached task of its own; the
-        // deadline is only there so a regression fails.
-        let deadline = ContinuousClock.now + .seconds(5)
-        while library.picture(for: url) == nil, ContinuousClock.now < deadline { await Task.yield() }
+        // iCloud's copy is written by a detached task of its own.
+        await until { library.picture(for: url) != nil }
         #expect(library.picture(for: url)?.pixels == picture.pixels)
 
         library.delete(try #require(library.entry(at: url)))
@@ -241,10 +239,8 @@ import Testing
 
         account.container = container
         NotificationCenter.default.post(name: .NSUbiquityIdentityDidChange, object: nil)
-        // Yielding, not sleeping: the reconnect is a main-queue observer and a detached task,
-        // done in a few milliseconds; the deadline is only there so a regression fails.
-        let deadline = ContinuousClock.now + .seconds(5)
-        while !folder.isCloud, ContinuousClock.now < deadline { await Task.yield() }
+        // The reconnect is a main-queue observer and a detached task.
+        await until { folder.isCloud }
 
         #expect(folder.isCloud, "the account notification is what notices the sign-in")
         #expect(folder.url.lastPathComponent == "Documents")
@@ -273,10 +269,8 @@ import Testing
 
         account.container = second
         NotificationCenter.default.post(name: .NSUbiquityIdentityDidChange, object: nil)
-        // Yielding, not sleeping: with no settle the rescan is a detached listing of one file;
-        // the deadline is only there so a regression fails.
-        let deadline = ContinuousClock.now + .seconds(5)
-        while library.entries.isEmpty, ContinuousClock.now < deadline { await Task.yield() }
+        // With no settle the rescan is a detached listing of one file.
+        await until { !library.entries.isEmpty }
 
         #expect(library.entries.map(\.url.lastPathComponent) == ["elsewhere.pgn"],
                 "the change the folder reports is what lists the other account's games")

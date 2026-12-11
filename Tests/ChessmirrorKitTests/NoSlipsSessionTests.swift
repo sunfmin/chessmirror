@@ -249,8 +249,7 @@ func opponentWaitsForOneCompletedSearch(_ enabled: Bool, _ finalDepth: Int) asyn
     gate.continuation.yield(Analysis(depth: finalDepth - 1, lines: [
         .init(score: .centipawns(score), uciMoves: ["e7e5"], san: ["e5"])
     ]))
-    let deadline = ContinuousClock.now.advanced(by: .seconds(2))
-    while session.searchProgress?.depth != finalDepth - 1, ContinuousClock.now < deadline { await Task.yield() }
+    await until { session.searchProgress?.depth == finalDepth - 1 }
     try #require(session.searchProgress?.depth == finalDepth - 1, "the judgement must consume the held intermediate result")
     #expect(session.isWeighing)
     #expect(!session.isHandTurn)

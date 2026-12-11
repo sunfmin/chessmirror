@@ -9,11 +9,6 @@ import ChessmirrorKitTesting
 @Suite("the session follows its host")
 @MainActor
 struct SessionHostTests {
-    private func until(_ condition: @escaping @MainActor () -> Bool) async {
-        let deadline = ContinuousClock.now + .seconds(5)
-        while !condition(), ContinuousClock.now < deadline { await Task.yield() }
-    }
-
     /// An engine whose every search is held open: what the session is doing stays visible as
     /// `isSearching`, rather than finishing between one line of the test and the next.
     private func held() -> ScriptedEngine {

@@ -63,13 +63,6 @@ func nativeSearchStopsAtWhicheverLimitArrivesFirst() async throws {
     }
 }
 
-/// Waits for something the store does on its own actor. The deadline only bounds a hang: under
-/// the whole suite's load in a debug build, waits of milliseconds alone have run past 5 s.
-private func until(_ condition: @escaping () -> Bool) async {
-    let deadline = ContinuousClock.now + .seconds(60)
-    while !condition(), ContinuousClock.now < deadline { await Task.yield() }
-}
-
 private func read(_ store: PositionSearches, _ game: Game, using engine: ScriptedEngine,
                   budget: SearchBudget = PositionSearches.budget) async -> Analysis? {
     var last: Analysis?
