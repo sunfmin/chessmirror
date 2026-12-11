@@ -106,7 +106,10 @@ import Testing
 
     /// A move that stood in a game nobody reviewed has no Line kept: pressing it asks the shared
     /// search for the position it made, as a 试招 without a reply does.
-    @Test func aMoveThatStoodWithNoLineKeptAsksTheSearch() async throws {
+    /// It waits for the reply to be filled however long load makes that; the time limit is only
+    /// the guard against a reply that never comes.
+    @Test(.timeLimit(.minutes(1)))
+    func aMoveThatStoodWithNoLineKeptAsksTheSearch() async throws {
         var game = try #require(
             Game(startFEN: PGN.standardStartFEN, uciMoves: ["e2e4", "e7e5", "g1f3"])
         )
@@ -125,10 +128,7 @@ import Testing
 
         session.readReply(at: 0)
         #expect(session.replyReading?.isAsking == true)
-        let deadline = ContinuousClock.now + .seconds(5)
-        while session.replyReading?.isAsking == true, ContinuousClock.now < deadline {
-            await Task.yield()
-        }
+        while session.replyReading?.isAsking == true, !Task.isCancelled { await Task.yield() }
         let reading = try #require(session.replyReading)
         #expect(!reading.isAsking)
         #expect(reading.line == ["Nf3", "Nc6"])
