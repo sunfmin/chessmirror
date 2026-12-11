@@ -42,6 +42,18 @@ import ChessmirrorKitTesting
         #expect(shot.sentence.contains("后"))
     }
 
+    @Test("a mate outranks a winning capture, and is named as a mate")
+    func mateBeatsACapture() throws {
+        // Qxh5 wins a loose rook; Ra8 mates on the back rank. The mate is the shot.
+        let game = try game("6k1/5ppp/8/7r/8/8/8/R2QK3 w - - 0 1")
+        let shot = try #require(Tactic.proposed(in: game))
+        #expect(shot.move.uci == "a1a8")
+        #expect(shot.san == "Ra8#")
+        #expect(shot.intent == .unclear)
+        #expect(shot.sentence == "Ra8# 杀")
+        #expect(shot.line == ["Ra8#"])
+    }
+
     @Test("the starting position has no Tactic")
     func quietStartHasNone() throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN))
