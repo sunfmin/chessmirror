@@ -405,3 +405,19 @@ func aHoldingIsDrilledLikeAMistake() throws {
     #expect(next != card.position)
     #expect(index.book[next] != nil, "and the 错题 Black made to allow it comes next")
 }
+
+@Test("下一道 in a set walks its list newest first and comes round to the top; a set of one has none")
+func nextInASetWalksTheList() {
+    let set = PositionCollection(
+        kind: .favourites,
+        holdings: [holding(1, added: now), holding(2, added: now + 1), holding(3, added: now + 2)]
+    )
+    let (newest, middle, oldest) = (holding(3).position, holding(2).position, holding(1).position)
+    #expect(set.next(after: newest) == middle)
+    #expect(set.next(after: middle) == oldest)
+    #expect(set.next(after: oldest) == newest, "round to the first")
+
+    let one = PositionCollection(kind: .favourites, holdings: [holding(1)])
+    #expect(one.next(after: oldest) == nil)
+    #expect(one.next(after: newest) == oldest, "a position taken out of the set goes on to one still in it")
+}
