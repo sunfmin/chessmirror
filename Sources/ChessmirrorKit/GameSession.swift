@@ -1193,8 +1193,8 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
         if case .weighing(_, let task) = activity { await task.value }
         await measuring?.value
         for owed in owedJudging.values { await owed.value }
-        await onStrip.rejudge.pending?.value
-        await onStrip.reply.pending?.value
+        await onStrip.rejudgePending?.value
+        await onStrip.replyPending?.value
         await punishment?.settled()
     }
     /// What was last said about a refusal at each position the player has been refused at, so
@@ -1331,7 +1331,7 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
 
     var onStrip = StripQuestions()
     /// The 应招 open on the strip, if one is (`readReply(at:)`).
-    public var replyReading: ReplyReading? { onStrip.reply.reading }
+    public var replyReading: ReplyReading? { onStrip.replyReading }
 
     /// Whether a wrong move on the strip may be asked about: not while a 惩罚 exercise has the
     /// board, which is the one thing in the strip asking something of the player (docs/adr/0031).
@@ -1344,8 +1344,8 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
     /// 惩罚 exercise is open: that exercise is the same answer with the finding left to the
     /// player, and a reading that would hand it over is the exercise not being one.
     public func readReply(at index: Int) {
-        if onStrip.reply.isOpen(at: index) {
-            onStrip.reply.close()
+        if onStrip.isReplyOpen(at: index) {
+            onStrip.closeReply()
             return
         }
         let wrongs = reading.wrongs
@@ -1354,19 +1354,19 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
         else { return }
         let wrong = wrongs[index]
         let hasAnswer = !wrong.line.isEmpty
-        onStrip.reply.open(
+        onStrip.openReply(
             ReplyReading(
                 index: index, move: wrong, position: position,
                 line: hasAnswer ? Reply.moves(of: wrong) : [], isAsking: !hasAnswer
             )
         )
         guard !hasAnswer else { return }
-        onStrip.reply.ask(
+        onStrip.askReply(
             Task { [weak self] in
                 guard let self else { return }
                 let answer = await self.reply(for: wrong)
                 guard !Task.isCancelled else { return }
-                onStrip.reply.fill(
+                onStrip.fillReply(
                     answer.isEmpty ? [] : Reply.moves(of: wrong, reply: answer),
                     of: wrong, at: index
                 )
@@ -1377,7 +1377,7 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
     // ------------------------------------------------------------------ 复判
 
     /// The 复判 under way, if one is (`rejudge(at:)`).
-    public var rejudging: Rejudging? { onStrip.rejudge.rejudging }
+    public var rejudging: Rejudging? { onStrip.rejudging }
 
     /// The 试招 at `index` of `reading.wrongs`, when that is what it is. A move that stood is
     /// judged by the game it stands in, and a 复判 is for a move that was taken back.
@@ -1390,12 +1390,12 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
     }
 
     public func rejudgeOffer(at index: Int) -> RejudgeOffer {
-        if let running = onStrip.rejudge.rejudging, running.index == index {
+        if let running = onStrip.rejudging, running.index == index {
             return .running(depth: running.depth)
         }
         guard let engine, let found = triedToRejudge(at: index) else { return .none }
         if (found.tried.depth ?? 0) >= RejudgeOffer.depth { return .none }
-        if onStrip.rejudge.isBusy || isOccupied || isThinking || isSearching || engine.isPaused {
+        if onStrip.isRejudging || isOccupied || isThinking || isSearching || engine.isPaused {
             return .waiting
         }
         return .ready
@@ -1410,15 +1410,15 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
             let before = refusedPosition, let tried = triedToRejudge(at: index)?.tried
         else { return }
         guard let played = position(after: tried) else { return }
-        onStrip.rejudge.begin(Rejudging(index: index, tried: tried, depth: 0))
-        onStrip.rejudge.ask(
+        onStrip.beginRejudge(Rejudging(index: index, tried: tried, depth: 0))
+        onStrip.askRejudge(
             Task { [weak self] in
                 guard let self else { return }
                 // The same 细判 as the one that refused the move, at the deeper budget: one act,
                 // so the depth the number is worth and the 应招 beside it are read by one rule.
                 // `RejudgeOffer.depth` is that budget's depth — the same number the button states.
                 let weighed = await engine.weigh(played, from: before, budget: PositionSearches.deeper) {
-                    onStrip.rejudge.note(depth: $0.depth)
+                    onStrip.noteRejudge(depth: $0.depth)
                 }
                 guard !Task.isCancelled else { return }
                 finishRejudge(
@@ -1435,8 +1435,8 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
     /// carried it — and brings an open reading of it up to date. Nothing is written when the
     /// game has moved on from under it.
     private func finishRejudge(_ deeper: Game.Ply.Tried?, at index: Int) {
-        defer { onStrip.rejudge.finish() }
-        guard let deeper, let was = onStrip.rejudge.tried, let found = triedToRejudge(at: index),
+        defer { onStrip.finishRejudge() }
+        guard let deeper, let was = onStrip.rejudgingTried, let found = triedToRejudge(at: index),
             found.tried == was
         else { return }
         let at = found.at
@@ -1448,7 +1448,7 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
         case .nothing: return
         }
         if let reading = replyReading, reading.index == index, reading.move == RecordReading.WrongMove(was, at: at) {
-            onStrip.reply.rewrite(
+            onStrip.rewriteReply(
                 as: ReplyReading(
                     index: index, move: RecordReading.WrongMove(deeper, at: at), position: reading.position,
                     line: Reply.moves(of: deeper), isAsking: false
