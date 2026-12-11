@@ -116,6 +116,36 @@ struct RejudgeTests {
         })
     }
 
+    /// One 复判 at a time: while g4 is judged again, h4 beside it waits, though nothing else is
+    /// going and the engine is free.
+    @Test func aSecondTriedMoveWaitsWhileTheFirstIsRejudged() async throws {
+        var game = try pendingG4()
+        game.recordTried(.init(san: "h4", drop: 30, depth: 20, line: ["Qh4"]), atPly: 2)
+        let session = GameSession.fresh(game, engine: hangingDeeper())
+        defer { session.suspend() }
+        session.jumpToLatest()
+        await session.settled()
+        #expect(session.rejudgeOffer(at: 1) == .ready)
+
+        session.rejudge(at: 0)
+        #expect(!session.isOccupied && !session.isThinking && !session.isSearching, "only the 复判 is going")
+        #expect(session.rejudgeOffer(at: 1) == .waiting)
+    }
+
+    /// A paused engine answers no 复判, so the button waits for it, on an idle session too.
+    @Test func aPausedEngineMakesTheOfferWait() async throws {
+        let engine = hangingDeeper()
+        let session = GameSession.fresh(try pendingG4(), engine: engine)
+        defer { session.suspend() }
+        session.jumpToLatest()
+        await session.settled()
+        #expect(session.rejudgeOffer(at: 0) == .ready)
+
+        engine.pause()
+        #expect(!session.isOccupied && !session.isThinking && !session.isSearching, "nothing else is going")
+        #expect(session.rejudgeOffer(at: 0) == .waiting)
+    }
+
     /// Everything else that happens at a 试招 stays on the everyday budget: opening the game,
     /// walking its record, reading the 应招, playing on. Only the press asks for the deeper one.
     @Test func noRejudgeStartsUnasked() async throws {
