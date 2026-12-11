@@ -90,10 +90,7 @@ import ChessmirrorKitTesting
     _ = try #require(await iterator.next(), "foreground search never started")
     let cancelled = Task { await engine.analyseInBackground(game, depth: 16) }
     defer { cancelled.cancel() }
-    let deadline = ContinuousClock.now + .seconds(5)
-    while await engine.queuedBackgroundSearchCount() == 0, ContinuousClock.now < deadline {
-        await Task.yield()
-    }
+    await until { await engine.queuedBackgroundSearchCount() != 0 }
     try #require(await engine.queuedBackgroundSearchCount() == 1,
                  "background search must wait without superseding the foreground")
     cancelled.cancel()

@@ -125,10 +125,7 @@ import Testing
 
         session.readReply(at: 0)
         #expect(session.replyReading?.isAsking == true)
-        let deadline = ContinuousClock.now + .seconds(5)
-        while session.replyReading?.isAsking == true, ContinuousClock.now < deadline {
-            await Task.yield()
-        }
+        await until { session.replyReading?.isAsking != true }
         let reading = try #require(session.replyReading)
         #expect(!reading.isAsking)
         #expect(reading.line == ["Nf3", "Nc6"])

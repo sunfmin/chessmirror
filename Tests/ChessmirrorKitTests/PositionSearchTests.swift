@@ -44,27 +44,23 @@ import ChessmirrorKitTesting
     #expect(PositionSearches.key(game) != PositionSearches.key(differentClock), "draw clocks cannot borrow an unsafe result")
 }
 
-/// The real C++ search receives both limits together and stops for either one.
-@Test func nativeSearchStopsAtWhicheverLimitArrivesFirst() async throws {
+/// The real C++ search receives both limits together and stops for either one. What proves it
+/// is the depth each search ends at, not how long it took, which load stretches: the 10 s search
+/// ends at depth 4, so the depth stopped it; the 100 ms one ends short of depth 40, so the clock
+/// did. A search that ignored its clock would run on towards depth 40, which the time limit fails.
+@Test(.timeLimit(.minutes(1)))
+func nativeSearchStopsAtWhicheverLimitArrivesFirst() async throws {
     let engine = try EngineService(netURL: Nets.net,
                                    configuration: .init(threads: 2, hashMegabytes: 32))
     let game = try #require(Game(startFEN: PGN.standardStartFEN))
     for budget in [SearchBudget.timeOrDepth(.milliseconds(100), 40), .timeOrDepth(.seconds(10), 4)] {
         var last: Analysis?
-        let start = ContinuousClock.now
         for await result in engine.analyse(game, budget: budget, lines: 2) { last = result }
         let result = try #require(last)
         #expect(result.bestMove.flatMap { game.state.move(matching: $0) } != nil)
-        #expect(start.duration(to: .now) < .seconds(2), "neither case should wait for the other limit")
         if budget == .timeOrDepth(.seconds(10), 4) { #expect(result.depth == 4) }
         else { #expect(result.depth < 40) }
     }
-}
-
-/// Waits, briefly, for something the store does on its own actor.
-private func until(_ condition: @escaping () -> Bool) async {
-    let deadline = ContinuousClock.now + .seconds(5)
-    while !condition(), ContinuousClock.now < deadline { await Task.yield() }
 }
 
 private func read(_ store: PositionSearches, _ game: Game, using engine: ScriptedEngine,
@@ -78,7 +74,8 @@ private func read(_ store: PositionSearches, _ game: Game, using engine: Scripte
 /// position nobody has looked at runs the everyday search first and lets everyday readers go
 /// when it ends; the deeper search then runs for the ones who asked, and when it finishes it
 /// replaces the everyday entry for everybody, on disk too. Nothing is searched twice.
-@Test func theStoreKeepsTheDeepestResultItKnows() async throws {
+@Test(.timeLimit(.minutes(1)))
+func theStoreKeepsTheDeepestResultItKnows() async throws {
     let game = try #require(Game(startFEN: PGN.standardStartFEN))
     let line = [Line(score: .centipawns(30), uciMoves: ["e2e4"], san: ["e4"])]
     let shallow = Analysis(depth: 20, lines: line)
@@ -86,22 +83,28 @@ private func read(_ store: PositionSearches, _ game: Game, using engine: Scripte
     let deep = Analysis(depth: 28, lines: line)
     let everyday = AsyncStream<Analysis>.makeStream()
     let deeper = AsyncStream<Analysis>.makeStream()
+    // Each search announces itself as it starts: the test waits on that, not on a clock.
+    let started = AsyncStream<SearchBudget>.makeStream()
     let engine = ScriptedEngine([], controlled: { _, budget in
-        budget == PositionSearches.deeper ? deeper.stream : everyday.stream
+        started.continuation.yield(budget)
+        return budget == PositionSearches.deeper ? deeper.stream : everyday.stream
     })
+    var starts = started.stream.makeAsyncIterator()
     let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: directory) }
     let store = PositionSearches(storage: directory.appending(path: "positions.json"))
 
     async let wantsDeep = read(store, game, using: engine, budget: PositionSearches.deeper)
     async let wantsShallow = read(store, game, using: engine)
-    await until { engine.searchCount == 1 }
+    let first = await starts.next()
+    #expect(first == PositionSearches.budget)
     #expect(engine.budgets == [PositionSearches.budget], "the everyday search runs first, once")
     everyday.continuation.yield(shallow)
     everyday.continuation.finish()
     #expect(await wantsShallow == shallow, "an everyday reader is not made to wait for the deeper search")
 
-    await until { engine.searchCount == 2 }
+    let second = await starts.next()
+    #expect(second == PositionSearches.deeper)
     #expect(engine.budgets.last == PositionSearches.deeper)
     deeper.continuation.yield(climbing)
     #expect(await read(store, game, using: engine) == shallow, "while it climbs, the entry is the everyday one")
