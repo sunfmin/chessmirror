@@ -348,7 +348,7 @@ extension GameSession {
     func commit(_ move: Move, by mover: Mover) {
         guard !isWeighing else { return }
         // A move played is the game moving on: a 复判 of a 试招 here yields to it, unwritten.
-        onStrip.cancelRejudge()
+        onStrip.rejudge.cancel()
         if let practice, !practice.isSettled {
             playPractice(move, into: practice, by: mover)
             return
