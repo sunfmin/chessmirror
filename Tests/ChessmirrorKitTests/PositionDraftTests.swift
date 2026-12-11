@@ -118,6 +118,17 @@ func impossibleEnPassantIsDropped() throws {
     #expect(draft.isPlayable)
 }
 
+@Test("clearing the board takes every piece, and the castling and en passant claims they held up")
+func clearingEmptiesTheBoardAndItsClaims() throws {
+    var draft = try #require(
+        PositionDraft(fen: "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3")
+    )
+    draft.clear()
+    #expect(draft.pieces.isEmpty)
+    // The rest of the draft is the player's, not the placement's: it stays.
+    #expect(draft.fen == "8/8/8/8/8/8/8/8 w - - 0 3")
+}
+
 @Test("only the placement field is required to read a draft")
 func aBarePlacementIsEnough() throws {
     let draft = try #require(PositionDraft(fen: "4k3/8/8/8/8/8/8/4K3"))
