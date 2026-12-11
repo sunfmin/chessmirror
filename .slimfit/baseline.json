@@ -116,6 +116,22 @@
       "commits_90d": 6,
       "commits_total": 6,
       "reason": "Deep enough: the 错题本's value types (PositionKey, Encounter, Mistake) each own the answers computed from their own fields (arrivalPly, recurrence, attempts, isMorePressing, sentence), and the book is made in one place, book(of:dismissed:), from the walk encounters(in:lines:) whose which-moves-are-wrong question is Gate.book's. The 90-day churn was that consolidation (d89d94a one wrong-move value, 5b36b5e one assembly, f080cf7 the gate named once, 5dbe7d1 dating by the game, 336fb40 a rename); derive(from:) is the walk and the assembly in one call, used by the tests, and adds no second path."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Ruling.swift",
+      "prod_lines": 117,
+      "commits_90d": 7,
+      "commits_total": 7,
+      "reason": "Already deep: one value (verdict, game, cursor) built by two inits from what the session and the drill know, holding the one rule of what a weighed move leaves behind that three callers used to copy; Standpoint and MoveChange are the small values it reads and answers with. Its churn is callers' rules moving into it, not a shallow interface."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Daily.swift",
+      "prod_lines": 153,
+      "commits_90d": 5,
+      "commits_total": 5,
+      "reason": "Already deep: one static function (forToday) turns the book, the log and the found 藏局 into the ordered day, with FSRS scheduling, intake caps and ARTS ordering behind it; the API deliberately has no hole for filtering (docs/adr/0030, 0032). Cards carry their own reading (isSettled). Churn was features landing behind the same interface."
     }
   ],
   "kept_spans": [

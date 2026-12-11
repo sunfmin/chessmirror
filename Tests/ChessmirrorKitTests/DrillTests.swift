@@ -71,6 +71,28 @@ private func engine(
     }
 }
 
+@MainActor
+@Test("cancelling an attempt under judgement takes the move back and opens the drill to a move again")
+func cancelTakesTheMoveBack() async throws {
+    let drill = try #require(Drill(position: afterNf3, engine: ScriptedEngine([]), log: temporaryLog()))
+    let before = drill.game
+    let first = try #require(drill.game.state.move(matching: "b8c6"))
+    _ = drill.take(first)
+    #expect(drill.game != before)
+
+    drill.cancel()
+    #expect(drill.game == before, "the move nobody finished judging is put back")
+    #expect(!drill.isJudging)
+    await drill.settled()
+    #expect(drill.verdict == nil)
+
+    let again = try #require(drill.game.state.move(matching: "g8f6"))
+    guard case .judging = drill.take(again) else {
+        Issue.record("a cancelled attempt is open to a move again")
+        return
+    }
+}
+
 // ------------------------------------------------------------------ the verdict
 
 @MainActor

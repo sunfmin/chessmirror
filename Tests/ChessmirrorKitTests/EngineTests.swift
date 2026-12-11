@@ -242,6 +242,35 @@ struct EngineTests {
         #expect(seen >= 2)
     }
 
+    @Test("a paused engine ends a standing Analysis at once, and the next search still runs")
+    func aStandingAnalysisIsRefusedWhilePaused() async throws {
+        let service = try engine()
+        defer { service.resume() }
+        let game = try #require(Game(startFEN: PGN.standardStartFEN))
+
+        service.pause()
+        // The stream has to end by itself: a refusal that left it open would hang the screen
+        // waiting for a snapshot that never comes.
+        let seen = try #require(
+            await within(.seconds(5)) {
+                var count = 0
+                for await _ in service.analyse(game, budget: .untilStopped) { count += 1 }
+                return count
+            },
+            "a refused Analysis left its stream open"
+        )
+        #expect(seen == 0)
+
+        // And the refusal let go of the engine: a background search, which queues behind a
+        // running one, is not left waiting behind a search that never started.
+        service.resume()
+        let after = try #require(
+            await within(.seconds(5)) { await service.analyseInBackground(game, depth: 4) },
+            "the refused search still held the engine"
+        )
+        #expect(after?.depth == 4)
+    }
+
     @Test("a bounded search waits for the app rather than coming back empty")
     func aBoundedSearchHoldsWhilePaused() async throws {
         let service = try engine()
