@@ -184,9 +184,11 @@ func aHundredGamesOpenFastEnough() throws {
     print("[BOOK] 100 games — cold \(cold), warm \(warm)")
     // This machine gets 66 ms cold and a tenth of a millisecond warm. The bounds are loose
     // enough for a slower one and tight enough to catch the walk coming back.
-    #expect(cold < .seconds(3), "deriving a hundred games once, got \(cold)")
-    #expect(warm < .milliseconds(20), "opening a screen after that, got \(warm)")
-    #expect(warm * 10 < cold, "warm \(warm) has to be a different order of thing from cold \(cold)")
+    if MeasuredBounds.bind {
+        #expect(cold < .seconds(3), "deriving a hundred games once, got \(cold)")
+        #expect(warm < .milliseconds(20), "opening a screen after that, got \(warm)")
+        #expect(warm * 10 < cold, "warm \(warm) has to be a different order of thing from cold \(cold)")
+    }
 }
 
 // ------------------------------------------------------------------ striking off

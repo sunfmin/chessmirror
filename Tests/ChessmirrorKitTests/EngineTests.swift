@@ -165,7 +165,9 @@ struct EngineTests {
 
         let uci = try #require(last?.bestMove)
         #expect(game.state.move(matching: uci) != nil)
-        #expect(elapsed < .seconds(4), "took \(elapsed) for a 400 ms budget")
+        if MeasuredBounds.bind {
+            #expect(elapsed < .seconds(4), "took \(elapsed) for a 400 ms budget")
+        }
     }
 
     @Test("an unbounded analysis stops when it is asked to")

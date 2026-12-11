@@ -64,7 +64,8 @@ private func scoreSheetStyle(_ photo: RGBImage) throws -> RGBImage {
 
 /// The footprint checks. Each reads the whole test process's footprint, so scripts/test.sh runs
 /// this suite in a process of its own, one test at a time, with nothing beside it (Footprint).
-@Suite struct RecognitionMemoryTests {
+@Suite(.enabled(if: MeasuredBounds.bind, "a footprint read beside every other test counts them too"))
+struct RecognitionMemoryTests {
     @Test("recognising the same photograph over and over does not grow the footprint")
     func recognitionFootprintIsBounded() async throws {
         let photo = try photographedBoard()
