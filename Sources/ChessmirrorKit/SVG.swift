@@ -486,10 +486,8 @@ public enum SVGPathBuilder {
         let path = CGMutablePath()
         var current = CGPoint.zero
         var subpathStart = CGPoint.zero
-        /// The reflection point for `S`/`s` and `T`/`t`, when the previous command was a
-        /// curve of the matching kind.
+        /// The reflection point for `S`/`s`, when the previous command was a cubic curve.
         var lastCubicControl: CGPoint?
-        var lastQuadraticControl: CGPoint?
         var command: Character?
 
         while !scanner.atEnd {
@@ -512,32 +510,27 @@ public enum SVGPathBuilder {
                 // A repeated coordinate pair after a moveto is a lineto.
                 command = relative ? "l" : "L"
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             case "l":
                 guard let target = point() else { return path.isEmpty ? nil : path }
                 path.addLine(to: target)
                 current = target
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             case "h":
                 guard let x = scanner.next() else { return path.isEmpty ? nil : path }
                 current = CGPoint(x: base.x + x, y: current.y)
                 path.addLine(to: current)
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             case "v":
                 guard let y = scanner.next() else { return path.isEmpty ? nil : path }
                 current = CGPoint(x: current.x, y: base.y + y)
                 path.addLine(to: current)
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             case "c":
                 guard let first = point(), let second = point(), let target = point()
                 else { return path.isEmpty ? nil : path }
                 path.addCurve(to: target, control1: first, control2: second)
                 current = target
                 lastCubicControl = second
-                lastQuadraticControl = nil
             case "s":
                 guard let second = point(), let target = point()
                 else { return path.isEmpty ? nil : path }
@@ -545,14 +538,6 @@ public enum SVGPathBuilder {
                 path.addCurve(to: target, control1: first, control2: second)
                 current = target
                 lastCubicControl = second
-                lastQuadraticControl = nil
-            case "t":
-                guard let target = point() else { return path.isEmpty ? nil : path }
-                let control = reflect(lastQuadraticControl, about: current)
-                path.addQuadCurve(to: target, control: control)
-                current = target
-                lastQuadraticControl = control
-                lastCubicControl = nil
             case "a":
                 guard let radiusX = scanner.next(), let radiusY = scanner.next(),
                       let rotation = scanner.next(), let largeArc = scanner.nextFlag(),
@@ -565,12 +550,10 @@ public enum SVGPathBuilder {
                 )
                 current = target
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             case "z":
                 path.closeSubpath()
                 current = subpathStart
                 lastCubicControl = nil
-                lastQuadraticControl = nil
             default:
                 return path.isEmpty ? nil : path
             }
