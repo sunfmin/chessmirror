@@ -128,6 +128,18 @@ import Testing
         }
     }
 
+    /// The confirm screen's line about squares the camera was not sure of: none when it was sure
+    /// of all of them, and otherwise counted, in the singular for one.
+    @Test func shakySquaresAreSummedUpOnlyWhenThereAreSome() throws {
+        let one: Set<Square> = [try #require(Square("c6"))]
+        let two: Set<Square> = [try #require(Square("c6")), try #require(Square("f6"))]
+        Speech.speaking(.english) {
+            #expect(Set<Square>().shakySummary == nil)
+            #expect(one.shakySummary == "1 square in orange is one it is unsure of")
+            #expect(two.shakySummary == "2 squares in orange are the ones it is unsure of")
+        }
+    }
+
     /// The side picker names who moves for a side by these: the two seats are told apart in
     /// words, and each one says its own word rather than the other's.
     @Test func eachSeatIsNamedForItself() {
