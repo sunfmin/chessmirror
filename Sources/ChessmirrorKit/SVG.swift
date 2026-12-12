@@ -546,13 +546,6 @@ public enum SVGPathBuilder {
                 current = target
                 lastCubicControl = second
                 lastQuadraticControl = nil
-            case "q":
-                guard let control = point(), let target = point()
-                else { return path.isEmpty ? nil : path }
-                path.addQuadCurve(to: target, control: control)
-                current = target
-                lastQuadraticControl = control
-                lastCubicControl = nil
             case "t":
                 guard let target = point() else { return path.isEmpty ? nil : path }
                 let control = reflect(lastQuadraticControl, about: current)
