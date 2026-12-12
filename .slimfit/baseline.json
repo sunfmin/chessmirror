@@ -152,6 +152,15 @@
       "function": "$s14ChessmirrorKit11SharedInboxV6sharedACSgvgZ",
       "hash": "5bbfb6cc87ff8017",
       "reason": "SharedInbox.shared answers only from the app group's container, which exists for a process entitled to group.com.sunfmin.chessmirror (the app and its share extension): on the host it is nil or a real folder in the user's Group Containers. What it decides is the real host's; the inbox's behaviour is held through init(url:) on a temporary folder in SharedInboxTests."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/Localization.swift",
+      "start": 215,
+      "end": 220,
+      "function": "$s14ChessmirrorKit6phrase33_236EC6394F81BBC359E1267A90A5C819LLySSSgSSF",
+      "hash": "032d82fa71d81858",
+      "reason": "The fallback to Chinese (docs/adr/0019) answers a key the spoken language's table lacks; LocalizationTests.everyLanguageSaysEverything forbids that in the shipped tables, so a fast test through localized() can run it only with a key no table has, which asserts nothing the fallback decides."
     }
   ],
   "measured": {
