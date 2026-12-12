@@ -69,13 +69,6 @@ public enum Intent: Hashable, Sendable {
         }
     }
 
-    public var target: Square? {
-        switch self {
-        case .claim(_, let square): square
-        case .unclear: nil
-        }
-    }
-
     public var label: String {
         switch self {
         case .claim(let verb, let square): "\(verb.label) \(square)"
