@@ -26,3 +26,33 @@ func usageStringsSayWhereThePicturesGo() throws {
         }
     }
 }
+
+/// The age rating answers `sharedLocation` false because the app never reads the location
+/// (docs/adr/0056). Reading it needs CoreLocation in some source and a location usage string in
+/// the Info.plist text, so neither may appear: in the package's and the app's sources, or in
+/// `App/project.yml` and anything under `App/` that is Info.plist text.
+@Test("no source imports CoreLocation and nothing asks for a location usage string")
+func theAppNeverReadsTheLocation() throws {
+    let root = URL(filePath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    var read = 0
+    for folder in ["Sources", "App"] {
+        let walk = try #require(
+            FileManager.default.enumerator(atPath: root.appending(path: folder).path)
+        )
+        for case let relative as String in walk {
+            let isSource = relative.hasSuffix(".swift")
+            let isInfo = relative.hasSuffix(".yml") || relative.hasSuffix(".plist")
+                || relative.hasSuffix("InfoPlist.strings")
+            guard isSource || isInfo else { continue }
+            let file = root.appending(path: "\(folder)/\(relative)")
+            let text = try String(contentsOf: file, encoding: .utf8)
+            read += 1
+            if isSource {
+                #expect(!text.contains("import CoreLocation"), "\(folder)/\(relative) reads the location")
+            }
+            #expect(!text.contains("NSLocation"), "\(folder)/\(relative) asks for the location")
+        }
+    }
+    #expect(read > 100, "the walk found the sources: \(read) files")
+}
