@@ -32,7 +32,8 @@ stray=$(printf '%s\n' "$found" | grep -v 'StockfishDotprod::' || true)
 # and only those, as the toolchain's own archive names them, are not the engine's business.
 if [ -n "$stray" ] && nm "$binary" 2>/dev/null | grep -q ' ___llvm_profile_runtime$'; then
     runtime="$(xcrun clang -print-resource-dir)/lib/darwin/libclang_rt.profile_osx.a"
-    names=$(mktemp)
+    names=$(mktemp "${TMPDIR:-/tmp}/chessmirror-dotprod.XXXXXX")
+    trap 'rm -f "$names"' EXIT
     nm "$runtime" | awk '$2 ~ /^[Tt]$/ { print "<" $3 ">:" }' > "$names"
     stray=$(printf '%s\n' "$stray" | grep -vxF -f "$names" || true)
     rm -f "$names"

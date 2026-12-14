@@ -18,13 +18,23 @@ cd "$(dirname "$0")/.."
 # The suites that read the footprint: the only tests that run alone.
 alone='RecognitionMemoryTests'
 
+# Scratch directories go under $TMPDIR, named for this repo, and the trap removes them however the
+# run ends (a pass, a failure or a signal): a gate leaves nothing in the shared temporary directory.
+parts=
+kept=
+trap 'rm -rf "$parts" "$kept"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+scratch() { mktemp -d "${TMPDIR:-/tmp}/chessmirror-test.XXXXXX"; }
+
 xunit=
 if [ "${1:-}" = --xunit-output ]; then
     xunit=$2
     shift 2
 fi
 if [ -n "$xunit" ]; then
-    parts=$(mktemp -d)
+    parts=$(scratch)
     alone_xunit="--xunit-output $parts/alone.xml"
     beside_xunit="--xunit-output $parts/beside.xml"
 else
@@ -38,7 +48,7 @@ alone_rc=$?
 # Each `swift test` empties the coverage directory before it runs, so the first run's counters
 # are kept aside and put back: the gate's one coverage report is of both runs.
 codecov=.build/release/codecov
-kept=$(mktemp -d)
+kept=$(scratch)
 cp "$codecov"/*.profraw "$kept" 2>/dev/null
 # shellcheck disable=SC2086
 CHESSMIRROR_TESTS_SIDE_BY_SIDE=1 swift test -c release --skip "$alone" $beside_xunit "$@"
