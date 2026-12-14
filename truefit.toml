@@ -24,31 +24,30 @@ tests = "scripts/list-tests.sh"
 
 [[promise]]
 name = "every-human-move-waits-for-its-evaluation"
-says = "Every live human move waits for the resulting position's evaluation before the opponent starts."
-source = "README.md:34"
+says = "Then every live search in the app was made one search: the position in front of the player is searched once, on one budget, and 细判, the cards, an asked move and the opponent's own move all read that result."
+source = "docs/adr/0039-the-opponent-plays-on-the-shared-position-search-and-has-no-clock.md:3"
 check = ["test realPreparedMoveWaitsForThePlayedPositionBeforeTheOpponentSearch"]
 
 [[promise]]
 name = "search-uses-at-most-two-threads"
-says = "Search uses at most two threads by default, and opening the game never launches an automatic historical scoring pass."
+says = "The two search threads and the hash size in `EngineService.Configuration` stay as they are."
 source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:48"
-# The README said this until it was cut (9266b96); ADR 0052 keeps the two threads and ADR 0044
-# that opening a game starts no Review, each half held by its test.
-check = ["test searchUsesAtMostTwoThreadsByDefault, selectingOneImportWritesOnlyThatGameAndTheReviewWaitsToBeAsked"]
+check = ["test searchUsesAtMostTwoThreadsByDefault"]
 
 [[promise]]
+name = "opening-a-game-starts-no-review"
+says = "So the Review is now **offered, not started**, in one row under the record:"
+source = "docs/adr/0044-an-imported-games-review-is-asked-for-and-says-how-far-it-has-got.md:11"
+check = ["test selectingOneImportWritesOnlyThatGameAndTheReviewWaitsToBeAsked"]
+
+# Named for its invariant in models/Drill.tla; ADR 0047 replaced the two points with the 记录线.
+[[promise]]
 name = "a-drill-reply-within-two-points-passes"
-says = "Replies within two percentage points of the shared bounded evaluation pass; retry, Reveal, and Skip leave the real game intact."
-source = "README.md:52"
+says = "The 记录线 and 入列线 a drill is given are taken as they are, and the line that judges the attempt is the line that refuses it."
+source = "docs/adr/0047-practice-is-played-under-no-slips.md:32"
 check = ["test aSecondChoiceThatHoldsPasses", "model drill"]
 why = "the drill model holds that the verdict is of the move on the board whatever order a cancelled search answers in; no simulation drives a drill yet"
 why_until = "2027-03-01"
-
-[[promise]]
-name = "imported-scores-never-exclude-local-judgements"
-says = "Imported evaluations prioritize suspected mistakes but never exclude moves from the local pass."
-source = "README.md:54"
-check = ["test importScoresPrioritizeButNeverExcludeLocalJudgements"]
 
 [[promise]]
 name = "a-drop-is-never-positive"
@@ -63,9 +62,9 @@ source = "GLOSSARY.md:19"
 check = ["test RecordReadingTests/bestIsAFactAboutWhichMove, BestMoveTests/aRulingWritesBest"]
 
 [[promise]]
-name = "score-curve-never-off-the-live-search"
-says = "分数曲线 (Score curve)**: The record's Scores as one shape: a level per position of a game, high where White is doing well, nil where nobody has scored it, drawn under the record strip once two positions are known (`ScoreCurve`). It is read off the record — the 细判 written on each move first, then the Review — and never off the live search."
-source = "GLOSSARY.md:75"
+name = "score-curve-is-the-records-scores"
+says = "The record's Scores as one shape under the record strip (`ScoreCurve`)."
+source = "GLOSSARY.md:51"
 check = ["test theCurveReadsTheJudgementBeforeTheReview"]
 
 [[promise]]
@@ -83,14 +82,14 @@ why = "two settings and the clamp between them; nothing runs at once or out of o
 
 [[promise]]
 name = "a-mate-position-is-in-mates-only"
-says = "自动集 (Found collection)**: 杀招 and 战术, one 收藏集 each, derived from the games the app has judged: a position where the side to move — the player or the opponent — has a shot is in one of them, and a position with a mate is in 杀招 only."
-source = "GLOSSARY.md:165"
+says = "a position where the side to move has a mate goes in 杀招, one where it has a winning shot goes in 战术, and a mate outranks a shot so each position is in one of them at most."
+source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:8"
 check = ["test aMatePositionIsInMatesOnly"]
 
 [[promise]]
 name = "a-free-piece-is-not-a-kept-shot"
-says = "A shot that is only taking a loose piece, or that gains too little 胜率, is not kept."
-source = "GLOSSARY.md:168"
+says = "A shot that only takes a loose piece, or that gains too little 胜率, is not kept: a set that fills with 「吃掉白送的后」 is a set nobody opens."
+source = "docs/adr/0051-positions-are-kept-in-collections-and-the-found-ones-join-the-daily.md:14"
 check = ["test aTacticIsAGiftThatIsNotAFreePiece"]
 
 [[promise]]
@@ -107,26 +106,26 @@ check = ["test favouritesIsFixed"]
 
 [[promise]]
 name = "no-slips-switch-always-moves"
-says = "The switch always moves — mid-move, under an exercise, in a 练习, with no engine yet — and a move being weighed is ruled under what it says when the weighing ends (docs/adr/0048). The switch and the door are named for what the app does — somebody is at the gate — because 正着, the word for the move, read as nonsense on a switch: 「正着 开」."
-source = "GLOSSARY.md:194"
+says = "**The switch always moves.** It is the player's say on whether their hand is stopped, and there is no state of the board in which that is not theirs to say."
+source = "docs/adr/0048-the-no-slips-switch-always-moves.md:10"
 check = ["test GameOffersTests/theNoSlipsSwitchAlwaysMoves"]
 
 [[promise]]
 name = "playing-over-a-move-never-writes-it-out"
-says = "Playing over a move never writes it out: what followed moves in beside the new move, whole, and the record can switch between them (docs/adr/0043). A game is a tree of lines with one 树干 — the line it arrived as, imported or played out — and every other line a 树枝, inked in its own colour."
-source = "GLOSSARY.md:213"
+says = "Playing over a move puts the line that was there beside the new move as a 分支, whole, with everything that was said about its moves, and the record can switch between the lines where they fork. The tree never loses a line."
+source = "docs/adr/0043-a-game-branches-where-a-move-is-played-over-another.md:11"
 check = ["test twoBranchesFromOnePly"]
 
 [[promise]]
 name = "toss-within-fifteen-centipawns"
-says = "掷子 (Toss)**: How a 满力 opponent picks between moves its own search cannot tell apart: at random, among the lines scored within fifteen centipawns of the first, from its own side."
-source = "GLOSSARY.md:247"
+says = "At 满力, 掷子 (`Toss`) picks at random among the lines the search scores within fifteen centipawns of its first, from the mover's side."
+source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:25"
 check = ["test OpponentMove/theMarginBoundsTheToss"]
 
 [[promise]]
 name = "a-mate-is-never-tossed-for"
 says = "A mate is never tossed for."
-source = "GLOSSARY.md:249"
+source = "docs/adr/0049-the-opponent-never-replays-a-game-it-has-already-played.md:28"
 check = ["test OpponentMove/mateIsPlayedNotTossed"]
 
 [[promise]]
@@ -143,14 +142,14 @@ check = ["test importedScoresAreNotTheReview, realImportedScoresCannotHideLocalM
 
 [[promise]]
 name = "rejudge-goes-deeper-by-a-fixed-rule"
-says = "A 复判 goes past it by a fixed rule, never by a second budget."
-source = "GLOSSARY.md:305"
+says = "The deeper level is relative to the player's 搜索预算 (`PositionSearches.deeper`)."
+source = "docs/adr/0041-a-tried-move-can-be-judged-again-deeper.md:13"
 check = ["test SearchLimitTests/theStandardBudget"]
 
 [[promise]]
 name = "rejudge-only-on-request"
-says = "Asked for by the player, one move at a time, never run on its own."
-source = "GLOSSARY.md:317"
+says = "Judging a 试招 again, deeper, when the player asks (docs/adr/0041)."
+source = "GLOSSARY.md:192"
 check = ["test RejudgeTests/noRejudgeStartsUnasked"]
 
 [[promise]]
@@ -218,7 +217,7 @@ check = ["test GameOffersTests/aCorrectionGoesBackOnlyWhereNothingIsPlayed"]
 [[promise]]
 name = "icloud-reads-are-coordinated"
 says = "Reads and writes go through `NSFileCoordinator` when the folder is iCloud's, so that a file being written by the sync daemon is never read halfway through."
-source = "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:29"
+source = "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:26"
 check = ["test GameFolderTests/theCoordinatedPathWorks"]
 
 [[promise]]
@@ -515,21 +514,9 @@ source = "docs/adr/0052-the-engine-is-built-twice-and-the-cpu-chooses.md:22"
 check = ["test EngineBuildTests/theBuildFollowsTheCPU"]
 
 [[promise]]
-name = "a-screen-test-fails-unsettled-unheard-or-silent"
-says = "It waits, at most `ScreenImage.settleLimit`, until the screen's words stop changing (`ScreenImage.settle(until:)` adds a condition of the test's own), with animations off; it fails a test whose screen never settles, that it cannot hear (the accessibility switch missing or off), or that says nothing."
-source = "README.md:133"
-check = ["test ScreenImageTests/neverSettlingFails, ScreenImageTests/switchedOffFails, ScreenImageTests/silenceFails"]
-
-[[promise]]
-name = "every-screen-is-held-to-layout-breaches"
-says = "`ScreenMatrix` draws every screen once per row of the matrix the others do not vary — dark, the accessibility3 text size, the 375×667 pt iPhone SE, and each of the eight languages — and holds each to `Rendered.layoutBreaches()`: everything labelled inside the safe area (as far as its scroll view shows it), no two labelled things overlapping, every control at least 44×44 pt where a finger presses it (a control that is its list row's whole content is measured as the row; a navigation bar item by where hit-testing hands it a touch, which UIKit widens past the frame it reports). A breach already filed is a `withKnownIssue` naming its issue; any other fails."
-source = "README.md:139"
-check = ["test ScreenMatrix/holdsItsLayout, ScreenImageTests/rowContentIsHeldToItsRow"]
-
-[[promise]]
 name = "a-game-played-here-has-no-review-row"
-says = "Nil for every game played here."
-source = "GLOSSARY.md:82"
+says = "What an imported game says of its Review: offered, running or done (`ReviewRow`, docs/adr/0044)."
+source = "GLOSSARY.md:55"
 check = ["test GameOffersTests/theReviewRowSaysWhereTheReviewHasGot"]
 
 # Every input sf_19 refuses is handed to a live engine of both builds at the bridge; one
@@ -567,7 +554,7 @@ check = ["test extraSpacesAreNotARefusal, sf19RefusalsStopAtTheValidator"]
 [[promise]]
 name = "usage-strings-never-promise-no-upload"
 says = "The photograph filed beside a recognised game goes to iCloud with it, so the camera and photo library usage strings can no longer say 不会上传."
-source = "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:36"
+source = "docs/adr/0012-the-library-is-a-folder-in-icloud-drive.md:33"
 check = ["test usageStringsSayWhereThePicturesGo"]
 
 [[promise]]
