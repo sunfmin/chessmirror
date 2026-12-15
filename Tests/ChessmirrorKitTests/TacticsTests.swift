@@ -42,6 +42,17 @@ import ChessmirrorKitTesting
         #expect(shot.sentence.contains("后"))
     }
 
+    /// Nc7 hits three rooks, none guarding another and with no check, so none outranks the rest: the squares'
+    /// own order decides, or the sentence would change from one run to the next with a Set's.
+    @Test("forked pieces of one kind are named in the order of their squares")
+    func aForkOfEqualsIsNamedInSquareOrder() throws {
+        let game = try game("r7/7k/4r3/1N1r4/8/8/8/6K1 w - - 0 1")
+        let shot = try #require(Tactic.proposed(in: game))
+        #expect(shot.move.uci == "b5c7")
+        #expect(shot.sentence == "Nc7 同时打了d5 的车和e6 的车")
+        #expect(shot.intent == .claim(.attack, try #require(Square("e6"))))
+    }
+
     @Test("a mate outranks a winning capture, and is named as a mate")
     func mateBeatsACapture() throws {
         // Qxh5 wins a loose rook; Ra8 mates on the back rank. The mate is the shot.

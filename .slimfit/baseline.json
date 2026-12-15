@@ -1,13 +1,13 @@
 {
   "suites": {
     "swift": {
-      "prod_lines": 12548,
-      "test_lines": 14749,
-      "tests": 841,
+      "prod_lines": 12519,
+      "test_lines": 14888,
+      "tests": 850,
       "failures": 0,
       "test_seconds": 92.959,
-      "covered_lines": 9694,
-      "uncovered_lines": 321
+      "covered_lines": 9727,
+      "uncovered_lines": 259
     }
   },
   "loosened": [],
@@ -161,12 +161,39 @@
       "function": "$s14ChessmirrorKit6phrase33_236EC6394F81BBC359E1267A90A5C819LLySSSgSSF",
       "hash": "032d82fa71d81858",
       "reason": "The fallback to Chinese (docs/adr/0019) answers a key the spoken language's table lacks; LocalizationTests.everyLanguageSaysEverything forbids that in the shipped tables, so a fast test through localized() can run it only with a key no table has, which asserts nothing the fallback decides."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameFolder.swift",
+      "start": 52,
+      "end": 56,
+      "function": "$s14ChessmirrorKit10GameFolderC5local10Foundation3URLVvpZfiAGyXEfU_",
+      "hash": "805a5224ef2fb0e3",
+      "reason": "GameFolder.local is the real Documents/Games of whoever runs it, made on first use: a process-wide constant with no seam, so a test on the host could only create a folder in the user's own Documents and repeat the path. The app's GameLibrary() opens on it; what a GameFolder does with its local folder is held through init(url:) on temporary folders in GameFolderTests."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/PlayerSettings.swift",
+      "start": 196,
+      "end": 200,
+      "function": "$s14ChessmirrorKit14PlayerSettingsC7installyyF",
+      "hash": "f5a9ec43caf21fbe",
+      "reason": "install() writes the process-wide search budget and language, once, as the app starts (ChessmirrorApp). The kit's tests run side by side in one process and read both, so a test that installed settings other than the defaults would change them under the others, and one that installed the defaults would assert nothing. The values it hands over are held by PlayerSettingsTests without installing them."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKitTesting/Speaking.swift",
+      "start": 39,
+      "end": 43,
+      "function": "$s21ChessmirrorKitTesting8SpeakingV12provideScope3for8testCase10performingy0C04TestV_AJ0I0VSgyyYaYbKXEtYaKFyyYaKXEfU_",
+      "hash": "c906ab70ee9b3a98",
+      "reason": "The drawing half of the Speaking trait, used by the app's serialized ScreenTests (.drawing(in:)), which slimfit's swift suite does not measure. It sets the process-wide language for SwiftUI's layout pass outside the task; the kit's tests run side by side, so one using it would change the language under the others."
     }
   ],
   "measured": {
     "swift": {
-      "uncovered_lines": 321,
-      "test_seconds": 119.023
+      "uncovered_lines": 259,
+      "test_seconds": 122.345
     }
   }
 }

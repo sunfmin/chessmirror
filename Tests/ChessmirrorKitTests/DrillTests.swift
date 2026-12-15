@@ -242,6 +242,34 @@ func theDrillRulesItsOwnAttempt() async throws {
     }
 }
 
+/// An attempt the engine could not judge has no ruling to land: the session goes back to the
+/// question, and the question is still open to an answer.
+@MainActor
+@Test("a move the drill could not judge comes back off the session's board, and can be played again")
+func anUnjudgedAttemptReopensTheQuestion() async throws {
+    let scripted = ScriptedEngine([Analysis(depth: 19, lines: [
+        Line(score: .centipawns(0), uciMoves: ["b8c6"], san: ["Nc6"])
+    ], isPartial: true)])
+    let log = temporaryLog()
+    defer { try? FileManager.default.removeItem(at: log.url) }
+    let drill = try #require(Drill(position: afterNf3, engine: scripted, log: log))
+    let session = GameSession.practising(drill, engine: scripted)
+    defer { session.suspend() }
+    let question = session.game
+    let move = try #require(question.state.move(matching: "b8c6"))
+
+    session.play(move)
+    #expect(session.game.uciMoves == ["b8c6"], "on the board while it is weighed")
+    await session.settled()
+
+    #expect(drill.couldNotJudge)
+    #expect(session.game == question, "no ruling, so the move does not stand")
+    #expect(session.cursor == 0, "and the eye is on the question, not past the end of the game")
+    #expect(session.refused == nil, "nor was it refused: nobody knows what it cost")
+    session.play(move)
+    #expect(session.game.uciMoves == ["b8c6"], "the question takes an answer again")
+}
+
 @MainActor
 @Test("both a pass and a fail say why, and only the fail names the engine's move")
 func everyAttemptIsToldSomething() async throws {
