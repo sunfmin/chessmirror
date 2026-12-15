@@ -179,6 +179,15 @@
       "function": "$s14ChessmirrorKit14PlayerSettingsC7installyyF",
       "hash": "f5a9ec43caf21fbe",
       "reason": "install() writes the process-wide search budget and language, once, as the app starts (ChessmirrorApp). The kit's tests run side by side in one process and read both, so a test that installed settings other than the defaults would change them under the others, and one that installed the defaults would assert nothing. The values it hands over are held by PlayerSettingsTests without installing them."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKitTesting/Speaking.swift",
+      "start": 39,
+      "end": 43,
+      "function": "$s21ChessmirrorKitTesting8SpeakingV12provideScope3for8testCase10performingy0C04TestV_AJ0I0VSgyyYaYbKXEtYaKFyyYaKXEfU_",
+      "hash": "c906ab70ee9b3a98",
+      "reason": "The drawing half of the Speaking trait, used by the app's serialized ScreenTests (.drawing(in:)), which slimfit's swift suite does not measure. It sets the process-wide language for SwiftUI's layout pass outside the task; the kit's tests run side by side, so one using it would change the language under the others."
     }
   ],
   "measured": {
