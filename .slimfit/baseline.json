@@ -161,6 +161,15 @@
       "function": "$s14ChessmirrorKit6phrase33_236EC6394F81BBC359E1267A90A5C819LLySSSgSSF",
       "hash": "032d82fa71d81858",
       "reason": "The fallback to Chinese (docs/adr/0019) answers a key the spoken language's table lacks; LocalizationTests.everyLanguageSaysEverything forbids that in the shipped tables, so a fast test through localized() can run it only with a key no table has, which asserts nothing the fallback decides."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameFolder.swift",
+      "start": 52,
+      "end": 56,
+      "function": "$s14ChessmirrorKit10GameFolderC5local10Foundation3URLVvpZfiAGyXEfU_",
+      "hash": "805a5224ef2fb0e3",
+      "reason": "GameFolder.local is the real Documents/Games of whoever runs it, made on first use: a process-wide constant with no seam, so a test on the host could only create a folder in the user's own Documents and repeat the path. The app's GameLibrary() opens on it; what a GameFolder does with its local folder is held through init(url:) on temporary folders in GameFolderTests."
     }
   ],
   "measured": {
