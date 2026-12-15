@@ -170,6 +170,15 @@
       "function": "$s14ChessmirrorKit10GameFolderC5local10Foundation3URLVvpZfiAGyXEfU_",
       "hash": "805a5224ef2fb0e3",
       "reason": "GameFolder.local is the real Documents/Games of whoever runs it, made on first use: a process-wide constant with no seam, so a test on the host could only create a folder in the user's own Documents and repeat the path. The app's GameLibrary() opens on it; what a GameFolder does with its local folder is held through init(url:) on temporary folders in GameFolderTests."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/PlayerSettings.swift",
+      "start": 196,
+      "end": 200,
+      "function": "$s14ChessmirrorKit14PlayerSettingsC7installyyF",
+      "hash": "f5a9ec43caf21fbe",
+      "reason": "install() writes the process-wide search budget and language, once, as the app starts (ChessmirrorApp). The kit's tests run side by side in one process and read both, so a test that installed settings other than the defaults would change them under the others, and one that installed the defaults would assert nothing. The values it hands over are held by PlayerSettingsTests without installing them."
     }
   ],
   "measured": {
