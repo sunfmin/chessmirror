@@ -191,11 +191,6 @@ extension GameSession {
         switch practice.take(move) {
         case .refused:
             return
-        case .unjudged(let played):
-            game = played
-            cursor = game.plies.count
-            save()
-            retune()
         case .judging(let played):
             game = played
             cursor = game.plies.count
