@@ -91,25 +91,6 @@ struct ImportSheet: View {
                 }
             }
         }
-        .confirmationDialog(
-            localized("import.trackSide"),
-            isPresented: Binding(
-                get: { choosingSide != nil },
-                set: { if !$0 { choosingSide = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: choosingSide
-        ) { chapter in
-            ForEach([PieceColour.white, .black], id: \.self) { side in
-                Button("\(side.label) · \(chapter.pgn.playerName(side) ?? "?")") {
-                    if let entry = session.open(chapter, into: library, tracking: side) {
-                        onOpen?(entry)
-                        dismiss()
-                    }
-                }
-            }
-            Button(localized("cancel"), role: .cancel) { choosingSide = nil }
-        }
     }
 
     // ------------------------------------------------------------------ parts
@@ -348,6 +329,27 @@ struct ImportSheet: View {
         .buttonStyle(.plain)
         .accessibilityLabel(row.spoken)
         .accessibilityValue(row.status)
+        // On the row it asks about, so where the system draws the question as a popover (iOS
+        // 27.3 does on a phone) it points at the game pressed, not at the middle of the sheet.
+        .confirmationDialog(
+            localized("import.trackSide"),
+            isPresented: Binding(
+                get: { choosingSide?.id == chapter.id },
+                set: { if !$0 { choosingSide = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: choosingSide
+        ) { chapter in
+            ForEach([PieceColour.white, .black], id: \.self) { side in
+                Button("\(side.label) · \(chapter.pgn.playerName(side) ?? "?")") {
+                    if let entry = session.open(chapter, into: library, tracking: side) {
+                        onOpen?(entry)
+                        dismiss()
+                    }
+                }
+            }
+            Button(localized("cancel"), role: .cancel) { choosingSide = nil }
+        }
     }
 
     /// What went wrong, and the one thing there is to do about it. The wording comes with
