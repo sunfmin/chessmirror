@@ -580,18 +580,25 @@ enum ScreenImage {
         return view
     }
 
-    /// The frame, in `root`'s points, of the list row `frame` is the whole content of: the row's
-    /// cell less its content's layout margins, to the point. Nil for anything else — a small
-    /// button beside a row's text is not its row's content, and is pressed only where it is.
+    /// The frame, in `root`'s points, of the list row `frame` is the whole content of: across, the
+    /// row's cell less its content's layout margins, to the point; down, inside those margins and
+    /// centred in them, to the point. Nil for anything else — a small button beside a row's text
+    /// is not its row's content, and is pressed only where it is.
+    ///
+    /// Down is held to the centre, not to the margins' edges, because the runtimes put the row's
+    /// vertical inset in different places: iOS 27.2's cell content view has it as its top and
+    /// bottom margins, 27.3's has none and SwiftUI insets the content itself (a picker 34 pt in a
+    /// 52 pt row on both).
     private static func row(filledBy frame: CGRect, of object: NSObject, in root: UIView) -> CGRect? {
         var ancestor = view(of: object)
         while let current = ancestor, !(current is UICollectionViewCell) { ancestor = current.superview }
         guard let cell = ancestor as? UICollectionViewCell else { return nil }
         let content = cell.contentView
         let inside = root.convert(content.bounds.inset(by: content.layoutMargins), from: content)
-        let close = abs(inside.minX - frame.minX) <= 1 && abs(inside.maxX - frame.maxX) <= 1
-            && abs(inside.minY - frame.minY) <= 1 && abs(inside.maxY - frame.maxY) <= 1
-        return close ? root.convert(cell.bounds, from: cell) : nil
+        let across = abs(inside.minX - frame.minX) <= 1 && abs(inside.maxX - frame.maxX) <= 1
+        let down = frame.minY >= inside.minY - 1 && frame.maxY <= inside.maxY + 1
+            && abs(inside.midY - frame.midY) <= 1
+        return across && down ? root.convert(cell.bounds, from: cell) : nil
     }
 
     private static func harvest(
