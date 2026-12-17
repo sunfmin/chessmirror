@@ -259,6 +259,39 @@ import ChessmirrorKitTesting
         #expect(session.game.plies.count == 4)
     }
 
+    /// Walking back onto a position a card's Stint already searched, the finder reads that
+    /// Analysis: the shot is named at once, the probe is over, and nothing is searched again.
+    @Test("walking back onto a searched position names its shot from the Analysis in hand")
+    func aSearchedPositionIsProbedFromWhatIsInHand() async throws {
+        let game = try opening()
+        let engine = ScriptedEngine(
+            [],
+            byPosition: [
+                game.state.fen: Analysis(
+                    depth: 10,
+                    lines: [
+                        Line(score: .centipawns(300), uciMoves: ["f1c4"], san: ["Bc4"]),
+                        Line(score: .centipawns(20), uciMoves: ["d2d4"], san: ["d4"]),
+                    ]
+                )
+            ]
+        )
+        let session = GameSession.fresh(game)
+        session.attach(engine: engine, library: nil)
+        session.adviseForCard()
+        await hop()
+        session.setFindingTactics(true)
+        session.jump(toPly: 2)
+        await hop()
+        let searches = engine.searchCount
+
+        session.jump(toPly: 4)
+        #expect(session.tactic?.san == "Bc4", "the rules name nothing here; the Analysis in hand does")
+        #expect(!session.isProbingTactics, "and the probe is over the moment it began")
+        await hop()
+        #expect(engine.searchCount == searches, "nothing was searched for it")
+    }
+
     /// Jumping the record and opening 杀招 is the asking. The search is the shared bounded one,
     /// so when it ends 正在算 must end with it: a leftover task would keep the card spinning, and
     /// a later swipe onto 要害 would think the engine was still busy.
