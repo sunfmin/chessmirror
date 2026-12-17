@@ -188,6 +188,15 @@
       "function": "$s21ChessmirrorKitTesting8SpeakingV12provideScope3for8testCase10performingy0C04TestV_AJ0I0VSgyyYaYbKXEtYaKFyyYaKXEfU_",
       "hash": "c906ab70ee9b3a98",
       "reason": "The drawing half of the Speaking trait, used by the app's serialized ScreenTests (.drawing(in:)), which slimfit's swift suite does not measure. It sets the process-wide language for SwiftUI's layout pass outside the task; the kit's tests run side by side, so one using it would change the language under the others."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameFolder.swift",
+      "start": 231,
+      "end": 234,
+      "function": "$s14ChessmirrorKit10GameFolderC5fetchyy10Foundation3URLVF",
+      "hash": "101dfc042896cea7",
+      "reason": "GameFolder.fetch asks iCloud to download a file this device only knows the name of (FileManager.startDownloadingUbiquitousItem), and only when the folder is iCloud's; its effect is the sync daemon's, seen later by the metadata query, so a test on the host could only call it on a local folder, where the call is refused and swallowed, and assert nothing it decides. GameLibrary.fetchMissing calls it for each entry that is still downloading; isHere and the reads around it are held in GameFolderTests."
     }
   ],
   "measured": {
