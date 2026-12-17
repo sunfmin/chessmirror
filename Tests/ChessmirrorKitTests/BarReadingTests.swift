@@ -102,6 +102,24 @@ import Testing
         #expect(session.feedbackScore == change.after, "and the bar reads its number")
     }
 
+    /// A move that already carries its judgement (it stood under a ruling, or came from a file
+    /// with one) is badged from that judgement and the one before it, not searched again.
+    @Test func aJudgedMoveIsBadgedFromItsJudgement() async throws {
+        var game = try #require(Game(startFEN: PGN.standardStartFEN, uciMoves: ["e2e4", "e7e5"]))
+        game.setJudgement(.init(drop: 0, score: .centipawns(30), depth: 20), atPly: 0)
+        game.setJudgement(.init(drop: 4, score: .centipawns(45), depth: 20, best: true), atPly: 1)
+        let engine = ScriptedEngine([])
+        let session = GameSession.fresh(game, engine: engine)
+        defer { session.suspend() }
+        await session.measureLatestMoveChange()
+
+        #expect(session.moveChange == MoveChange(
+            before: .centipawns(30), after: .centipawns(45), isBest: true
+        ), "before from the move before it, after and 最佳 from its own judgement")
+        #expect(!engine.positions.contains(try #require(game.rewound(to: 1)).state.fen),
+                "the position it was played from is not searched to weigh it")
+    }
+
     /// Navigating the record is not a new move: the badge stays behind and the number falls to
     /// whatever the record says of the position the eye is on.
     @Test func walkingBackLeavesTheBadgeBehind() async throws {
