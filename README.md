@@ -63,7 +63,7 @@ xcodebuild -project Chessmirror.xcodeproj -scheme Chessmirror \
 
 ## Screen snapshots
 
-The screen tests render the real SwiftUI screens on a simulator leased from agent-xcode's pool
+The screen tests render the real SwiftUI screens on a simulator leased from simhangar's pool
 and write PNGs
 under `App/out/`, to look at as well as assert on; the script hands them, with the manifest
 the tests write beside them, to `lightbox add` when it is on the PATH. `lightbox.flows.json`

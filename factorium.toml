@@ -14,7 +14,7 @@
 # 134s at load 28-48; ScreenTests alone 316s cold (fresh DerivedData, at load 24-22, beside
 # another gate) and 301s warm (268s of it the tests, at load 11-5); the gate with them 328s
 # green at load 7-11 (318s red, a test failed on purpose).
-# Each run leases a simulator from agent-xcode's pool and releases it after, which resets it: a
+# Each run leases a simulator from simhangar's pool and releases it after, which resets it: a
 # lease is one run's alone, as two runs on one shared device killed each other's tests. The pool
 # keeps one booted between runs, so a run boots nothing. A run that made its own device paid a
 # first boot, 200+ processes at once, and on 2026-12-07 every load reading over 200 on this host
