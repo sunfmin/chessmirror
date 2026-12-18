@@ -1,14 +1,14 @@
 #!/bin/sh
 # The app's screen tests (App/ScreenTests, README.md's "Screen snapshots"), the way the gate runs
 # them: the project generated from App/project.yml, the app-hosted ScreenTests bundle on a
-# simulator leased from agent-xcode's pool and released after it, with this worktree's own
+# simulator leased from simhangar's pool and released after it, with this worktree's own
 # DerivedData, package checkout and result bundle, so two worktrees never build or test over each
 # other.
 #
 # Usage: scripts/screen-tests.sh [xcodebuild test options...]
 #   e.g. scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
-# By hand, hold the host's simulator slot as the gate does:
-#   factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh
+# By hand, hold a slot of the host's simulators as the gate does:
+#   factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh
 # The options are added after the gate's own. An -only-testing among them replaces the gate's
 # -only-testing:ScreenTests (xcodebuild runs the union of every -only-testing it is given).
 # On a failure it prints the failing tests' messages from the result bundle; the full log is
@@ -27,35 +27,37 @@ log=$out/xcodebuild.log
 results=$out/ScreenTests.xcresult
 rm -rf "$results"
 
-# A simulator leased from agent-xcode's pool (`agent-xcode simulator lease --help`): the pool's
-# default kind (the newest iOS runtime, the first iPhone this Xcode lists), booted once for this
-# user's gates and kept booted between them, so a run that finds it idle boots nothing. A lease
-# is this run's alone: on one shared simulator a second run kills the first's ("Test crashed with
-# signal kill before establishing connection", chessmirror#24). The lease answers once the device
-# has booted and answers, within the pool's bound, so a device that never boots fails here, not
-# in XCTest. The trap releases it on a pass, a failure, a timeout or a signal, which resets it to
-# what a fresh device has; a run killed past its trap (SIGKILL) leaves a lease whose holder is
-# gone, which the pool resets and leases again. How many runs lease at once is factorium's host
-# resource ios-simulator (factorium.toml's [gate]); by hand, run this through
-# `factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh`.
+# A simulator leased from simhangar's pool (`simhangar lease --help`): the pool's default kind
+# (the newest iOS runtime, the first iPhone it lists), trimmed of the system services no test
+# needs, booted once for this host's gates and kept booted between them, so a run that finds it
+# idle boots nothing. It names no `--needs` (`simhangar help needs`): the screen tests render the
+# app's own screens and reach no photos, contacts, push or other system feature. A lease is this
+# run's alone: on one shared simulator a second run kills the first's ("Test crashed with signal
+# kill before establishing connection", chessmirror#24). The lease answers once the device has
+# booted, within the pool's bound, so a device that never boots fails here, not in XCTest. The
+# trap releases it on a pass, a failure, a timeout or a signal, which resets it to what a fresh
+# device has; a run killed past its trap (SIGKILL) leaves a lease whose holder is gone, which the
+# pool resets and leases again. How many runs lease at once is factorium's host resource
+# simhangar (factorium.toml's [gate]), its slots simhangar's pool limit; by hand, run this through
+# `factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh`.
 udid=
 child=
 cleanup() {
     [ -n "$child" ] && kill "$child" 2>/dev/null
-    [ -z "$udid" ] || agent-xcode simulator release "$udid" > /dev/null || true
+    [ -z "$udid" ] || simhangar release "$udid" > /dev/null || true
 }
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 leased_at=$(date +%s)
-lease=$(agent-xcode simulator lease --holder $$ 2>&1) || true
-udid=$(printf '%s' "$lease" | sed -n 's/^{"udid":"\([^"]*\)"}$/\1/p')
+lease=$(simhangar lease --holder $$ 2>&1) || true
+udid=$(printf '%s' "$lease" | sed -n 's/.*"udid":"\([^"]*\)".*/\1/p')
 if [ -z "$udid" ]; then
-    echo "screen-tests: agent-xcode simulator lease leased no simulator: $lease" >&2
+    echo "screen-tests: simhangar lease leased no simulator: $lease" >&2
     exit 1
 fi
-echo "screen-tests: leased $udid in $(($(date +%s) - leased_at))s"
+echo "screen-tests: leased $udid from simhangar's pool in $(($(date +%s) - leased_at))s"
 
 # The run's pictures, passed or not, go to lightbox, where the owner looks them over: one batch
 # of App/out/, with the manifest ScreenImage writes beside them (App/out/lightbox.json: each
