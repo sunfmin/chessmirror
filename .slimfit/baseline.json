@@ -188,6 +188,24 @@
       "function": "$s21ChessmirrorKitTesting8SpeakingV12provideScope3for8testCase10performingy0C04TestV_AJ0I0VSgyyYaYbKXEtYaKFyyYaKXEfU_",
       "hash": "c906ab70ee9b3a98",
       "reason": "The drawing half of the Speaking trait, used by the app's serialized ScreenTests (.drawing(in:)), which slimfit's swift suite does not measure. It sets the process-wide language for SwiftUI's layout pass outside the task; the kit's tests run side by side, so one using it would change the language under the others."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameFolder.swift",
+      "start": 231,
+      "end": 234,
+      "function": "$s14ChessmirrorKit10GameFolderC5fetchyy10Foundation3URLVF",
+      "hash": "101dfc042896cea7",
+      "reason": "GameFolder.fetch asks iCloud to download a file this device only knows the name of (FileManager.startDownloadingUbiquitousItem), and only when the folder is iCloud's; its effect is the sync daemon's, seen later by the metadata query, so a test on the host could only call it on a local folder, where the call is refused and swallowed, and assert nothing it decides. GameLibrary.fetchMissing calls it for each entry that is still downloading; isHere and the reads around it are held in GameFolderTests."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/GameSession+Clock.swift",
+      "start": 39,
+      "end": 42,
+      "function": "$s14ChessmirrorKit11GameSessionC16standingProgressAC06SearchF0VSgvg",
+      "hash": "796b82174c5f9176",
+      "reason": "standingProgress falls back to the Analysis in hand only while searchProgress is nil and the Analysis is not: every door that sets the Analysis (record, recallCachedAnalysis) sets searchProgress from it in the same step, so the fallback is seen only in the gap between a search resetting searchProgress (the asked move, a card's Stint, prepareInterception) and that search's first snapshot, a main-actor hop later, which replays the same Depth. A fast test could run it but not hold the gap still to assert what it decides. The settled case is held by HandedValuesTests.theDepthPaidForOutlivesTheSearch."
     }
   ],
   "measured": {

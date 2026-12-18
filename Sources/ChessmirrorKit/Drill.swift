@@ -212,8 +212,6 @@ public struct DrillVerdict: Hashable, Sendable {
         case refused
         /// Landed and under 细判. Wait `settled()`, then read `ruling`.
         case judging(game: Game)
-        /// Landed with nothing measurable. Put the game back and write nothing.
-        case unjudged(game: Game)
     }
 
     /// The one move this drill is about. Everything after it is a settlement.
