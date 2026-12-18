@@ -19,8 +19,8 @@
 # keeps one booted between runs, so a run boots nothing. A run that made its own device paid a
 # first boot, 200+ processes at once, and on 2026-12-07 every load reading over 200 on this host
 # but 3% came in the 150s after one, 95% after two (factorium's heavy-run readings against each
-# device's first log). So the gate holds the host resource ios-simulator, one simulator run at a
-# time, waiting in factorium's queue, outside fast_limit.
+# device's first log). So the gate holds the host resource simhangar, whose slots mirror
+# simhangar's pool limit (`simhangar doctor` checks it), waiting in factorium's queue, outside fast_limit.
 # Split them into a slow gate of their own if the gate nears 900s. A run is bounded at 660s
 # (SCREEN_TESTS_LIMIT), because a simulator that never launches the tests hangs xcodebuild.
 
@@ -29,7 +29,7 @@ fast = "./gate.sh"
 fast_limit = 900
 slow = "./gate.sh"
 slow_limit = 900
-resources = ["ios-simulator"]
+resources = ["simhangar"]
 # Records only their own tool writes, never a landing by hand: docfit's; slimfit's, which only
 # `slimfit ratchet` writes (the gate's `slimfit check` only reads it); and truefit's model
 # records, which the gate's `truefit model` rewrites whole. A landing that conflicts only there takes proving's copy and lands as its gate left it (factorium SPEC §1.12).

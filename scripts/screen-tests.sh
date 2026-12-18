@@ -7,8 +7,8 @@
 #
 # Usage: scripts/screen-tests.sh [xcodebuild test options...]
 #   e.g. scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
-# By hand, hold the host's simulator slot as the gate does:
-#   factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh
+# By hand, hold a slot of the host's simulators as the gate does:
+#   factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh
 # The options are added after the gate's own. An -only-testing among them replaces the gate's
 # -only-testing:ScreenTests (xcodebuild runs the union of every -only-testing it is given).
 # On a failure it prints the failing tests' messages from the result bundle; the full log is
@@ -38,8 +38,8 @@ rm -rf "$results"
 # trap releases it on a pass, a failure, a timeout or a signal, which resets it to what a fresh
 # device has; a run killed past its trap (SIGKILL) leaves a lease whose holder is gone, which the
 # pool resets and leases again. How many runs lease at once is factorium's host resource
-# ios-simulator (factorium.toml's [gate]); by hand, run this through
-# `factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh`.
+# simhangar (factorium.toml's [gate]), its slots simhangar's pool limit; by hand, run this through
+# `factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh`.
 udid=
 child=
 cleanup() {

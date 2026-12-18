@@ -72,8 +72,8 @@ renamed in its test is renamed there too. `lightbox.excuses.json` says which scr
 flow, and why (`lightbox help flows`). From the repository root:
 
 ```bash
-factorium worker exclusive --resource host --resource ios-simulator -- scripts/screen-tests.sh
-factorium worker exclusive --resource host --resource ios-simulator -- \
+factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh
+factorium worker exclusive --resource host --resource simhangar -- \
   scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
 ```
 
