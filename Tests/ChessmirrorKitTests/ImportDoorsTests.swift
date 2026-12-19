@@ -75,6 +75,26 @@ import Testing
         #expect(doors.account == "sunfmin")
     }
 
+    /// A chip struck off is gone from that site's memory, the next sheet's included; the other
+    /// site's accounts stay, and the link door, which remembers no one, forgets no one.
+    @Test("forgetting an account strikes it off its own site's chips only")
+    func forgettingAnAccount() {
+        let memory = memory(remembering: ["sunfmin", "DrNykterstein"])
+        memory.remember("sunfmin", on: .chessCom)
+        let doors = ImportDoors(memory: memory)
+        doors.forget("DrNykterstein")
+        #expect(doors.remembered == ["sunfmin"])
+        #expect(ImportDoors(memory: memory).remembered == ["sunfmin"], "still gone next time")
+
+        doors.forget("sunfmin")
+        #expect(doors.remembered.isEmpty)
+        #expect(memory.names[.chessCom] == ["sunfmin"], "chess.com's sunfmin is another account")
+
+        doors.open(.link)
+        doors.forget("sunfmin")
+        #expect(memory.names[.chessCom] == ["sunfmin"])
+    }
+
     /// The door and the count used last are the ones the sheet opens on next time.
     @Test("the door and the count are remembered")
     func theDoorAndCountAreRemembered() {
