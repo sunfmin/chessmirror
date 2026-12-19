@@ -695,6 +695,10 @@ func emptyImportsSayWhy() {
     let share = PGNImport.Error.unreadableShare.alert
     #expect(share.title == "这条分享链接读不出来")
     #expect(share.message.contains("重新复制"))
+
+    let archives = PGNImport.Error.unreadableArchives(.chessCom, "sunfmin").alert
+    #expect(archives.title == "读不到 sunfmin 的对局列表")
+    #expect(archives.message.hasPrefix("chess.com 回了东西，但不是 sunfmin 的对局列表"))
 }
 
 @MainActor
