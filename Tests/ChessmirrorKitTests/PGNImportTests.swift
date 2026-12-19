@@ -691,6 +691,10 @@ func emptyImportsSayWhy() {
     let noGames = PGNImport.Error.noGames(.chessCom, "sunfmin").alert
     #expect(noGames.title == "sunfmin 在 chess.com 上没有对局", "the name first, then the site")
     #expect(noGames.message.contains("最近几个月没下过棋"))
+
+    let share = PGNImport.Error.unreadableShare.alert
+    #expect(share.title == "这条分享链接读不出来")
+    #expect(share.message.contains("重新复制"))
 }
 
 @MainActor
