@@ -683,6 +683,28 @@ func statusesAreNamed() throws {
     #expect(PGNImport.Error.unknownPlayer(.lichess, "nobody").alert.title.contains("lichess 上没有 nobody"))
 }
 
+/// The silences of an import — an account with no games, a share link cut short, a list of
+/// months the site garbled, a download with no game in it — each say which one it was, with the
+/// site and the name in their places, never one another's words.
+@Test("each way an import comes back empty says which way, naming the site and the account", .speaking(.chinese))
+func emptyImportsSayWhy() {
+    let noGames = PGNImport.Error.noGames(.chessCom, "sunfmin").alert
+    #expect(noGames.title == "sunfmin 在 chess.com 上没有对局", "the name first, then the site")
+    #expect(noGames.message.contains("最近几个月没下过棋"))
+
+    let share = PGNImport.Error.unreadableShare.alert
+    #expect(share.title == "这条分享链接读不出来")
+    #expect(share.message.contains("重新复制"))
+
+    let archives = PGNImport.Error.unreadableArchives(.chessCom, "sunfmin").alert
+    #expect(archives.title == "读不到 sunfmin 的对局列表")
+    #expect(archives.message.hasPrefix("chess.com 回了东西，但不是 sunfmin 的对局列表"))
+
+    let unreadable = PGNImport.Error.noReadableGames.alert
+    #expect(unreadable.title == "没有能读出来的棋局")
+    #expect(unreadable.message.contains("没有一局能读出来"))
+}
+
 @MainActor
 @Test("an unavailable game is an honest error, and a bad username never reaches the network")
 func honestFailures() async throws {
