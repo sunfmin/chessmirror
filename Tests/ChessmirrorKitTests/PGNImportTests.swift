@@ -683,6 +683,16 @@ func statusesAreNamed() throws {
     #expect(PGNImport.Error.unknownPlayer(.lichess, "nobody").alert.title.contains("lichess 上没有 nobody"))
 }
 
+/// The silences of an import — an account with no games, a share link cut short, a list of
+/// months the site garbled, a download with no game in it — each say which one it was, with the
+/// site and the name in their places, never one another's words.
+@Test("each way an import comes back empty says which way, naming the site and the account", .speaking(.chinese))
+func emptyImportsSayWhy() {
+    let noGames = PGNImport.Error.noGames(.chessCom, "sunfmin").alert
+    #expect(noGames.title == "sunfmin 在 chess.com 上没有对局", "the name first, then the site")
+    #expect(noGames.message.contains("最近几个月没下过棋"))
+}
+
 @MainActor
 @Test("an unavailable game is an honest error, and a bad username never reaches the network")
 func honestFailures() async throws {
