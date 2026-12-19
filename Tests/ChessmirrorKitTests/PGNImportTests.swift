@@ -699,6 +699,10 @@ func emptyImportsSayWhy() {
     let archives = PGNImport.Error.unreadableArchives(.chessCom, "sunfmin").alert
     #expect(archives.title == "读不到 sunfmin 的对局列表")
     #expect(archives.message.hasPrefix("chess.com 回了东西，但不是 sunfmin 的对局列表"))
+
+    let unreadable = PGNImport.Error.noReadableGames.alert
+    #expect(unreadable.title == "没有能读出来的棋局")
+    #expect(unreadable.message.contains("没有一局能读出来"))
 }
 
 @MainActor
