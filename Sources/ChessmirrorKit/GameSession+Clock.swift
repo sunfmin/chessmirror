@@ -484,7 +484,7 @@ extension GameSession {
         // card even while the board stays silent (docs/adr/0040).
         if thinking != nil { return }
         analysis = snapshot
-        analysisByFen[viewed.state.fen] = snapshot
+        analysisByFen.store(snapshot, for: viewed.state.fen)
         if isFindingTactics { finder.confirm(in: viewed, analysis: snapshot) }
         // The Score stays here, on a snapshot belonging to a screen, and is not written into
         // the Game. It used to be — "provisional, a Review will overwrite it" — but a Game is

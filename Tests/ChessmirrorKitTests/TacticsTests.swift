@@ -120,6 +120,37 @@ import ChessmirrorKitTesting
         #expect(!confirmed.sentence.isEmpty)
     }
 
+    @Test("of two mates the rules name one, and the engine's other is still told as a mate")
+    func theEnginesOtherMateIsAMate() throws {
+        // The king is boxed in on h8: Ra8# and Rb8# both mate, and the rules name Ra8#.
+        let game = try game("7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1")
+        #expect(Tactic.proposed(in: game)?.move.uci == "a1a8")
+        let confirmed = try #require(
+            Tactic.confirmed(in: game, analysis: analysis([(.mate(in: 1), "b1b8", "Rb8#", [])]))
+        )
+        #expect(confirmed.move.uci == "b1b8")
+        #expect(confirmed.intent == .unclear)
+        #expect(confirmed.sentence == localized("tactic.mate", "Rb8#"))
+        #expect(confirmed.line == ["Rb8#"])
+    }
+
+    @Test("a unique line whose move reads as nothing in particular is told by its move alone")
+    func aUniqueLineOfNoIntentIsItsMove() throws {
+        // A king stepping on an empty board: none of the seven verbs carries it.
+        let game = try game("4k3/8/8/8/8/8/8/4K3 w - - 0 1")
+        let confirmed = try #require(
+            Tactic.confirmed(
+                in: game,
+                analysis: analysis([
+                    (.centipawns(300), "e1d1", "Kd1", []),
+                    (.centipawns(20), "e1f1", "Kf1", []),
+                ])
+            )
+        )
+        #expect(confirmed.intent == .unclear)
+        #expect(confirmed.sentence == "Kd1")
+    }
+
     @Test("a quiet preference of twenty centipawns is not a Tactic")
     func quietPreferenceIsNotATactic() throws {
         let game = try #require(Game(startFEN: PGN.standardStartFEN))

@@ -1,0 +1,7 @@
+{
+  "tree": "c4e2bcd2bc35404fbd97a227908be67594bcc9ac+d1fba762150c532c",
+  "picker": "codex:01a29935-c838-7341-b154-5330168a97c4:default",
+  "author": "claude-code:91ada722-2429-5a2f-8099-45be45722519:opus",
+  "none": "Reversing the eviction guard would empty the cache and trap on the first insertion, which the existing cache tests exercise directly.",
+  "added_lines": 7
+}
