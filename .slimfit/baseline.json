@@ -206,6 +206,15 @@
       "function": "$s14ChessmirrorKit11GameSessionC16standingProgressAC06SearchF0VSgvg",
       "hash": "796b82174c5f9176",
       "reason": "standingProgress falls back to the Analysis in hand only while searchProgress is nil and the Analysis is not: every door that sets the Analysis (record, recallCachedAnalysis) sets searchProgress from it in the same step, so the fallback is seen only in the gap between a search resetting searchProgress (the asked move, a card's Stint, prepareInterception) and that search's first snapshot, a main-actor hop later, which replays the same Depth. A fast test could run it but not hold the gap still to assert what it decides. The settled case is held by HandedValuesTests.theDepthPaidForOutlivesTheSearch."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKit/PositionSearches.swift",
+      "start": 163,
+      "end": 166,
+      "function": "$s14ChessmirrorKit16PositionSearchesC5start33_D39D8D675C3A1FCD9F58D48FE14AD373LL_4game6engine6budgetySS_AA4GameVAA6Engine_pAA12SearchBudgetOtFyyYacfU_",
+      "hash": "54fbcedcd63b421c",
+      "reason": "Runs only when a queued search is cancelled before it begins: a 复判 reader detaching (in a Task of its own) while an opponent re-reading a spent entry stays, before the search ahead finishes. No event of PositionSearches' interface marks that the detach has landed, so a fast test cannot settle the order; and what the lines decide is only that the engine is not started for a cancelled search, since finish(cancelled:) restarts it for the reader either way."
     }
   ],
   "measured": {
