@@ -12,7 +12,7 @@ private func answer(_ cp: Int) -> Analysis {
 
 @Test func whatWasPaidForIsHandedBack() {
     var cache = RecentAnalyses()
-    cache["a"] = answer(10)
+    cache.store(answer(10), for: "a")
 
     #expect(cache["a"] == answer(10))
     #expect(cache["b"] == nil)
@@ -21,7 +21,7 @@ private func answer(_ cp: Int) -> Analysis {
 @Test func theCacheDoesNotGrowPastItsBound() {
     var cache = RecentAnalyses()
     for position in 0..<(RecentAnalyses.capacity * 3) {
-        cache["position \(position)"] = answer(position)
+        cache.store(answer(position), for: "position \(position)")
     }
 
     #expect(cache.count == RecentAnalyses.capacity)
@@ -32,12 +32,12 @@ private func answer(_ cp: Int) -> Analysis {
 @Test func thePositionLongestUntouchedIsTheOneDropped() {
     var cache = RecentAnalyses()
     for position in 0..<RecentAnalyses.capacity {
-        cache["position \(position)"] = answer(position)
+        cache.store(answer(position), for: "position \(position)")
     }
     // The oldest is read, which makes it the newest thing touched.
     #expect(cache["position 0"] == answer(0))
 
-    cache["one more"] = answer(999)
+    cache.store(answer(999), for: "one more")
 
     #expect(cache["position 0"] == answer(0), "reading it kept it")
     #expect(cache["position 1"] == nil, "and the next-oldest is what went")

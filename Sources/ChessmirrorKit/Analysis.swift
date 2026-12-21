@@ -97,17 +97,14 @@ struct RecentAnalyses {
             touch(fen)
             return found
         }
-        set {
-            guard let newValue else {
-                byPosition[fen] = nil
-                order.removeAll { $0 == fen }
-                return
-            }
-            byPosition[fen] = newValue
-            touch(fen)
-            while order.count > Self.capacity {
-                byPosition[order.removeFirst()] = nil
-            }
+    }
+
+    /// Keeps what a search found for the position, dropping the one longest untouched when full.
+    mutating func store(_ analysis: Analysis, for fen: String) {
+        byPosition[fen] = analysis
+        touch(fen)
+        while order.count > Self.capacity {
+            byPosition[order.removeFirst()] = nil
         }
     }
 
