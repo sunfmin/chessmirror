@@ -76,11 +76,11 @@ public struct Tactic: Hashable, Sendable {
         }
         let intent = Intent.read(move, in: game)
         let reading = game.reading(of: best.san)
+        // The line's first move is this move, so its reading opens on this `intent`: a move that
+        // reads as something is told through its line, and one that reads as nothing by itself.
         let sentence: String
         if let reading, reading.opening.intent != .unclear {
             sentence = "\(san)：\(reading.sentence)"
-        } else if intent != .unclear {
-            sentence = "\(san) \(intent.label)"
         } else {
             sentence = san
         }
