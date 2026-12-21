@@ -132,6 +132,17 @@ func arcsAreApproximated() throws {
     #expect(abs(box.midY - 25.5) < 0.01)
 }
 
+@Test("radii too small to span the chord grow until they just reach")
+func arcRadiiTooSmallAreScaledUp() throws {
+    // A chord of 1 under a radius of 0.1: SVG scales the radius to 0.5, so this is a half turn
+    // of a circle 1 wide, 0.5 tall, ending where it was told to.
+    let half = try #require(SVGPathBuilder.path(from: "M 9.5 25.5 A 0.1 0.1 0 0 1 8.5 25.5"))
+    let box = half.boundingBoxOfPath
+    #expect(abs(box.width - 1) < 0.01, "width \(box.width)")
+    #expect(abs(box.height - 0.5) < 0.01, "height \(box.height)")
+    #expect(abs(half.currentPoint.x - 8.5) < 0.01)
+}
+
 @Test("a transform moves the geometry, not just the paint")
 func transformsApplyToTheGeometry() throws {
     let document = SVGDocument(
