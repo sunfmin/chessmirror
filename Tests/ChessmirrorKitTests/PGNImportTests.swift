@@ -852,6 +852,13 @@ func chesseaseImport() async throws {
     #expect(quiet.askedURLs.isEmpty, "nothing was asked of the network")
 }
 
+@Test("a game waiting for its Review says so, and one being judged says how far", .speaking(.chinese))
+func scoringStatusSaysHowFar() {
+    #expect(PGNImport.Status.scoring(.init(judged: 0, total: 0)).label == "排队分析")
+    #expect(PGNImport.Status.scoring(.init(judged: 0, total: 5)).label == "分析中 0/5")
+    #expect(PGNImport.Status.scoring(.init(judged: 2, total: 5)).label == "分析中 2/5")
+}
+
 @Test("an account's side, verdict and time are read off the game", .speaking(.chinese))
 func accountSideAndVerdict() throws {
     let pgn = try PGN(parsing: chessComMonth.components(separatedBy: "\n\n[Event").first!)
