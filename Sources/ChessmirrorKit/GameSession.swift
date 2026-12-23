@@ -808,11 +808,6 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
             finder.confirm(in: viewed, analysis: found)
             return
         }
-        if let found = analysis {
-            noteProgress(found)
-            finder.confirm(in: viewed, analysis: found)
-            return
-        }
         retune()
     }
 
