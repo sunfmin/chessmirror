@@ -341,9 +341,9 @@ struct EngineTests {
         held.cancel()
         await until { ended.load(ordering: .acquiring) }
         let endedByCancelling = ended.load(ordering: .acquiring)
-        #expect(endedByCancelling, "cancelling left the search parked behind the pause")
-        // A search the cancel did not release is let go here, so a regression fails, not hangs.
-        service.resume()
+        // Required, not expected: a search the cancel did not release may never end, and awaiting
+        // its value below would hang the run instead of failing it.
+        try #require(endedByCancelling, "cancelling left the search parked behind the pause")
         #expect(await held.value == nil)
     }
 }
