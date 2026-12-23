@@ -1285,12 +1285,6 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
         position(afterPlaying: tried.san)
     }
 
-    /// The same for any wrong move on the strip — for one that stood, the position the game
-    /// went on from.
-    public func position(after wrong: RecordReading.WrongMove) -> Game? {
-        position(afterPlaying: wrong.san)
-    }
-
     private func position(afterPlaying san: String) -> Game? {
         guard var played = refusedPosition,
             let move = SAN.move(for: san, in: played.state),
