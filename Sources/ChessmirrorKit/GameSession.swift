@@ -808,11 +808,6 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
             finder.confirm(in: viewed, analysis: found)
             return
         }
-        if let found = analysis {
-            noteProgress(found)
-            finder.confirm(in: viewed, analysis: found)
-            return
-        }
         retune()
     }
 
@@ -1288,12 +1283,6 @@ public enum GameOrigin: String, Hashable, Sendable, Codable {
     /// longer shows, because 把关 has already taken the move back.
     public func position(after tried: Game.Ply.Tried) -> Game? {
         position(afterPlaying: tried.san)
-    }
-
-    /// The same for any wrong move on the strip — for one that stood, the position the game
-    /// went on from.
-    public func position(after wrong: RecordReading.WrongMove) -> Game? {
-        position(afterPlaying: wrong.san)
     }
 
     private func position(afterPlaying san: String) -> Game? {

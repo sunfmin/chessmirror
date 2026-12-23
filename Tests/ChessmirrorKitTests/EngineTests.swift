@@ -30,6 +30,23 @@ private let shared: EngineService? = {
     )
 }()
 
+/// Runs a task's steps one at a time on a queue, so a test can wait for the task to be suspended.
+private final class OneQueue: TaskExecutor {
+    private let queue = DispatchQueue(label: "EngineTests.OneQueue")
+
+    func enqueue(_ job: consuming ExecutorJob) {
+        let job = UnownedJob(job)
+        queue.async { job.runSynchronously(on: self.asUnownedTaskExecutor()) }
+    }
+
+    /// Returns once every step queued before the call has run.
+    func drained() async {
+        await withCheckedContinuation { continuation in
+            queue.async { continuation.resume() }
+        }
+    }
+}
+
 /// Serialized because the tests share one engine, and one engine is one search: a second
 /// analysis legitimately supersedes the first and truncates its stream, so running these
 /// at once would have them stealing each other's answers.
@@ -297,6 +314,37 @@ struct EngineTests {
 
         service.resume()
         #expect(await search.value != nil, "a held search should run on the way back, not fail")
+    }
+
+    /// The caller here is an import's Review: called off while the app is away, it must not stay
+    /// parked behind the pause until the app comes back.
+    @Test("a background search held by the pause ends when its caller is cancelled")
+    func aHeldSearchEndsWhenCancelled() async throws {
+        let service = try engine()
+        defer { service.resume() }
+        let game = try #require(Game(startFEN: PGN.standardStartFEN))
+
+        let ended = Atomic<Bool>(false)
+        // The task runs on a serial queue of its own, so whatever is queued after it runs once
+        // the task has gone as far as it can: parked, not merely started.
+        let steps = OneQueue()
+        service.pause()
+        let held = Task(executorPreference: steps) {
+            let found = await service.analyseInBackground(game, depth: 4)
+            ended.store(true, ordering: .releasing)
+            return found
+        }
+        await steps.drained()
+        let endedWhileHeld = ended.load(ordering: .acquiring)
+        #expect(!endedWhileHeld, "a paused engine let a background search through")
+
+        held.cancel()
+        await until { ended.load(ordering: .acquiring) }
+        let endedByCancelling = ended.load(ordering: .acquiring)
+        // Required, not expected: a search the cancel did not release may never end, and awaiting
+        // its value below would hang the run instead of failing it.
+        try #require(endedByCancelling, "cancelling left the search parked behind the pause")
+        #expect(await held.value == nil)
     }
 }
 

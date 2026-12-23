@@ -52,4 +52,23 @@ struct BoardIntakeTests {
         #expect(picture.width > 0, "the board is cut out of the frame")
         #expect(intake.alert == nil, "a game opens; it shows no message")
     }
+
+    /// The Files door hands over a URL rather than bytes, and the picture it names must be the
+    /// one that is read.
+    @Test("a picked file is decoded to the picture it holds")
+    func aFileIsDecodedToItsPicture() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).png")
+        defer { try? FileManager.default.removeItem(at: url) }
+        #expect(BoardIntake.decode(.file(url)) == nil, "a file that is not there is no picture")
+
+        let stripes = RGBImage(
+            width: 4, height: 2,
+            pixels: [UInt8](repeating: 0, count: 12) + [UInt8](repeating: 255, count: 12)
+        )
+        try #require(stripes.pngData).write(to: url)
+        let decoded = try #require(BoardIntake.decode(.file(url)))
+        #expect(decoded.width == 4)
+        #expect(decoded.height == 2)
+        #expect(decoded.pixels == stripes.pixels)
+    }
 }
