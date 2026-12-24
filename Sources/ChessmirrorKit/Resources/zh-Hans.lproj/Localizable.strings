@@ -39,7 +39,6 @@
 
 
 /* 一句话里把几样东西连起来的标点 */
-"list.separator" = "、";
 "clause.separator" = "，";
 "sentence.end" = "。";
 

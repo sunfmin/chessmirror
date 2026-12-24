@@ -36,7 +36,6 @@
 "intent.unclear" = "모르겠음";
 
 
-"list.separator" = ", ";
 "clause.separator" = ", ";
 "sentence.end" = ".";
 

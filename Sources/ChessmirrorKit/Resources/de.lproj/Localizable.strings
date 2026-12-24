@@ -36,7 +36,6 @@
 "intent.unclear" = "Weiß nicht";
 
 
-"list.separator" = ", ";
 "clause.separator" = "; ";
 "sentence.end" = ".";
 
