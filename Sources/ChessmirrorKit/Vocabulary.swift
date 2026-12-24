@@ -122,10 +122,3 @@ extension Set where Element == Square {
         isEmpty ? nil : localized("board.shaky", plural: count)
     }
 }
-
-extension Sequence where Element == Square {
-    /// A few squares, listed the way the language being spoken lists things.
-    var listed: String {
-        map(\.description).joined(separator: localized("list.separator"))
-    }
-}

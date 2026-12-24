@@ -1,0 +1,16 @@
+{
+  "tree": "c79f8588c4f01bfb812ba0155f2193e0b09e6e53+d1fba762150c532c",
+  "picker": "grok:01a2a98e-22aa-75f2-ab16-285ec7ed9960:grok-4.7-build",
+  "author": "claude-code:9ab7c298-b907-563e-beae-703aa306ce3c:opus",
+  "picks": {
+    "swift": [
+      {
+        "name": "Sources/ChessmirrorKit/SquareClassifier.swift:70:32: replace - with + in SquareClassifier.classify",
+        "why": "The verdict margin is best score minus the runner-up, and adding those two scores still returns a piece, so a suite that checks the piece more than the gap can let it pass.",
+        "outcome": "killed",
+        "first_outcome": "killed"
+      }
+    ]
+  },
+  "added_lines": 2
+}

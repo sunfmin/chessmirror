@@ -543,3 +543,11 @@ func theBookFollowsTheLines() async throws {
     await hop()
     #expect(index.book.mistakes.count == 1)
 }
+
+/// The app makes its index with no log named, so this file is the player's whole practice history:
+/// under another name or in another folder, an update would open on an empty one.
+@Test("the app's own practice log stays the file earlier versions wrote")
+@MainActor
+func theAppsLogStaysWhereItWas() {
+    #expect(MistakeIndex().log.url == URL.documentsDirectory.appending(path: "practice.jsonl"))
+}

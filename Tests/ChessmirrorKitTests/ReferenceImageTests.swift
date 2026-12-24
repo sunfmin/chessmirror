@@ -31,6 +31,16 @@ func referenceHasNoShakySquares() throws {
     #expect(result.shaky.map(\.square.description) == [])
 }
 
+/// A gap too small makes a Square shaky, so the gap has to be the winner's lead, not a bigger
+/// number: some other Template always overlaps a piece a little, so the lead is under the score.
+@Test("a piece's margin is its lead over the runner-up, less than its own score")
+func theMarginIsTheLeadOverTheRunnerUp() throws {
+    let result = try Recognizer.recognise(referenceScreenshot())
+    let pieces = result.verdicts.values.filter { $0.piece != nil }
+    #expect(pieces.count == 3)
+    #expect(pieces.allSatisfy { $0.margin >= 0 && $0.margin < $0.score })
+}
+
 @Test("the board is found despite the padding around it")
 func referenceBoardIsFoundThroughPadding() throws {
     let result = try Recognizer.recognise(referenceScreenshot())

@@ -39,7 +39,6 @@
 
 
 /* punctuation that joins things up in a sentence */
-"list.separator" = ", ";
 "clause.separator" = "; ";
 "sentence.end" = ".";
 

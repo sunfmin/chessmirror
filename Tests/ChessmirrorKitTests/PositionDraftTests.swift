@@ -129,6 +129,15 @@ func clearingEmptiesTheBoardAndItsClaims() throws {
     #expect(draft.fen == "8/8/8/8/8/8/8/8 w - - 0 3")
 }
 
+@Test("resetting an edited board brings back the whole starting position, not only its pieces")
+func resettingBringsBackTheStart() throws {
+    var draft = try #require(
+        PositionDraft(fen: "4k3/8/8/3pP3/8/8/8/4K3 b - - 7 31")
+    )
+    draft.reset()
+    #expect(draft.fen == PGN.standardStartFEN)
+}
+
 @Test("only the placement field is required to read a draft")
 func aBarePlacementIsEnough() throws {
     let draft = try #require(PositionDraft(fen: "4k3/8/8/8/8/8/8/4K3"))
