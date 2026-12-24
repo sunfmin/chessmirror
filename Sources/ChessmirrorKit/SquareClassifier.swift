@@ -62,16 +62,12 @@ public enum SquareClassifier {
                 return (max(upright, mirrored), kind)
             }
         scored.sort { $0.score > $1.score }
-        guard let best = scored.first else {
-            return SquareVerdict(
-                piece: nil, score: reading.coverage, margin: 1, colourMargin: 1
-            )
-        }
-        let runnerUp = scored.count > 1 ? scored[1].score : 0
+        // Every kind has a Template, so there is always a best and a runner-up.
+        let best = scored[0]
         return SquareVerdict(
             piece: Piece(colour: colour, kind: best.kind),
             score: best.score,
-            margin: best.score - runnerUp,
+            margin: best.score - scored[1].score,
             colourMargin: abs(brightness - whiteFraction)
         )
     }
