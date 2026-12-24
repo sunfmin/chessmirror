@@ -174,6 +174,21 @@ func rewindingReusesPieces() throws {
     #expect(knight.id == before.id)
 }
 
+@Test("of two pieces alike, the nearer one slides to the new square, along a rank or a file")
+func theNearestTwinMoves() throws {
+    let rook = Piece(colour: .white, kind: .rook)
+    let a1 = try #require(Square("a1"))
+    // Each jump leaves one rook of two, one step from where the later-tracked one stood.
+    for (twin, arrival) in [("h1", "g1"), ("b8", "a7")] {
+        let near = try #require(Square(twin))
+        var tracked = TrackedPlacement([a1: rook, near: rook])
+        let expected = try #require(tracked.items.first { $0.square == near })
+
+        tracked.update(to: [try #require(Square(arrival)): rook])
+        #expect(tracked.items.map(\.id) == [expected.id], "to \(arrival)")
+    }
+}
+
 @Test("an edited square is replaced rather than mistaken for a move")
 func editingCreatesAndRemoves() throws {
     var draft = try #require(PositionDraft(fen: PGN.standardStartFEN))
