@@ -39,6 +39,23 @@ struct BoardIntakeTests {
         #expect(alert != BoardIntake.Intake.unreadableAlert)
     }
 
+    /// The camera has no other copy of what it shot, so what the read makes of it changes nothing.
+    @MainActor
+    @Test("a photograph is kept as it was decoded, though no board is found in it")
+    func aPhotographIsKeptWhateverIsRead() async {
+        let photograph = RGBImage(
+            width: 48, height: 36,
+            pixels: (0..<(48 * 36 * 3)).map { UInt8(240 + $0 % 7) }
+        )
+        var kept: [RGBImage] = []
+        let intake = await BoardIntake.read(.image(photograph), keepingPhotograph: { kept.append($0) })
+        guard case .noBoard = intake else {
+            Issue.record("expected .noBoard")
+            return
+        }
+        #expect(kept.map(\.pixels) == [photograph.pixels], "once, and the picture itself")
+    }
+
     /// The routing 0011 hangs on: a legal reading is a game, never an editor.
     @Test("a legal reading opens as a game")
     func renderedBoardPlays() async throws {
