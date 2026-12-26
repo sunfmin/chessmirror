@@ -1,13 +1,13 @@
 {
   "suites": {
     "swift": {
-      "prod_lines": 12488,
-      "test_lines": 15083,
-      "tests": 864,
+      "prod_lines": 12485,
+      "test_lines": 15142,
+      "tests": 867,
       "failures": 0,
-      "test_seconds": 92.959,
-      "covered_lines": 9777,
-      "uncovered_lines": 181
+      "test_seconds": 92.797,
+      "covered_lines": 9783,
+      "uncovered_lines": 172
     }
   },
   "loosened": [],
@@ -215,12 +215,21 @@
       "function": "$s14ChessmirrorKit16PositionSearchesC5start33_D39D8D675C3A1FCD9F58D48FE14AD373LL_4game6engine6budgetySS_AA4GameVAA6Engine_pAA12SearchBudgetOtFyyYacfU_",
       "hash": "54fbcedcd63b421c",
       "reason": "Runs only when a queued search is cancelled before it begins: a 复判 reader detaching (in a Task of its own) while an opponent re-reading a spent entry stays, before the search ahead finishes. No event of PositionSearches' interface marks that the detach has landed, so a fast test cannot settle the order; and what the lines decide is only that the engine is not started for a cancelled search, since finish(cancelled:) restarts it for the reader either way."
+    },
+    {
+      "suite": "swift",
+      "file": "Sources/ChessmirrorKitTesting/Speaking.swift",
+      "start": 54,
+      "end": 56,
+      "function": "$s7Testing5TraitP014ChessmirrorKitA0AD8SpeakingVRszrlE7drawing2inAF0cD08LanguageO_tFZ",
+      "hash": "665ae2af869db225",
+      "reason": "Speaking.drawing(in:) is the trait the app's serialized ScreenTests put on suites that draw; slimfit's swift suite does not measure them. What it decides is that the process-wide language is set for SwiftUI's layout pass: the kit's tests run side by side, so one using it would change the language under the others, and one reading back its two fields would only repeat them."
     }
   ],
   "measured": {
     "swift": {
-      "uncovered_lines": 181,
-      "test_seconds": 138.919
+      "uncovered_lines": 172,
+      "test_seconds": 92.797
     }
   }
 }

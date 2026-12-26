@@ -429,9 +429,9 @@ public enum PGNImport {
 /// Downloads one URL into its text. A protocol rather than a straight call because
 /// it is the one thing in an import that cannot be asked twice for the same answer —
 /// the network is out there, and tests need a scripted one (`ScriptedEngine`
-/// convention).
+/// convention). It fails only as an import does, so whoever fetches translates nothing.
 public protocol PGNFetching: Sendable {
-    func fetch(_ url: URL) async throws -> String
+    func fetch(_ url: URL) async throws(PGNImport.Error) -> String
 }
 
 /// The real fetcher. A `URLSession` call, no state, safe from anywhere.
@@ -442,7 +442,7 @@ public protocol PGNFetching: Sendable {
 public struct URLSessionPGNFetcher: PGNFetching, Sendable {
     public init() {}
 
-    public func fetch(_ url: URL) async throws -> String {
+    public func fetch(_ url: URL) async throws(PGNImport.Error) -> String {
         let data: Data
         let response: URLResponse
         do {

@@ -226,6 +226,27 @@ func positionsLiveInSeveralSetsOnDisk() throws {
 }
 
 @MainActor
+@Test("a set whose file cannot be read is still arriving, and nothing is written over it")
+func anUnreadSetIsNotWrittenOver() throws {
+    let folder = temporaryFolder()
+    let directory = CollectionShelf(folder: folder).directory
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    let notText = Data([0xFF, 0xFE, 0xC3])
+    let names: Set<String> = [PlayerCollection.favouritesName, "残局"]
+    for name in names { try notText.write(to: directory.appending(path: "\(name).pgn")) }
+
+    let shelf = CollectionShelf(folder: folder)
+    #expect(shelf.arriving == names)
+    #expect(shelf.names == [PlayerCollection.favouritesName], "喜爱 is always there")
+    let key = try #require(PositionKey(fen: PGN.standardStartFEN))
+    #expect(!shelf.add(key, to: PlayerCollection.favouritesName))
+    #expect(!shelf.create("残局"), "its name is taken by the set on its way")
+    for name in names {
+        #expect(try Data(contentsOf: directory.appending(path: "\(name).pgn")) == notText)
+    }
+}
+
+@MainActor
 @Test("a set read for a screen carries the game each position came from, and whose move it was")
 func aSetReadsWithItsGames() throws {
     let folder = temporaryFolder()

@@ -131,11 +131,8 @@ extension FetchPlan {
                 let text: String
                 do {
                     text = try await fetching.fetch(candidate)
-                } catch let failure as PGNImport.Error {
-                    lastError = failure
-                    continue
                 } catch {
-                    lastError = .network(error.localizedDescription)
+                    lastError = error
                     continue
                 }
                 // Split and parse once. This used to call `chapters(in:)` twice on the same text

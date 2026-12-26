@@ -1,5 +1,6 @@
 import ChessmirrorKit
 import ChessmirrorKitTesting
+import Compression
 import Foundation
 import Testing
 
@@ -830,10 +831,36 @@ func chesseaseLinkDecodes() throws {
 
     #expect(PGNImport.chesseaseGame(in: "https://lichess.org/study/HgiqcIqW") == nil, "not a 国象联盟 link at all")
     #expect(PGNImport.chesseaseGame(in: "app.chessease.net/pgn/#") == .failure(.unreadableShare))
-    #expect(
-        PGNImport.chesseaseGame(in: String(chesseaseShareLink.prefix(60))) == .failure(.unreadableShare),
-        "a link cut short says so"
-    )
+    let shortest = "https://app.chessease.net/pgn/#".count
+    for length in shortest..<chesseaseShareLink.count {
+        #expect(
+            PGNImport.chesseaseGame(in: String(chesseaseShareLink.prefix(length))) == .failure(.unreadableShare),
+            "a link cut short at \(length) says so"
+        )
+    }
+}
+
+@Test("a 国象联盟 game longer than one buffer of the decoder comes back whole")
+func aLongChesseaseGameDecodes() throws {
+    let comment = (0..<30_000).map { "n\($0)" }.joined(separator: " ")
+    let pgn = "[White \"棋镜\"]\n\n1. e4 {\(comment)} 1... e5 1-0"
+    let json = try JSONSerialization.data(withJSONObject: ["p": pgn])
+    try #require(json.count > 2 * 64 * 1024)
+    var packed = Data(count: json.count)
+    let size = packed.withUnsafeMutableBytes { out in
+        json.withUnsafeBytes { raw in
+            compression_encode_buffer(
+                out.bindMemory(to: UInt8.self).baseAddress!, out.count,
+                raw.bindMemory(to: UInt8.self).baseAddress!, raw.count, nil, COMPRESSION_BROTLI)
+        }
+    }
+    try #require(size > 0)
+    let fragment = packed.prefix(size).base64EncodedString()
+        .replacingOccurrences(of: "+", with: "-")
+        .replacingOccurrences(of: "/", with: "_")
+        .replacingOccurrences(of: "=", with: "")
+
+    #expect(PGNImport.chesseaseGame(in: "https://app.chessease.net/pgn/#" + fragment) == .success(pgn))
 }
 
 @MainActor
