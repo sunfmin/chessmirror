@@ -1,0 +1,7 @@
+{
+  "tree": "91d882d9cd1bbb58c0777c3c6eca3470b1a01383+d1fba762150c532c",
+  "picker": "codex:01a2b3dc-cf3b-7652-bb9c-e52aec3a625a:default",
+  "author": "claude-code:ffea9851-d95c-5f92-8e9f-bfce5cc79e19:opus",
+  "none": "The change narrows fetch errors to PGNImport.Error and simplifies the catch accordingly, with no Swift mutation candidates or removed tests listed.",
+  "added_lines": 3
+}
