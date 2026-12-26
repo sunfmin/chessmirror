@@ -16,7 +16,7 @@ final class ScriptedFetcher: PGNFetching {
         self.results = results
     }
 
-    func fetch(_ url: URL) async throws -> String {
+    func fetch(_ url: URL) async throws(PGNImport.Error) -> String {
         asked.withLock { $0.append(url) }
         guard let result = results[url.absoluteString] else {
             throw PGNImport.Error.http(404)
