@@ -1,5 +1,4 @@
 #!/bin/sh
-# The gate: what must pass before anything lands. factorium.toml's [gate] names it.
 set -eu
 cd "$(dirname "$0")"
 
@@ -34,7 +33,5 @@ truefit model >/dev/null || truefit model
 scripts/dotprod-confined.sh \
     "$(swift build -c release --show-bin-path)/ChessmirrorKitTests.xctest/Contents/MacOS/ChessmirrorKitTests"
 
-# The app's screen tests (App/ScreenTests), which only an app-hosted bundle on a simulator can
-# run: no `swift test` reaches them, and a landing that broke every screen would otherwise land.
-# Bounded and explained in scripts/screen-tests.sh; why they are in this one gate, factorium.toml.
+# The app's screen tests need an app-hosted bundle on a simulator. SwiftPM cannot run them.
 scripts/screen-tests.sh

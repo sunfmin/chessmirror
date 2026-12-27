@@ -1,6 +1,4 @@
-# chessmirror's ties to the real thing (`truefit --help`). Its tasks are filed as issues while
-# the host is idle (factorium.toml's [idle]); registering each promise, contracts, a simulation
-# or a model are those tasks, not this file's first version (chessmirror#3).
+# chessmirror's ties to the real thing (`truefit --help`).
 
 # Where chessmirror makes its promises: the README, the domain language, the decisions.
 [promises]

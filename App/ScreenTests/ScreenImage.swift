@@ -1,4 +1,3 @@
-import ChessmirrorKit
 import Darwin
 import SwiftUI
 import Testing
@@ -18,8 +17,7 @@ import UIKit
 /// list of everything the screen said is what a test can hold the screen to for ever after.
 @MainActor
 enum ScreenImage {
-    /// Where the pictures land: `ios/App/out`, beside the source rather than deep inside
-    /// DerivedData, because the whole point of them is that someone opens them.
+    /// The PNGs go in `App/out` so a person can find them after the tests run.
     static let directory = URL(filePath: #filePath)
         .deletingLastPathComponent()  // ScreenTests
         .deletingLastPathComponent()  // App
@@ -145,13 +143,12 @@ enum ScreenImage {
     /// How long a screen may take to stop changing before the test says it never did.
     static let settleLimit: Duration = .seconds(2)
 
+    /// See `agent-xcode help render` for how to check a screen's words, layout and pixels.
+    ///
     /// - Parameters:
-    ///   - screen: the place in the app the picture shows, and `state` what that place shows: the
-    ///     names lightbox's manifest and lightbox.flows.json know it by. How it was drawn is in
-    ///     neither: the language is the one spoken (`.drawing(in:)`), the rest is given below.
-    ///   - file: the picture's name on disk when it is not `<screen>-<state>`, which only one
-    ///     variant of a state can be. lightbox knows a picture's history by it, so it stays when
-    ///     the names change.
+    ///   - screen: the place in the app the picture shows.
+    ///   - state: what that screen shows.
+    ///   - file: overrides `<screen>-<state>` so several variants can keep their own PNGs.
     ///   - size: the screen to draw on, when it is not the phone the suite is running on. A window
     ///     of a stated size has no scene and so no safe areas — which is exactly an iPhone with a
     ///     Home button, and is how a screen gets photographed at a size this run does not have.
@@ -217,15 +214,16 @@ enum ScreenImage {
         }
         let name = file ?? "\(screen)-\(state)"
         let url = directory.appending(path: "\(name).png")
-        try? FileManager.default.createDirectory(
-            at: directory, withIntermediateDirectories: true
-        )
-        try? image.pngData()?.write(to: url, options: .atomic)
-        keep(
-            .init(
-                screen: screen, state: state,
-                variants: variants(style: style, size: window.bounds.size, text: text)),
-            of: url.lastPathComponent)
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            if let png = image.pngData() {
+                try png.write(to: url, options: .atomic)
+            } else {
+                Issue.record("could not encode \(name).png", sourceLocation: sourceLocation)
+            }
+        } catch {
+            Issue.record("could not write \(url.path): \(error)", sourceLocation: sourceLocation)
+        }
 
         let rendered = Rendered(
             url: url, elements: elements(in: window), bounds: window.bounds,
@@ -241,52 +239,6 @@ enum ScreenImage {
         // the next screenshot puts its own on screen.
         window.isHidden = true
         return rendered
-    }
-
-    // ----------------------------------------------------------------- the manifest
-
-    /// How a picture was drawn, as lightbox's manifest says it: the language spoken while it was,
-    /// and the appearance, size in points and text size it was given, each named as agent-xcode's
-    /// harness names them (`agent-xcode help render`).
-    static func variants(
-        style: UIUserInterfaceStyle, size: CGSize, text: DynamicTypeSize
-    ) -> [String: String] {
-        let steps = ["xs", "s", "m", "l", "xl", "xxl", "xxxl", "ax1", "ax2", "ax3", "ax4", "ax5"]
-        return [
-            "language": Speech.language.rawValue,
-            "appearance": style == .dark ? "dark" : "light",
-            "size": "\(Int(size.width))x\(Int(size.height))",
-            "text": zip(DynamicTypeSize.allCases, steps).first { $0.0 == text }?.1 ?? "\(text)",
-        ]
-    }
-
-    /// lightbox's manifest of the pictures in `directory`, `lightbox.json`, which
-    /// scripts/screen-tests.sh hands to `lightbox add` with them so the batch's page groups them
-    /// by screen and state.
-    struct Manifest: Codable, Equatable {
-        /// What one picture shows (`lightbox add --help`).
-        struct Entry: Codable, Equatable {
-            let screen: String
-            let state: String
-            let variants: [String: String]
-        }
-        var kind = "lightbox.manifest"
-        var version = 1
-        var images: [String: Entry] = [:]
-
-        static let file = directory.appending(path: "lightbox.json")
-    }
-
-    /// Puts the picture at `path` in the manifest, read again each time and merged into, so a
-    /// narrowed run keeps the entries of the pictures it did not draw.
-    private static func keep(_ entry: Manifest.Entry, of path: String) {
-        let file = Manifest.file
-        var manifest = (try? Data(contentsOf: file))
-            .flatMap { try? JSONDecoder().decode(Manifest.self, from: $0) } ?? Manifest()
-        manifest.images[path] = entry
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        try? encoder.encode(manifest).write(to: file, options: .atomic)
     }
 
     // ----------------------------------------------------------------- plumbing
@@ -387,9 +339,7 @@ enum ScreenImage {
     /// Counted, not timed: on a loaded host the harvests slow down with the screen they watch.
     static let stillHarvests = 10
 
-    /// Until nothing on the screen moves, so that a screen nobody changed draws the same picture
-    /// each run: scripts/screen-tests.sh fails a landing whose pictures changed and whose commits
-    /// do not say how.
+    /// Wait for the screen to stop moving so an unchanged screen draws the same picture each run.
     ///
     /// `settle` asks only what the screen says, which is the same all through a scroll (the
     /// record's `scrollTo` animates whatever the transaction above it says) and for a moment before

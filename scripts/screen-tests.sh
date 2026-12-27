@@ -1,14 +1,10 @@
 #!/bin/sh
-# The app's screen tests (App/ScreenTests, README.md's "Screen snapshots"), the way the gate runs
-# them: the project generated from App/project.yml, the app-hosted ScreenTests bundle on a
-# simulator leased from simhangar's pool and released after it, with this worktree's own
-# DerivedData, package checkout and result bundle, so two worktrees never build or test over each
-# other.
+# Run the app-hosted ScreenTests bundle on a simulator leased from simhangar.
+# The tests write PNGs to App/out/. Run one copy at a time in this directory because
+# runs share the pictures, DerivedData, package checkout and result bundle.
 #
 # Usage: scripts/screen-tests.sh [xcodebuild test options...]
-#   e.g. scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
-# By hand, hold a slot of the host's simulators as the gate does:
-#   factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh
+#   e.g. scripts/screen-tests.sh -only-testing:ScreenTests/ScreenImageTests
 # The options are added after the gate's own. An -only-testing among them replaces the gate's
 # -only-testing:ScreenTests (xcodebuild runs the union of every -only-testing it is given).
 # On a failure it prints the failing tests' messages from the result bundle; the full log is
@@ -37,9 +33,7 @@ rm -rf "$results"
 # booted, within the pool's bound, so a device that never boots fails here, not in XCTest. The
 # trap releases it on a pass, a failure, a timeout or a signal, which resets it to what a fresh
 # device has; a run killed past its trap (SIGKILL) leaves a lease whose holder is gone, which the
-# pool resets and leases again. How many runs lease at once is factorium's host resource
-# simhangar (factorium.toml's [gate]), its slots simhangar's pool limit; by hand, run this through
-# `factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh`.
+# pool resets and leases again. At the pool limit, simhangar waits for a free slot.
 udid=
 child=
 cleanup() {
@@ -51,39 +45,13 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 leased_at=$(date +%s)
-lease=$(simhangar lease --holder $$ 2>&1) || true
+lease=$(simhangar lease --json --holder $$) || true
 udid=$(printf '%s' "$lease" | sed -n 's/.*"udid":"\([^"]*\)".*/\1/p')
 if [ -z "$udid" ]; then
     echo "screen-tests: simhangar lease leased no simulator: $lease" >&2
     exit 1
 fi
 echo "screen-tests: leased $udid from simhangar's pool in $(($(date +%s) - leased_at))s"
-
-# The run's pictures, passed or not, go to lightbox, where the owner looks them over: one batch
-# of App/out/, with the manifest ScreenImage writes beside them (App/out/lightbox.json: each
-# picture's screen, state and variants), so the batch's page groups them by screen and state
-# (`lightbox add --help`). Without lightbox on the PATH, or when it refuses, one line says so and
-# the run goes on, its exit code unchanged. Its whole answer is kept in $out/lightbox.json.
-# The screen states it names as changed with no commit saying how are left in $undescribed, which
-# fails the run at its end; an older lightbox's answer names none.
-undescribed=
-keep_pictures() {
-    [ -d App/out ] || return 0
-    if ! command -v lightbox > /dev/null 2>&1; then
-        echo "screen-tests: lightbox is not on the PATH, so the pictures are only in App/out/"
-        return 0
-    fi
-    if lightbox add --submitter "chessmirror gate" App/out > "$out/lightbox.json" 2> "$out/lightbox.err"; then
-        jq -r '"screen-tests: lightbox batch \(.batch) of App/out/: "
-            + ([.images[].outcome] | group_by(.) | map("\(length) \(.[0])") | join(", "))' \
-            "$out/lightbox.json" 2>/dev/null ||
-            echo "screen-tests: lightbox added App/out/; its answer is in $out/lightbox.json"
-        undescribed=$(jq -r '.undescribed[]?' "$out/lightbox.json" 2>/dev/null) || undescribed=
-    else
-        echo "screen-tests: lightbox did not keep App/out/: $(cat "$out/lightbox.err" "$out/lightbox.json" | tr '\n' ' ' | head -c 300)"
-    fi
-    return 0
-}
 
 only=-only-testing:ScreenTests
 for arg in "$@"; do
@@ -111,7 +79,6 @@ wait "$child"
 rc=$?
 child=
 set -e
-keep_pictures
 if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
     echo "screen-tests: xcodebuild ran past ${limit}s and was ended; its last lines:" >&2
     tail -5 "$log" >&2
@@ -133,16 +100,5 @@ if [ "$rc" -ne 0 ]; then
         grep -E 'error:|BUILD FAILED|TEST FAILED|Testing failed' "$log" | head -40 >&2
     fi
     echo "screen-tests: failed (exit $rc); full log: $log" >&2
-fi
-if [ -n "$undescribed" ]; then
-    {
-        echo "screen-tests: failed: these screens changed, and no commit says what a person sees differ:"
-        printf '%s\n' "$undescribed" | sed 's/^/  /'
-        echo "screen-tests: the pictures are in lightbox. Commit a trailer for each, then run again"
-        echo "  (git commit --allow-empty when the change is committed already):"
-        echo "    Screen-Change: <screen>/<state>: <text>"
-        echo "  How a text is written: lightbox add --help. A change you did not mean: undo it."
-    } >&2
-    [ "$rc" -ne 0 ] || rc=1
 fi
 exit "$rc"

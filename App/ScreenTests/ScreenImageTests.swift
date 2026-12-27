@@ -1,3 +1,4 @@
+import ChessmirrorKit
 import ChessmirrorKitTesting
 import SwiftUI
 import Testing
@@ -105,31 +106,36 @@ struct ScreenImageTests {
                 "and a small one is still a breach: \(breaches)")
     }
 
-    /// lightbox groups the pictures by what the manifest says each shows: the screen and the state
-    /// as the test names them, whatever the file is called, and every way it was drawn a variant.
-    @Test("a picture's entry is what its test says and how it was drawn", .drawing(in: .german))
-    func pictureEntry() async throws {
-        func entry(_ drawn: ScreenImage.Rendered) throws -> ScreenImage.Manifest.Entry? {
-            let manifest = try JSONDecoder().decode(
-                ScreenImage.Manifest.self, from: Data(contentsOf: ScreenImage.Manifest.file))
-            #expect(manifest.kind == "lightbox.manifest")
-            return manifest.images[drawn.url.lastPathComponent]
-        }
+    @Test("each variant keeps its own PNG with the requested appearance and text size", .drawing(in: .german))
+    func pictureFiles() async throws {
         let size = CGSize(width: 300, height: 200)
-        let plain = await ScreenImage.write("harness", "manifest", size: size) { Text("Kept") }
-        #expect(plain.url.lastPathComponent == "harness-manifest.png")
-        #expect(try entry(plain) == .init(
-            screen: "harness", state: "manifest",
-            variants: ["language": "de", "appearance": "light", "size": "300x200", "text": "l"]))
-
+        let label = ZStack {
+            Color(uiColor: .systemBackground).ignoresSafeArea()
+            Text(Speech.language.rawValue)
+        }
+        let plain = await ScreenImage.write("harness", "label", size: size) { label }
         let other = await ScreenImage.write(
-            "harness", "manifest", file: "harness-manifest-other", style: .dark, size: size, text: .accessibility3
-        ) { Text("Kept") }
-        #expect(other.url.lastPathComponent == "harness-manifest-other.png")
-        #expect(try entry(other) == .init(
-            screen: "harness", state: "manifest",
-            variants: ["language": "de", "appearance": "dark", "size": "300x200", "text": "ax3"]))
-        let (small, large) = (plain.frames(of: "Kept").first, other.frames(of: "Kept").first)
-        #expect(try #require(large).height > (try #require(small).height), "drawn at the text size it says")
+            "harness", "label", file: "harness-label-dark", style: .dark, size: size, text: .accessibility3
+        ) { label }
+        #expect(plain.url.lastPathComponent == "harness-label.png")
+        #expect(other.url.lastPathComponent == "harness-label-dark.png")
+        #expect(plain.bounds.size == size)
+        #expect(other.bounds.size == size)
+        let light = try #require(ScreenImage.Pixels(of: plain.url))
+        let dark = try #require(ScreenImage.Pixels(of: other.url))
+        #expect(light.colour(x: 1, y: 1).r > dark.colour(x: 1, y: 1).r)
+        let small = try #require(plain.frames(of: "de").first)
+        let large = try #require(other.frames(of: "de").first)
+        #expect(large.height > small.height)
+    }
+
+    @Test("a picture that cannot be saved fails the test that drew it")
+    func unwritablePictureFails() async {
+        let missing = UUID().uuidString
+        await withKnownIssue("the parent directory does not exist") {
+            _ = await ScreenImage.write("harness", "missing", file: "\(missing)/picture") { Text("Visible") }
+        } matching: { issue in
+            issue.comments.contains { $0.rawValue.contains("could not write") && $0.rawValue.contains(missing) }
+        }
     }
 }

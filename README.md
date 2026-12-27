@@ -59,22 +59,23 @@ xcodebuild -project Chessmirror.xcodeproj -scheme Chessmirror \
   -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
 ```
 
-`scripts/test.sh` runs the suite as the gate does; its header says how.
+`scripts/test.sh` runs the package tests the same way as the gate.
+
+For a second agent, the director runs `ringmaster start` in Rex. Everyone works in one
+directory on one branch. The director runs `./gate.sh` once and pushes the default branch
+when it passes. Track remaining work in GitHub issues.
 
 ## Screen snapshots
 
-The screen tests render the real SwiftUI screens on a simulator leased from simhangar's pool
-and write PNGs
-under `App/out/`, to look at as well as assert on; the script hands them, with the manifest
-the tests write beside them, to `lightbox add` when it is on the PATH. `lightbox.flows.json`
-declares the app's main flows, each step one of those pictures by screen and state; a state
-renamed in its test is renamed there too. `lightbox.excuses.json` says which screens are in no
-flow, and why (`lightbox help flows`). From the repository root:
+The script leases a simulator from `simhangar` and releases it after the run. The tests
+render the real SwiftUI screens, check their text, layout and pixels, and save PNGs in
+`App/out/`. Share selected pictures with the owner through `moonlight` after the run.
+
+From the repository root, run all screen tests or just the rendering harness tests.
 
 ```bash
-factorium worker exclusive --resource host --resource simhangar -- scripts/screen-tests.sh
-factorium worker exclusive --resource host --resource simhangar -- \
-  scripts/screen-tests.sh -only-testing:ScreenTests/GameScreenTests
+scripts/screen-tests.sh
+scripts/screen-tests.sh -only-testing:ScreenTests/ScreenImageTests
 ```
 
 ## Command line
